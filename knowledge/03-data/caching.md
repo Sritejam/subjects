@@ -127,4 +127,4 @@ Adding key 3 evicted the least recently used key, which was 2 (key 1 had just be
 6. Python docs — [functools.lru_cache](https://docs.python.org/3/library/functools.html#functools.lru_cache) · official
 
 ---
-← [Database types](db-types.md) · ← [Big O](../02-dsa/big-o.md) · → [Replication and consistency](replication-consistency.md) · ↔ [CDN](cdn.md)
+← [Database types](db-types.md) · ← [Big O](../02-dsa/big-o.md) · → [Replication and consistency](replication-consistency.md) · ↔ CDN (note not written yet)

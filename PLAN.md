@@ -114,8 +114,8 @@ subjects/
 - [x] Test edition in `_samples/book/` (approved)
 
 ### Phase 1: skeleton (1 session)
-- [ ] Create `knowledge/01…12` with a README per domain (title, italic line, mind map placeholder, empty note list), `sources/`, `tracker/`, `maps/{certs,courses,paths}/`, `resources/catalog.md`, `packs/`, `meta/`, `CHANGES.md`
-- [ ] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`; keep `maps/courses/ccdv-f-udemy.md` (already in place)
+- [x] Create `knowledge/01…12` with a README per domain (title, italic line, mind map placeholder, empty note list), `sources/`, `tracker/`, `maps/{certs,courses,paths}/`, `resources/catalog.md`, `packs/`, `meta/`, `CHANGES.md`
+- [x] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`; keep `maps/courses/ccdv-f-udemy.md` (already in place)
 - [ ] Move `_about/*` → `meta/`; move `00-roadmap … 17-gha-workflows`, `_example-topic`, `scripts/progress.py` → `archive/`; delete `.github/workflows/progress.yml`
 - [ ] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
 - [ ] `.github/workflows/book.yml` (build PDF, upload artifact)

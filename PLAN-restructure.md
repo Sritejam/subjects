@@ -121,7 +121,7 @@ The course file looks like:
 
 | § | Section (from curriculum) | Notes | Done | Depth |
 |---|---|---|---|---|
-| 4 | State management | [state](…), [backends](…) | ✅ 2026-12-20 | light → see gap |
+| 4 | State management | state, backends | ✅ 2026-12-20 | light → see gap |
 
 **Depth** = how well the course covered it (`deep` / `ok` / `light` / `skipped`), so gaps are visible even inside a "done" course.
 
@@ -129,7 +129,7 @@ The course file looks like:
 
 ## 3. The concept note (the heart of it)
 
-> **Updated 2026-12-12:** the final layout is the **companion style** in [STYLE.md §4](STYLE.md) (no front matter; tracking moved to `tracker/`; print/iPad book in §4b). See the sample note [_samples/book/knowledge/03-data/caching.md](_samples/book/knowledge/03-data/caching.md) and the test edition [_samples/book/subjects-test-edition.pdf](_samples/book/subjects-test-edition.pdf). The older draft below is kept for reference.
+> **Updated 2026-12-12:** the final layout is the **companion style** in [STYLE.md §4](STYLE.md) (no front matter; tracking moved to `tracker/`; print/iPad book in §4b). See the sample note [knowledge/03-data/caching.md](knowledge/03-data/caching.md) and the test edition [_samples/book/subjects-test-edition.pdf](_samples/book/subjects-test-edition.pdf). The older draft below is kept for reference.
 
 Every note follows one template so revision is fast and predictable:
 
