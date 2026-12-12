@@ -15,3 +15,8 @@ Resources were checked between December 9 and 12, 2026. For most sites only the 
 
 ## Gaps
 Tracked as a checklist in [00-roadmap/02-gaps-to-fill.md](../00-roadmap/02-gaps-to-fill.md).
+
+## Topics 8–17 (added 12 Dec 2026)
+- Only the ACE outline was copied from an official page in full.
+- CCDV-F, LCAE, NCP-AAI, Terraform 004 and GH-200 outlines come from search excerpts of official pages and third-party prep sites; each topic README names its sources.
+- APIs, GKE, Go, and parts of PCSE and GH-200 are starter lists, marked "Fill … from the official …" where the official outline is still needed.

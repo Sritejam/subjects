@@ -12,3 +12,12 @@
   - [ ] Fundamentals of Database Engineering — Hussein Nasser (Udemy)
   - [ ] Fundamentals of Backend Engineering — Hussein Nasser (Udemy)
   - [ ] Master the Coding Interview: Data Structures + Algorithms — Andrei Neagoie (Udemy)
+- [ ] Verify outlines against official pages (unreachable from the Claude session that built them)
+  - [ ] CCDV-F: find Anthropic's official exam guide
+  - [ ] ACE: compare with the 06-30-26 guide PDF
+  - [ ] PCSE: numbered subsections from the official PDF
+  - [ ] LCAE: official exam guide PDF
+  - [ ] NCP-AAI: sub-topics and weights from NVIDIA's study guide PDF
+  - [ ] Terraform 004: full content list (objective 4 and 7 details)
+  - [ ] GH-200: official Microsoft Learn skills list
+  - [ ] APIs, GKE, Go: refine starter lists against official docs

@@ -1,0 +1,41 @@
+# Section 4: Ensuring successful operation of a cloud solution (~20%)
+
+- [ ] **4.1 Managing Compute Engine resources**
+  - [ ] Remotely connecting to an instance
+  - [ ] Viewing running VM inventory
+  - [ ] Snapshots (create, view, delete, schedule)
+  - [ ] Images (create from VM or snapshot, view, delete)
+- [ ] **4.2 Managing GKE resources**
+  - [ ] Viewing cluster inventory (nodes, Pods, Services)
+  - [ ] Configuring GKE to access Artifact Registry
+  - [ ] Node pools (add, edit, remove)
+  - [ ] Kubernetes resources (Pods, Services, StatefulSets)
+  - [ ] Horizontal and vertical autoscaling configurations
+- [ ] **4.3 Managing Cloud Run resources**
+  - [ ] Deploying new versions
+  - [ ] Traffic splitting
+  - [ ] Autoscaling parameters
+- [ ] **4.4 Managing storage and database solutions**
+  - [ ] Managing and securing objects in Cloud Storage
+  - [ ] Object lifecycle management policies
+  - [ ] Querying data (Cloud SQL, BigQuery, Spanner, Firestore, AlloyDB)
+  - [ ] Estimating storage costs
+  - [ ] Backup and restore (Cloud SQL, Firestore)
+  - [ ] Reviewing job status (Dataflow, BigQuery)
+- [ ] **4.5 Managing networking resources**
+  - [ ] Adding a subnet to an existing VPC
+  - [ ] Expanding a subnet
+  - [ ] Reserving static external or internal IPs
+  - [ ] Cloud DNS and Cloud NAT
+- [ ] **4.6 Monitoring and logging**
+  - [ ] Cloud Monitoring alerts on resource metrics
+  - [ ] Custom metrics (from applications or logs)
+  - [ ] Exporting logs to external systems (on-premises, BigQuery)
+  - [ ] Log buckets, log analytics, log routers
+  - [ ] Viewing and filtering logs in Cloud Logging
+  - [ ] Viewing log message details
+  - [ ] Using cloud diagnostics to research an application issue
+  - [ ] Viewing Google Cloud status
+  - [ ] Configuring and deploying Ops Agent
+  - [ ] Deploying Managed Service for Prometheus
+  - [ ] Configuring audit logs

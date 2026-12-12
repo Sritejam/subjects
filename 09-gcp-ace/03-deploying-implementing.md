@@ -1,0 +1,24 @@
+# Section 3: Deploying and implementing a cloud solution (~25%)
+
+- [ ] **3.1 Compute Engine resources**
+  - [ ] Launching an instance (disks, availability policy, SSH keys)
+  - [ ] Autoscaled managed instance group from an instance template
+  - [ ] Configuring OS Login
+  - [ ] Configuring VM Manager
+- [ ] **3.2 Google Kubernetes Engine resources**
+  - [ ] Installing and configuring kubectl
+  - [ ] Deploying clusters (Autopilot, regional, private, GKE Enterprise)
+  - [ ] Deploying a containerized application to GKE
+- [ ] **3.3 Cloud Run and Cloud Functions resources**
+  - [ ] Deploying an application
+  - [ ] Receiving Google Cloud events (Pub/Sub, Cloud Storage notifications, Eventarc)
+  - [ ] Choosing Cloud Run, Cloud Run for Anthos, or Cloud Functions
+- [ ] **3.4 Data solutions**
+  - [ ] Deploying data products (Cloud SQL, Firestore, BigQuery, Spanner, Pub/Sub, Dataflow, Cloud Storage, AlloyDB)
+  - [ ] Loading data (command line upload, from Cloud Storage, Storage Transfer Service)
+- [ ] **3.5 Networking resources**
+  - [ ] VPC with subnets (custom mode VPC, Shared VPC)
+  - [ ] Ingress and egress firewall rules and policies (IP subnets, network tags, service accounts)
+  - [ ] Peering external networks (Cloud VPN, VPC Network Peering)
+- [ ] **3.6 Infrastructure as code**
+  - [ ] Tooling: Cloud Foundation Toolkit, Config Connector, Terraform, Helm
