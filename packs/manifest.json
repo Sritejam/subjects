@@ -4,9 +4,12 @@
     "folderId": "1aM8JtEJ8VIfZ9CmgmSBCXLz5EIuS7Mdo",
     "archive": "13ZFHZE7z11_G3Dp3igLwXy1XBLZH_O3P",
     "archiveByVolume": {
-      "Full book": "1WRB7UwXhFtEC7YuYaud_lVdcnKX_pIL5"
+      "Full book": "1WRB7UwXhFtEC7YuYaud_lVdcnKX_pIL5",
+      "AI": "1aiHk5UPel7mt1sdTwJOrxBOXs3gdKHeO",
+      "DSA intuition": "1doQk2i6_Na0uefJyThTC9JF83KzJnSvu",
+      "Data and databases": "1CEakSJ7hKeOkbYSb-BKkujjD_MoTSUb5"
     },
-    "layout": "Subjects/<Volume> – <edition>.pdf (latest of each volume); Subjects/Archive/<Volume>/ (older)"
+    "layout": "Subjects/<Volume>.pdf (latest, Drive description 'edition <ED>'); Subjects/Archive/<Volume>/<Volume> – <edition>.pdf (older)"
   },
   "volumes": {
     "02-dsa": {
@@ -15,7 +18,7 @@
       "edition": "2026-12-12.2",
       "hash": "62ee8212dbae3592",
       "file": "DSA intuition.pdf",
-      "driveId": null,
+      "driveId": "1X8S5Thnqo9jXeFV11kN2yyjAyOt7b0gP",
       "previous": [
         {
           "edition": "2026-12-12",
@@ -30,7 +33,7 @@
       "edition": "2026-12-12.2",
       "hash": "e20f854e4e68e352",
       "file": "Data and databases.pdf",
-      "driveId": null,
+      "driveId": "1VW2kSQApo_nzWhhJtrzNJh-kdG52PX0F",
       "previous": [
         {
           "edition": "2026-12-12",
@@ -45,7 +48,7 @@
       "edition": "2026-12-12.2",
       "hash": "b5dfb30b7b875652",
       "file": "AI.pdf",
-      "driveId": null,
+      "driveId": "1aJ5ZIywFEcnJuUcWXiSpDwhUAxgpsZcn",
       "previous": [
         {
           "edition": "2026-12-12",
@@ -63,7 +66,9 @@
         "02-dsa",
         "03-data",
         "12-ai"
-      ]
+      ],
+      "commit": "8aff8b578dbb99c539f65bcfae469002207c30ce",
+      "tagged": false
     },
     {
       "edition": "2026-12-12",
