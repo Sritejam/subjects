@@ -39,5 +39,6 @@ AI-era dev learning plan as nested Markdown checklists. Source: the Claude doc *
 | [Topic 15: GKE (Google Kubernetes Engine)](15-gke/) | 0/25 | ░░░░░░░░░░ 0% |
 | [Topic 16: Golang](16-golang/) | 0/31 | ░░░░░░░░░░ 0% |
 | [Topic 17: GitHub Actions workflows (GH-200)](17-gha-workflows/) | 0/26 | ░░░░░░░░░░ 0% |
+| [Tools](tools/) | 0/0 | — |
 | **Overall** | **0/609** | ░░░░░░░░░░ 0% |
 <!-- progress:end -->
