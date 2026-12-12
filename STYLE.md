@@ -69,14 +69,27 @@ Rules:
 - No "My notes" section: handwritten notes live in Goodnotes; typed misses live in the tracker.
 - Empty parts are left out, not marked TODO; the tracker shows what's missing.
 
-## 4b. Print / iPad (Goodnotes)
+## 4b. Print / iPad (Goodnotes): one book, in editions
 
-Notes are also built into **companion-style PDF packs** (`tools/pdf/build.mjs`) for reading and annotating on iPad:
-- One pack per domain, per cert, and per course (notes in that course's order, gap notes marked).
-- Lato font, ▸ bullets, page numbers, **wide right margin (~6 cm) for Apple Pencil notes**.
-- Diagrams rendered; web links stay tappable; links between notes become plain text.
-- Quiz questions stay in place with writing space; answers move to an **answer key** at the end of the pack.
-- PDFs are rebuilt by CI into `packs/`. Import a pack into Goodnotes; when a new version comes, import it as a new document so your handwriting on the old one is kept.
+All notes are built into **one book PDF** (`tools/pdf/build.mjs`) for reading and annotating on iPad. Sample: [_samples/book/subjects-test-edition.pdf](_samples/book/subjects-test-edition.pdf).
+
+Order of the book:
+1. **Cover**, with the edition (e.g. `2027-01`).
+2. **What changed**: new and changed notes in this edition, with page numbers, so you only re-read those.
+3. **Contents**, with page numbers. The PDF also has bookmarks (the Goodnotes outline).
+4. **Part 1 · Knowledge**: one chapter per domain. A chapter opens with a mind map, a visual tour, and its list of notes. Notes follow the order in the chapter README.
+5. **Part 2 · Maps**: certs, courses and paths. Each line points to the page of the note, so the book follows any course.
+6. **Answer key**: quiz answers grouped by note.
+
+Rules:
+- Lato font, ▸ bullets, A4, **wide right margin (~6 cm) for Apple Pencil notes**.
+- **Every note starts on a new page**, so pages of unchanged notes stay stable between editions.
+- Footer: `Chapter · Note` on the left, `p. N` on the right.
+- Links between notes become tappable cross-references with page numbers (`Caching p.11`); web links stay tappable; links to files outside the book become plain text.
+- Quiz questions stay in place with writing space; answers move to the answer key.
+- Diagrams are rendered from Mermaid.
+- CI builds editions into `packs/`. Import a new edition into Goodnotes as a **new document**, so the handwriting on the old one is kept; "What changed" shows what to copy over.
+- A separate per-course companion PDF is built only when asked for.
 
 ## 5. Resource icons (use exactly these)
 

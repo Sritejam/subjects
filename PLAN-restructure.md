@@ -62,8 +62,8 @@ subjects/
 ├── tracker/                  TRACKING DATA (not in notes): per-domain status, confidence, review dates, covered_by, depth,
 │                             tickable key points, misses. Updated by the AI skills.
 │
-├── packs/                    GENERATED companion-style PDFs for iPad/Goodnotes: per domain, per cert, per course
-├── tools/pdf/                PDF builder (Markdown + Mermaid → Lato, ▸ bullets, wide pencil margin, answer key)
+├── packs/                    GENERATED book PDF for iPad/Goodnotes, one file per edition (see STYLE.md §4b)
+├── tools/pdf/                book builder (Markdown + Mermaid + paged.js → contents, page refs, wide pencil margin, answer key)
 │
 ├── resources/
 │   └── catalog.md            EVERY resource once: name, link, type (visual/interactive/course/book/video), free/paid, length, domains, verified date
@@ -126,7 +126,7 @@ The course file looks like:
 
 ## 3. The concept note (the heart of it)
 
-> **Updated 2026-12-12:** the final layout is the **companion style** in [STYLE.md §4](STYLE.md) (no front matter; tracking moved to `tracker/`; print/iPad packs in §4b). See [_samples/caching.md](_samples/caching.md) and its PDF [_samples/caching-companion.pdf](_samples/caching-companion.pdf). The older draft below is kept for reference.
+> **Updated 2026-12-12:** the final layout is the **companion style** in [STYLE.md §4](STYLE.md) (no front matter; tracking moved to `tracker/`; print/iPad book in §4b). See the sample note [_samples/book/knowledge/03-data/caching.md](_samples/book/knowledge/03-data/caching.md) and the test edition [_samples/book/subjects-test-edition.pdf](_samples/book/subjects-test-edition.pdf). The older draft below is kept for reference.
 
 Every note follows one template so revision is fast and predictable:
 

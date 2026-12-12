@@ -77,4 +77,4 @@ Adding key 3 evicted the least recently used key, which was 2 (key 1 had just be
 </details>
 
 ---
-← [Database types](../db-types.md) · ← [Big O](../big-o.md) · → [Replication and consistency](../replication-consistency.md) · ↔ [CDN](../cdn.md)
+← [Database types](db-types.md) · ← [Big O](../02-dsa/big-o.md) · → [Replication and consistency](replication-consistency.md) · ↔ [CDN](cdn.md)
