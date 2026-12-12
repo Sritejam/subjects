@@ -1,6 +1,11 @@
 # Restructure plan (draft for review)
 
-**Goal:** turn this repo from 18 overlapping checklists into one study system that works as a **reference** (read a concept in 2 minutes), a **mentor** (quizzes, failure modes, what to do next), and a **tracker** (progress, mastery, what is due for revision).
+**Goal:** your **Udemy courses stay the main way you learn**. This repo sits around them as:
+- a **revision guide** you skim (each concept in 1–2 minutes, visual first),
+- a **gap filler**: the sub-topics a course skipped or went light on, and the prerequisites/foundations it assumed,
+- a **knowledge tracker** run by **AI assistant skills**: what you've covered, from which course, how well you remember it, what's due for revision.
+
+It is *not* a replacement course: notes summarize and point, they don't re-teach at Udemy length.
 
 **Core idea:** every concept is written **once**, in one note. Certifications and roadmaps don't hold content: they are *views* that link to concept notes. Ticking or updating a concept once updates every cert and path that uses it.
 
@@ -23,7 +28,8 @@
 ```
 subjects/
 ├── README.md                 DASHBOARD (generated): progress by domain / cert / path, due-for-review, recently studied
-├── CLAUDE.md                 mentor instructions for any Claude session opened on this repo
+├── CLAUDE.md                 rules every Claude session follows here (your preferences, STYLE.md, how to update the tracker)
+├── .claude/skills/           AI ASSISTANT SKILLS: revise, quiz, course-map, gap-check, prereq-check, log-miss, add-resource (§6)
 │
 ├── knowledge/                THE SINGLE SOURCE OF TRUTH: one note per concept
 │   ├── 01-foundations/       shell, git, pull requests, http-and-dns, containers
@@ -42,6 +48,10 @@ subjects/
 │
 ├── certs/                    VIEWS: one file per exam = official blueprint, each objective links to concept notes
 │   ├── ccdv-f.md  gcp-ace.md  gcp-pcse.md  lcae.md  ncp-aai.md  terraform-004.md  gh-200.md
+│
+├── courses/                  VIEWS: one file per Udemy course you take: its sections mapped to concept notes,
+│   │                         your progress, and the gaps it didn't cover (§2b)
+│   └── _template.md
 │
 ├── paths/                    VIEWS: ordered study sequences (what to do next)
 │   ├── 00-diagnostic.md      Phase 0 quizzes, decides what to skip
@@ -76,6 +86,35 @@ subjects/
 | RAG / evals / MCP / agents | 07, 08, 12, 13 | `knowledge/12-ai/*` (shared concepts) + `platforms/*` (vendor-specific) | ccdv-f, lcae, ncp-aai, ai path |
 
 Rule: **concepts are vendor-neutral; vendor specifics go in sub-notes** (e.g., `rag.md` explains RAG once; `platforms/langsmith.md` covers LangSmith online evals; `ncp-aai.md` links both).
+
+---
+
+## 2b. How the repo fits around your Udemy courses
+
+```mermaid
+flowchart LR
+  A[Pick a course] --> B[prereq-check:<br/>foundations you're missing]
+  B --> C[course-map:<br/>sections → concept notes]
+  C --> D[Take the course]
+  D --> E[After each section:<br/>tick key points, mark covered]
+  E --> F[gap-check:<br/>blueprint/notes the course skipped]
+  F --> G[Fill gaps with short<br/>visual resources]
+  G --> H[revise + quiz on a schedule]
+  H --> H
+```
+
+1. **Before:** paste the course curriculum (Udemy pages can't be read from here). The `course-map` skill creates `courses/<course>.md`, matching each section to concept notes, and creating missing notes as stubs. `prereq-check` lists the foundations the course assumes that you haven't marked as known, with a 10-minute visual for each.
+2. **During:** after each section, tick the note's key points; the note records `covered_by: <course> §N`.
+3. **After:** `gap-check` compares what the course covered against the cert blueprint (if any) and the domain's notes, and lists what's missing or thin, with the shortest visual resource for each.
+4. **Forever:** `revise` gives you today's due notes; `quiz` tests you and updates confidence and the next review date.
+
+The course file looks like:
+
+| § | Section (from curriculum) | Notes | Done | Depth |
+|---|---|---|---|---|
+| 4 | State management | [state](…), [backends](…) | ✅ 2026-12-20 | light → see gap |
+
+**Depth** = how well the course covered it (`deep` / `ok` / `light` / `skipped`), so gaps are visible even inside a "done" course.
 
 ---
 
@@ -189,12 +228,23 @@ Plus a header block: exam facts, **verified-against-official: yes/no + date**, s
 
 ---
 
-## 6. Mentor mode with Claude (`CLAUDE.md`)
+## 6. AI assistant skills (the tracker's engine)
 
-Instructions any Claude session on this repo follows:
-- Your preferences (concepts first, visual/free tools, check online, no trimmed lists, don't assume background).
-- Commands you can say: "quiz me on X", "what's due", "explain X simpler", "I missed Y" (logs it + updates the note), "plan my week", "add resource Z" (adds to catalog, verifies link).
-- Always update front matter + misses log after a quiz session.
+Claude Code skills live in `.claude/skills/<name>/SKILL.md`; any Claude Code session on this repo can use them (type `/<name>` or just ask). `CLAUDE.md` holds the shared rules: your preferences, STYLE.md, and "always update front matter + misses log after a session".
+
+| Skill | You say | It does |
+|---|---|---|
+| `revise` | "what's due" / `/revise` | Lists notes due today and the weakest ones; walks you through them TL;DR-first |
+| `quiz` | "quiz me on caching" | Asks the note's self-quiz plus fresh "what breaks if…" questions; scores; updates `confidence`, `last_reviewed`, `next_review`; logs misses |
+| `course-map` | "I'm starting <course>" + pasted curriculum | Creates `courses/<id>.md`, maps sections to notes, creates stub notes for new concepts |
+| `course-progress` | "finished section 5" | Ticks key points, sets `covered_by`, asks you to rate depth |
+| `gap-check` | "what did this course miss?" | Compares the course against the cert blueprint and domain notes; lists gaps with the shortest visual fix |
+| `prereq-check` | "am I ready for <course/note>?" | Walks the `prereqs` graph; lists unknown foundations with 10-minute visuals |
+| `log-miss` | "I didn't know X" | Adds to `practice/misses.md`, links the note, resets its review interval |
+| `add-resource` | "add <link> to Terraform" | Scores it against the rubric, checks licence, adds to the catalog and 1–2 notes |
+| `explain` | "explain X simpler" | Explains from the note + its visual; offers to save a better TL;DR |
+
+Skills only edit the repo's Markdown (no hidden database), so everything they do is visible in git history.
 
 ---
 
@@ -217,9 +267,10 @@ Optional later: an **MkDocs Material** site (search, tabs, Mermaid, dark mode, m
 |---|---|---|
 | 0. Style freeze | Agree on [STYLE.md](STYLE.md) + write 2 sample notes (one core, one cert-heavy) for you to approve | Format locked; no rework later |
 | A. Skeleton | Folders, templates, `build.py`, `CLAUDE.md`, dashboard | Architecture in place, nothing lost |
+| A2. Skills | `.claude/skills/` for revise, quiz, course-map, course-progress, gap-check, prereq-check, log-miss, add-resource, explain | Tracker usable from day one |
 | B. Migrate & dedupe | Move every existing item into concept notes (≈150 notes), rewrite certs/paths as link views, single resource catalog. Old folders removed. | No overlap; all 609 items preserved (as key points or blueprint lines) |
 | B2. Visual layer | Domain mind maps, resource catalog with licences, `assets/` embeds (CC BY sketchnotes etc.), `vendor/` submodules + run instructions | Every domain has a visual tour |
-| C. Explanations | TL;DR + mental model + 1–3 best links per note, in path order (core first, then cloud, then AI). Links checked online. | Usable as reference |
+| C. Explanations | TL;DR + mental model + 1–3 best links per note. **Order: notes for the course you're taking now first**, then path order. Links checked online. | Usable as reference |
 | D. Quizzes | 3–5 self-quiz Qs per note + exam traps for cert-linked notes | Usable as mentor |
 | E. Revision | Spaced-repetition fields, due list, weekly issue | Usable for frequent revision |
 | F. Verify certs | Fill official blueprints (needs network access to the official sites) | Trustworthy cert views |
@@ -231,11 +282,12 @@ Phases C–D are the big ones (~150 notes). Do them in batches by path order so 
 ## 9. Decisions needed from you
 
 1. **Approve [STYLE.md](STYLE.md)** (or tell me what to change). Next step after that: 2 sample notes for sign-off.
-2. **Reading app:** GitHub only, or also Obsidian (recommended for clickable boxes + graph view)?
-3. **Granularity:** one note per concept (~150 files, recommended) or one per sub-domain (~50 bigger files)?
-4. **Track priority** for explanations: core engineering, cloud, or AI first?
-5. **Vendoring:** OK to add permissive open-source visualizers as git submodules (tier 3), or links only?
-6. **Network access** for official cert pages: allow the hosts, or keep third-party outlines marked "unverified"?
+2. **Your Udemy courses:** which ones have you finished, which are you taking now, which are planned? (Name + rough % done is enough; paste a curriculum for the current one so it becomes the first `courses/` file and its notes get written first.)
+3. **Reading app:** GitHub only, or also Obsidian (recommended for clickable boxes + graph view)?
+4. **Granularity:** one note per concept (~150 files, recommended) or one per sub-domain (~50 bigger files)?
+5. **Track priority** for explanations: core engineering, cloud, or AI first?
+6. **Vendoring:** OK to add permissive open-source visualizers as git submodules (tier 3), or links only?
+7. **Network access** for official cert pages: allow the hosts, or keep third-party outlines marked "unverified"?
 
 ---
 

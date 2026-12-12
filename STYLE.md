@@ -34,6 +34,8 @@ confidence: 0                # 0 = never quizzed, 1–5 after a quiz
 last_reviewed:               # YYYY-MM-DD
 next_review:                 # YYYY-MM-DD, set by scripts/build.py
 certs: [ace]                 # cert ids that link here
+covered_by: []               # e.g. [udemy-terraform-zeal §4] — set by course-progress
+depth: unknown               # deep | ok | light | skipped — how well your course covered it
 prereqs: [indexes-btrees]    # ids
 tags: [performance]
 ---
@@ -127,6 +129,13 @@ Each vendored repo gets a row in `vendor/README.md`: name, licence, pinned commi
 1. Header table: exam, version, questions, time, price, validity, **verified against official: ✅ date / ⚠ no**, sources.
 2. Blueprint: official section names and weights, verbatim; under each objective, links to concept notes (`→ [note](…)`). Objectives with no note yet: `→ _no note yet_`.
 3. Exam log: target date, practice scores (date, %, weak areas), booked, result.
+
+## 9b. Course files (`courses/<id>.md`)
+
+1. Header: course name, instructor, link, platform, started/finished dates, % done, linked certs.
+2. Section table: `§ | Section | Notes | Done | Depth` (Depth: deep / ok / light / skipped).
+3. Gaps: list of notes the course skipped or covered lightly, each with its shortest visual fix.
+4. Course text is never copied; section titles only.
 
 ## 10. Writing
 
