@@ -74,4 +74,4 @@ Prompt caching and the Batch API (50% off).<sup>2</sup>
 5. Anthropic — [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · official
 
 ---
-← [Prompt caching](prompt-caching.md)
+← [Prompt caching](prompt-caching.md) · → [Model versions and pinning](model-versions-pinning.md)

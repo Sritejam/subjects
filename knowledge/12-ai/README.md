@@ -25,3 +25,4 @@ mindmap
 5. [Fast mode](fast-mode.md)
 6. [Prompt caching and cache breakpoints](prompt-caching.md)
 7. [Token counting and cost modelling](token-counting-cost.md)
+8. [Model versions, pinning and breaking changes](model-versions-pinning.md)

@@ -12,3 +12,4 @@
 - **New:** [Fast mode](knowledge/12-ai/fast-mode.md) — CCDV-F Domain 5; up to 2.5x faster output at premium price
 - **New:** [Prompt caching and cache breakpoints](knowledge/12-ai/prompt-caching.md) — CCDV-F Domain 5; prefix caching, breakpoints, pricing and invalidation
 - **New:** [Token counting and cost modelling](knowledge/12-ai/token-counting-cost.md) — CCDV-F Domain 5; count tokens, read usage, price a request
+- **New:** [Model versions, pinning and breaking changes](knowledge/12-ai/model-versions-pinning.md) — CCDV-F Domain 5; pinned IDs, retirement, what breaks between generations
