@@ -88,4 +88,4 @@ Change the prompt (instructions); prompting is the recommended way to guide beha
 5. Anthropic — [Claude Haiku 5.5 migration guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) · official
 
 ---
-← [Tokens and context windows](tokens-context-windows.md)
+← [Tokens and context windows](tokens-context-windows.md) · → [Models compared](models-compared.md)

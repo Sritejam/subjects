@@ -7,3 +7,4 @@
 - **New:** [Core path: Phases 2 and 3](maps/paths/core-engineering.md)
 - **New:** [Tokens and context windows](knowledge/12-ai/tokens-context-windows.md) — CCDV-F Domain 5, from the official Claude docs
 - **New:** [Sampling and non-determinism](knowledge/12-ai/sampling-determinism.md) — CCDV-F Domain 5; sampling parameters are removed on newer models
+- **New:** [Models compared: Opus, Sonnet, Haiku](knowledge/12-ai/models-compared.md) — CCDV-F Domain 5; quality, latency and cost across the current models
