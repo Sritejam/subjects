@@ -96,7 +96,8 @@ subjects/
 2. `node release.mjs`: builds `packs/out/<edition>/<Volume> – <edition>.pdf` for each changed volume, updates the manifest, moves `CHANGES.md` into `packs/changelog.md`, resets `CHANGES.md`. It prints a JSON summary.
 3. Look at each PDF (3–4 pages as images): contents numbers, footer, a ⊕ link, an "Answer p.N" link, no code.
 4. **Drive** (folder ids are in `packs/manifest.json` → `drive`): for each built volume, move its previous file (`previousDriveId`) to `Archive/<Volume>/` with `update_file` `parentId` (create that folder the first time), then upload the new file to `Current/` with `create_file` (`contentMimeType: application/pdf`, `disableConversionToGoogleType: true`, `base64Content: sha256:<hex>:<absolute path>`) (copy the PDF to a path without spaces or “–” first, e.g. the scratchpad: file references fail on such names), and record its id: `node release.mjs --set-drive <volume-key> <id>`. If the connector isn't available, say so; the GitHub Release still has the files.
-5. Commit and push (manifest, changelog, CHANGES). Then `tools/pdf/publish-github.sh <edition>` from the repo root: annotated tag `edition-<edition>` + GitHub Release with the PDFs.
+5. Commit and push (manifest, changelog, CHANGES). Record that commit in `packs/manifest.json` → `editions[0].commit`: any edition can be rebuilt exactly with `git checkout <commit>` + `release.mjs --all`.
+   **Tags and GitHub Releases:** this cloud environment's proxy refuses writes to GitHub's tag API and git tag pushes (checked 2026-12-12), so `editions[].tagged` stays `false`. Don't work around it. The owner can create them on github.com → Releases → *Draft a new release* → tag `edition-<edition>` on the recorded commit, attaching the PDFs from Drive `Current/`; or run `tools/pdf/publish-github.sh <edition> <commit>` from their own computer.
 6. Tell the owner: edition, which volumes changed (one line each), the Drive files to import.
 
 ### 4d. Revision (later phase)

@@ -14,7 +14,7 @@
       "slug": "dsa",
       "edition": "2026-12-12",
       "hash": "590dc5f09b8cde6b",
-      "file": "DSA intuition – 2026-12-12.pdf",
+      "file": "DSA intuition \u2013 2026-12-12.pdf",
       "driveId": "1VbOj2_amr_ofzP7fdSUupy0Lu2dSOYBx",
       "previous": []
     },
@@ -23,7 +23,7 @@
       "slug": "data",
       "edition": "2026-12-12",
       "hash": "623ec4ca7825845f",
-      "file": "Data and databases – 2026-12-12.pdf",
+      "file": "Data and databases \u2013 2026-12-12.pdf",
       "driveId": "1KDuZHrjwN4f6xaqc_AUMi8GhSBt5Gegt",
       "previous": []
     },
@@ -32,7 +32,7 @@
       "slug": "ai",
       "edition": "2026-12-12",
       "hash": "6c4e2db801f9b828",
-      "file": "AI – 2026-12-12.pdf",
+      "file": "AI \u2013 2026-12-12.pdf",
       "driveId": "1zi70CmRSzEHRjqtHAJQrHQWjSZZRPZXh",
       "previous": []
     }
@@ -45,7 +45,9 @@
         "02-dsa",
         "03-data",
         "12-ai"
-      ]
+      ],
+      "commit": "f47bcdfcfd7f90ec1a4f4ffa4b89c24f74f38e11",
+      "tagged": false
     }
   ]
 }
