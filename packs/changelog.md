@@ -1,5 +1,15 @@
 # Edition changelog
 
+## 2026-12-12
+
+Volumes: DSA intuition, Data and databases, AI
+
+- **Changed:** [DSA intuition](knowledge/02-dsa/README.md): visual tour lines now jump to the note that holds each visual; [Big O](knowledge/02-dsa/big-o.md) gains AlgoVision
+- **Changed:** [Data and databases](knowledge/03-data/README.md): visual tour lines now jump to [Database types](knowledge/03-data/db-types.md) and [Caching](knowledge/03-data/caching.md)
+- **Changed:** [AI](knowledge/12-ai/README.md): quiz answers, ⊕ extras and sources now sit on each note's back page, with "Answer p.N" and "↩ back" links
+- **Changed:** [DSA intuition](knowledge/02-dsa/README.md) and [Data and databases](knowledge/03-data/README.md): same back-page layout for answers, ⊕ extras and sources
+- **New:** the book is now split into volumes, one per subject; only volumes that change get a new edition ([AI](knowledge/12-ai/README.md), [DSA intuition](knowledge/02-dsa/README.md), [Data and databases](knowledge/03-data/README.md))
+
 ## 2026-12-12 (mini edition: CCDV-F Domain 5)
 
 - **New:** [Big O](knowledge/02-dsa/big-o.md)

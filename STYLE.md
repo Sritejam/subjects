@@ -4,6 +4,7 @@ Fixed **before** migration so every note looks and reads the same. If something 
 
 ## 1. Principles
 
+0. **Knowledge to architect, not code to type.** The owner's reason for this repo: *We are in the AI development era. AI helps us write and debug code. But we should have all the technical knowledge to draft the plan, connect the dots and architect efficiently. These topics were chosen to cover all the key topics for that.* So every note answers "what do I need to know to plan, decide and connect this to the rest of the system?": behaviour, trade-offs, limits, numbers, failure modes, decision rules. **No code blocks in notes.** Name an API parameter, config key or command inline only when the concept or the exam is about it (e.g. `cache_control`, `max_tokens`), never as a program to read.
 1. **See it before you read it.** Every concept note opens with a visual: an embedded image, a Mermaid diagram, or a link to an interactive tool. Text explains the visual, not the other way round.
 2. **One concept, one home.** Content is written once in `knowledge/`. Everywhere else links to it. Never copy a paragraph between files.
 3. **Short and skimmable.** Title + italic line + diagram fit on one screen; every bullet starts with a bold phrase you can skim. Depth goes behind links.
@@ -68,7 +69,7 @@ Modelled on the course companion PDFs: a heading, one italic line saying what it
 **See it, go deeper**
 - 🧪 [Tool](url) — what to do there · free · ~10 min   (max 3 lines, visual/interactive first)
 
-**Try it** — optional: one "predict, then run" exercise (code or lab). Answer goes in the quiz.
+**Think it through** — optional: one short scenario in plain words (a design or ops situation: predict what happens, or make the call). No code. Its answer goes in the quiz.
 
 **Quiz**
 <details><summary>Q1 — question?</summary>
@@ -96,7 +97,7 @@ Rules:
 
 ## 4b. Print / iPad (Goodnotes): one book, in editions
 
-All notes are built into **one book PDF** (`tools/pdf/build.mjs`) for reading and annotating on iPad. Sample: [_samples/book/subjects-test-edition.pdf](_samples/book/subjects-test-edition.pdf).
+Notes are built into **one PDF per subject (a volume)** by `tools/pdf/build.mjs --volume NN-name`; `release.mjs` builds only the volumes that changed. The whole repo can still be built as one book (CI does this as a check).
 
 Order of the book:
 1. **Cover**, with the edition (e.g. `2027-01`).

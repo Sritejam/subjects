@@ -1,6 +1,9 @@
 // Build the whole repo into ONE companion-style book PDF for iPad / Goodnotes.
 //
-// Usage: node build.mjs --root <dir> --out <book.pdf> [--title "Subjects"] [--edition 2026-12-12]
+// Usage: node build.mjs --root <dir> --out <book.pdf> [--title "Subjects"] [--edition 2026-12-12] [--volume 12-ai]
+//   --volume NN-name  build one VOLUME: that knowledge domain + the maps that point mostly into it.
+//                     Links to notes in other volumes print as "Title (Volume)" without a link.
+//   (no --volume)     build the whole repo as one book (used by CI as a full check).
 //
 // <dir> layout:
 //   CHANGES.md                      optional "What changed" page
@@ -26,33 +29,22 @@ for (let i = 0; i < args.length; i += 2) opt[args[i].replace(/^--/, "")] = args[
 const root = resolve(opt.root);
 
 // ---------- collect files ----------
-const md = (f) => readFileSync(f, "utf8");
+import { collect, md, titleOf } from "./volumes.mjs";
 const idOf = (f) => "n-" + relative(root, f).replace(/\.md$/, "").replace(/[^a-zA-Z0-9]+/g, "-");
-const linksIn = (f) =>
-  [...md(f).matchAll(/\]\(([^)#\s]+\.md)\)/g)].map((m) => resolve(dirname(f), m[1])).filter(existsSync);
-
-const kdir = join(root, "knowledge");
-const chapters = existsSync(kdir)
-  ? readdirSync(kdir).filter((d) => statSync(join(kdir, d)).isDirectory()).sort().map((d) => {
-      const dir = join(kdir, d);
-      const readme = join(dir, "README.md");
-      const all = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => join(dir, f));
-      const ordered = existsSync(readme) ? linksIn(readme).filter((f) => all.includes(f)) : [];
-      const notes = [...new Set([...ordered, ...all.sort()])];
-      return { dir, readme: existsSync(readme) ? readme : null, notes };
-    }).filter((c) => c.notes.length)
-  : [];
-const maps = ["certs", "courses", "paths"].flatMap((sub) => {
-  const d = join(root, "maps", sub);
-  return existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".md")).sort().map((f) => join(d, f)) : [];
-});
+const all = collect(root);
+const vol = opt.volume ? all.volumes.find((v) => v.key === opt.volume) : null;
+if (opt.volume && !vol) { console.error(`no volume ${opt.volume}; have: ${all.volumes.map((v) => v.key).join(", ")}`); process.exit(1); }
+const chapters = vol ? [vol] : all.chapters;
+const maps = vol ? vol.maps : all.maps;
 const changes = existsSync(join(root, "CHANGES.md")) ? join(root, "CHANGES.md") : null;
 
 const inBook = new Set([...chapters.flatMap((c) => [c.readme, ...c.notes]).filter(Boolean), ...maps]);
-const titleOf = (f) => (md(f).match(/^#\s+(.+)$/m)?.[1] ?? basename(f, ".md")).trim();
+const volumeOfFile = (f) => all.chapters.find((c) => f.startsWith(c.dir + "/"));
+// stable colour per domain, whatever is in this book
+const domainIndex = (c) => Math.max(0, parseInt(c.key, 10) - 1);
 
 // ---------- markdown -> html (links to other notes become in-book anchors) ----------
-function render(file, headingShift, cls) {
+function render(file, headingShift, cls, text = null) {
   const marked = new Marked({ gfm: true });
   marked.use({
     renderer: {
@@ -64,24 +56,29 @@ function render(file, headingShift, cls) {
         const text = this.parser.parseInline(tokens);
         if (/^https?:/.test(href)) return `<a href="${href}">${text}</a>`;
         const target = resolve(dirname(file), href.split("#")[0]);
-        return inBook.has(target) ? `<a class="xref" href="#${idOf(target)}">${text}</a>` : `<span>${text}</span>`;
+        if (inBook.has(target)) return `<a class="xref" href="#${idOf(target)}">${text}</a>`;
+        const other = volumeOfFile(target);
+        if (!other) return `<span>${text}</span>`;
+        const plain = text.replace(/<[^>]+>/g, "").trim();
+        return `<span class="xvol">${text} <small>(${plain === other.title ? "other volume" : other.title + " volume"})</small></span>`;
       },
     },
   });
-  return marked.parse(md(file));
+  return marked.parse(text ?? md(file));
 }
 
 // ---------- assemble ----------
 const toc = [];
 const run = (t) => `<div class="running" data-chapter="${String(t).replace(/"/g, "&quot;")}"></div>`;
 let body = "";
-body += `<section class="part" id="part-1">${run("Part 1 · Knowledge")}<h1>Part 1 · Knowledge</h1></section>`;
-toc.push(`<li class="toc-part"><a href="#part-1">Part 1 · Knowledge</a></li>`);
+if (!vol) {
+  body += `<section class="part" id="part-1">${run("Part 1 · Knowledge")}<h1>Part 1 · Knowledge</h1></section>`;
+  toc.push(`<li class="toc-part"><a href="#part-1">Part 1 · Knowledge</a></li>`);
+}
 const ACCENTS = [["#2b6cb0", "#ebf4fc"], ["#2f855a", "#eaf6ee"], ["#b7791f", "#fdf5e4"], ["#6b46c1", "#f2edfb"], ["#c53030", "#fcecec"], ["#2c7a7b", "#e7f5f5"], ["#97266d", "#fbebf4"], ["#4a5568", "#eff1f4"]];
 const acc = (i) => `style="--accent:${ACCENTS[i % ACCENTS.length][0]};--tint:${ACCENTS[i % ACCENTS.length][1]}"`;
-let chIdx = 0;
 for (const ch of chapters) {
-  const A = acc(chIdx++);
+  const A = acc(domainIndex(ch));
   const chId = ch.readme ? idOf(ch.readme) : "ch-" + basename(ch.dir);
   const chTitle = ch.readme ? titleOf(ch.readme) : basename(ch.dir);
   body += `<section class="chapter" id="${chId}" ${A}>${run(chTitle)}${ch.readme ? render(ch.readme, 1, "chapter") : `<h2 class="chapter-title">${chTitle}</h2>`}</section>`;
@@ -92,14 +89,27 @@ for (const ch of chapters) {
   }
 }
 if (maps.length) {
-  body += `<section class="part" id="part-2">${run("Part 2 · Maps")}<h1>Part 2 · Maps</h1><p class="part-sub">Certs, courses and paths. Each line points to the page of the note.</p></section>`;
-  toc.push(`<li class="toc-part"><a href="#part-2">Part 2 · Maps</a></li>`);
+  const P2 = vol ? "Maps" : "Part 2 · Maps";
+  body += `<section class="part" id="part-2">${run(P2)}<h1>${P2}</h1><p class="part-sub">Certs, courses and paths. Each line points to the page of the note.</p></section>`;
+  toc.push(`<li class="toc-part"><a href="#part-2">${P2}</a></li>`);
   for (const m of maps) {
     body += `<section class="map" id="${idOf(m)}" ${acc(7)}>${run("Maps · " + titleOf(m))}${render(m, 1, "map")}</section>`;
     toc.push(`<li class="toc-chapter"><a href="#${idOf(m)}">${titleOf(m)}</a></li>`);
   }
 }
 
+let changesHtml = "";
+if (changes) {
+  let text = md(changes);
+  if (vol) {
+    const lines = text.split("\n");
+    const keep = lines.filter((l) => !l.startsWith("- ") || [...l.matchAll(/\]\(([^)#\s]+\.md)\)/g)].some((m) => inBook.has(resolve(dirname(changes), m[1]))));
+    const items = keep.filter((l) => l.startsWith("- ")).length;
+    text = items ? keep.join("\n") : "# What changed\n\n_No changes in this volume since the last edition._";
+  }
+  changesHtml = `<section class="changes">${run("What changed")}${render(changes, 0, "changes", text)}</section>`;
+}
+const coverTitle = vol ? `${opt.title}<br><span class="cover-vol">${vol.title}</span>` : opt.title;
 const font = (w, s) => `url("file://${join(here, `node_modules/@fontsource/lato/files/lato-latin-${w}-${s}.woff2`)}")`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>${opt.title}</title><style>
 @font-face{font-family:Lato;font-weight:400;font-style:normal;src:${font(400, "normal")}}
@@ -216,9 +226,12 @@ th{background:var(--tint);color:#1d2b4f;text-align:left;border-bottom:2px solid 
 th,td{padding:4px 6px;border:1px solid #d8dde6;vertical-align:top}
 td:first-child{font-weight:700;color:#1d2b4f}
 tr{break-inside:avoid}
+.cover-vol{font-size:22pt;text-transform:none;color:var(--accent);letter-spacing:0}
+section.cover h1{border-bottom-color:var(--accent)}
+.xvol small{color:#666;font-size:8pt}
 </style></head><body>
-<section class="cover"><h1>${opt.title}</h1><p>Revision companion · edition ${opt.edition}</p></section>
-${changes ? `<section class="changes">${run("What changed")}${render(changes, 0, "changes")}</section>` : ""}
+<section class="cover" ${vol ? acc(domainIndex(vol)) : ""}><h1>${coverTitle}</h1><p>Revision companion · ${vol ? "volume" : "complete book"} · edition ${opt.edition}</p></section>
+${changesHtml}
 <nav class="toc">${run("Contents")}<h1>Contents</h1><ol>${toc.join("")}</ol></nav>
 ${body}
 </body></html>`;
@@ -238,6 +251,19 @@ await page.evaluate(async () => {
     d.textContent = c.textContent;
     c.parentElement.replaceWith(d);
   });
+  // No code in the book (owner's principle, STYLE.md §1): drop "Try it" code exercises and quiz questions about them.
+  // Notes are being rewritten to "Think it through" scenarios in plain words; this keeps old notes clean meanwhile.
+  document.querySelectorAll("section.note > p > strong:first-child").forEach((b) => {
+    if (!b.textContent.startsWith("Try it")) return;
+    const p = b.parentElement;
+    let n = p.nextElementSibling;
+    while (n && n.tagName === "PRE") { const x = n.nextElementSibling; n.remove(); n = x; }
+    p.remove();
+  });
+  document.querySelectorAll("section.note details").forEach((d) => {
+    if (/Try it/i.test(d.querySelector("summary")?.textContent ?? "")) d.remove();
+  });
+  document.querySelectorAll("section.note > pre").forEach((pre) => pre.remove());
   // Expandables: <details> whose summary starts with ⊕ (prereq, edge case, optimisation).
   // In place: a tappable line with a page number. Content: a "Deeper" panel at the end of the note, with a back link.
   let dn = 0;

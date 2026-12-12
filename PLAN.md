@@ -6,6 +6,9 @@ Status: **approved 2026-12-12**. This file is the plan every session follows. Ba
 
 ## 1. What this repo is
 
+> **The owner's reason (2026-12-12):** "We are in the AI development era. AI helps us write and debug code. But we should have all the technical knowledge to draft the plan, connect the dots and architect efficiently. These topics were chosen to cover all the key topics for that."
+> So the book teaches what's needed to **plan, connect dots and architect**; it shows **no code** (AI writes the code).
+
 The owner learns mainly through **full Udemy courses**, then forgets sub-topics, meets gaps the course skipped, or lacks prerequisites. This repo is:
 
 - a **revision book**: one PDF of every subject, read and annotated on **iPad in Goodnotes** with Apple Pencil;
@@ -22,8 +25,9 @@ It summarizes and points; it does not re-teach at course length. Visuals come fi
 | D2 | **Companion style** for notes, exactly as in [STYLE.md §4](STYLE.md). No front matter. No "my notes" section. |
 | D3 | **Grounded, not from AI memory.** Notes are written from official pages that were actually read; every fact carries `<sup>n</sup>`; unsourced points are marked ⚠. A source record per note in `sources/`. [STYLE.md §12](STYLE.md) |
 | D4 | **⊕ expandables** for prereqs, edge cases and optimisations. Expand on GitHub; in the PDF they are tappable lines + a Deeper page with back links. |
-| D5 | **One book PDF for all subjects**, released as **editions** (`YYYY-MM-DD`). Cover · What changed · Contents · Part 1 Knowledge (each note + its back page: answers, deeper, sources) · Part 2 Maps. Colour per chapter, coloured blocks, side column. [STYLE.md §4b](STYLE.md) |
-| D6 | **Delivery via Google Drive**: each edition is uploaded as a new file to the Drive folder **`Subjects`**. The owner imports it into Goodnotes from the iPad Files picker. Not GitHub downloads. |
+| D5 | **One PDF per subject ("volume")**, released as **editions** (`YYYY-MM-DD`). A volume = one knowledge domain + the maps that point mostly into it. Cover · What changed (this volume only) · Contents · chapter · notes (each with its back page: answers, deeper, sources) · Maps. Only volumes whose content changed get a new edition, so the owner re-imports only those. Links into another volume print as "Title (Volume volume)", not tappable. The full one-file book is still built by CI as a check. [STYLE.md §4b](STYLE.md) |
+| D6 | **Delivery via Google Drive**, folder **`Subjects`**: `Current/` holds the latest file of each volume (`AI – 2026-12-12.pdf`); when a volume gets a new edition its old file moves to `Archive/<Volume>/`. `Archive/Full book/` keeps the early one-file books. The owner imports from the iPad Files picker. |
+| D6b | **Versioning in git:** every release is an annotated tag `edition-YYYY-MM-DD` and a **GitHub Release** with that edition's PDFs attached (the git-side archive; PDFs are not committed). `packs/manifest.json` records each volume's current edition, content hash and Drive file id; `packs/changelog.md` keeps every edition's changes. |
 | D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
 | D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
 | D9 | **Granularity:** one note per concept (~150 notes in the end). |
@@ -47,7 +51,7 @@ subjects/
 ├── tracker/             NN-domain.md: status table, key-point checkboxes, misses
 ├── resources/catalog.md every resource once (link, type, free/paid, licence, verified date)
 ├── CHANGES.md           "What changed" for the next edition (reset after each release)
-├── packs/               built PDFs (git-ignored except the latest, see §5)
+├── packs/               manifest.json (volumes, editions, Drive ids), changelog.md; built PDFs in packs/out/ are git-ignored
 ├── tools/pdf/           book builder (node)
 ├── meta/                preferences, how-to-learn, books, verification notes (moved from _about/)
 └── archive/             old 00–17 checklist folders, read-only, for reference during migration
@@ -79,7 +83,7 @@ subjects/
 2. **Find official sources** (STYLE §12 tiers). Exam guides for cert topics. If a website is blocked, look for its docs-as-code repo on GitHub (`git clone --depth 1 --filter=blob:none --no-checkout`, then `git checkout HEAD -- <path>`; never `git grep` across a blobless clone, it downloads everything).
 3. **Write the source record** `sources/NN-domain/<note>.md` (table of sources + coverage ✔/⊕/✗ + Still needed).
 4. **Write the note** in `knowledge/NN-domain/<note>.md` from that record. Add it to the chapter README's note list (order = reading order) and to the tracker. Link from the relevant maps.
-5. **Check:** run every "Try it" snippet; check every link resolves; every fact has `<sup>n</sup>` or ⚠.
+5. **Check:** no code blocks in the note (STYLE §1 principle 0); check every link resolves; every fact has `<sup>n</sup>` or ⚠.
 6. Add a line to `CHANGES.md` (`- **New:** [Title](knowledge/…)` or `- **Changed:** …: what changed`).
 7. Commit per note (or small group), push.
 
@@ -88,11 +92,12 @@ subjects/
 - Progress: tick in the course map and tracker; ask the owner to rate depth (deep / ok / light / skipped); light/skipped sections get gap notes or ⊕ prereqs.
 
 ### 4c. "Release an edition"
-1. Build: `cd tools/pdf && npm ci && node build.mjs --root ../.. --out ../../packs/subjects-YYYY-MM-DD.pdf --title "Subjects" --edition YYYY-MM-DD`.
-2. Look at the PDF (read 3–4 pages as images): contents numbers, footer, a ⊕ link, a diagram.
-3. Upload to Google Drive folder `Subjects` with the Drive connector (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`, `base64Content` as a file reference `sha256:<hex>:<absolute path>`; get the hex with `sha256sum`). Title: `Subjects – YYYY-MM-DD.pdf`. Each edition is a new file (Drive's update tool cannot replace content). If the connector isn't available in the session, say so and leave the PDF in `packs/`.
-4. Move `CHANGES.md` content into `packs/changelog.md` under the edition date, then reset `CHANGES.md`.
-5. Commit, push. Tell the owner: edition name, what changed (one line per chapter), the Drive file name.
+1. `cd tools/pdf && npm ci && node release.mjs --dry`: lists changed volumes (content hash vs `packs/manifest.json`). Use `--all` only after a layout change.
+2. `node release.mjs`: builds `packs/out/<edition>/<Volume> – <edition>.pdf` for each changed volume, updates the manifest, moves `CHANGES.md` into `packs/changelog.md`, resets `CHANGES.md`. It prints a JSON summary.
+3. Look at each PDF (3–4 pages as images): contents numbers, footer, a ⊕ link, an "Answer p.N" link, no code.
+4. **Drive** (folder ids are in `packs/manifest.json` → `drive`): for each built volume, move its previous file (`previousDriveId`) to `Archive/<Volume>/` with `update_file` `parentId` (create that folder the first time), then upload the new file to `Current/` with `create_file` (`contentMimeType: application/pdf`, `disableConversionToGoogleType: true`, `base64Content: sha256:<hex>:<absolute path>`) (copy the PDF to a path without spaces or “–” first, e.g. the scratchpad: file references fail on such names), and record its id: `node release.mjs --set-drive <volume-key> <id>`. If the connector isn't available, say so; the GitHub Release still has the files.
+5. Commit and push (manifest, changelog, CHANGES). Then `tools/pdf/publish-github.sh <edition>` from the repo root: annotated tag `edition-<edition>` + GitHub Release with the PDFs.
+6. Tell the owner: edition, which volumes changed (one line each), the Drive files to import.
 
 ### 4d. Revision (later phase)
 `revise` lists due/weak notes from `tracker/`; `quiz` asks the note's quiz + new "what breaks if…" questions, updates confidence and next review, logs misses.
@@ -102,7 +107,7 @@ subjects/
 - **Use the cloud environment "Subjects study notes (official docs)".** It allows: docs.cloud.google.com, cloud.google.com, developer.hashicorp.com, docs.anthropic.com, platform.claude.com, docs.nvidia.com, docs.langchain.com, go.dev, pkg.go.dev, kubernetes.io, docs.github.com, docs.aws.amazon.com, www.rfc-editor.org, developer.mozilla.org, redis.io, docs.python.org, plus GitHub and package registries. If another official host is blocked, ask the owner before adding it.
 - Docs-as-code repos that work over GitHub: github/docs, kubernetes/website, golang/website, hashicorp/web-unified-docs, mdn/content, redis/docs, python/cpython (`Doc/`).
 - **PDF builder** `tools/pdf/build.mjs`: Node 22, Playwright (global, via `createRequire`), marked, mermaid, pagedjs 0.4.3, Lato. Known paged.js limits: one `string-set` selector per name (we use the `.running` marker div); no `leader()`.
-- `packs/`: keep only the latest PDF in git (older editions live in Drive). Add `packs/*.pdf` to `.gitignore` except `packs/latest.pdf`, or commit the latest edition file and delete the previous one.
+- `packs/`: PDFs are never committed (`packs/out/` is git-ignored). Old editions live in Drive `Archive/` and in GitHub Releases (tag `edition-…`).
 - CI: replace `progress.yml` with `book.yml` that builds the PDF on push to `main` and uploads it as a workflow artifact (no auto-commit, no tokens spent).
 - Token budget: grounded notes cost the most (reading sources). Aim for **3–6 notes per session**; finish a note fully (record + note + checks) before starting the next.
 
@@ -144,7 +149,7 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
   - [ ] **Visual-first gap:** every D5 "See it" box is 📘 docs only. Add 1–2 visual/interactive tools where they fit, after checking each one exists, works and has a licence (STYLE §6, §11). Candidates (repos exist, checked with `git ls-remote`): poloclub/transformer-explainer (interactive: temperature, top-k, top-p → sampling note), bbycroft/llm-viz (3D walk through a GPT → tokens / next-token prereq), dqbd/tiktokenizer (token boundaries; it shows OpenAI tokenizers, so say Claude's differ → tokens note). Add them to `resources/catalog.md`.
   - [ ] **AI chapter README:** the mind map has 10 branches on one level and prints tiny; regroup to 4–5 branches with children (e.g. Fundamentals / Building / Agents and tools / Quality and safety / Platforms). Add a **Visual tour** in the new format (STYLE §4 rules: `→ [Note](note.md)`, no URLs).
   - [ ] **Title:** "Models compared: Opus, Sonnet, Haiku" also covers Fable 5.2 → rename to "Models compared: Haiku, Sonnet, Opus, Fable" (file name can stay).
-  - [ ] **Try it code:** keep lines ≤ 70 characters so they don't wrap in the PDF (sampling note wraps 4 lines).
+  - [ ] **No code (owner's rule, 2026-12-12):** in all 11 notes with a "Try it" code block (caching + 10 AI notes), replace it with a **"Think it through"** scenario in plain words (STYLE §4), and rewrite the quiz question that referred to the code. The builder already hides "Try it" code and those questions from the PDF; remove that filter in `build.mjs` once no note has code.
   - [ ] Re-read each `sources/12-ai/*.md` "Still needed" list; resolve what the docs can answer, keep the rest as ⚠.
   - [ ] Rebuild, check the book visually (contents, a tour link, an "Answer p.N" link and its ↩ back), release a new edition to Drive.
 - [ ] **D6 Prompt and context engineering** (next in the course)

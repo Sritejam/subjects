@@ -1,5 +1,10 @@
 # My preferences
 
+## Why this repo exists (owner's words, 2026-12-12)
+> "We are in the AI development era. AI helps us write and debug code. But we should have all the technical knowledge to draft the plan, connect the dots and architect efficiently. These topics were chosen to cover all the key topics for that."
+
+So the book holds **knowledge for planning, connecting dots and architecting**: how systems behave, trade-offs, limits, failure modes, decision rules. It does **not** hold code: AI writes and debugs the code. Code, snippets and syntax are not shown in the PDF.
+
 ## How to learn
 - Concepts first: in the AI era, judgment about how systems behave matters more than syntax.
 - Long books and long courses are overwhelming and not an optimized way to learn. Books are reference only.
