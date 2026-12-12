@@ -2,11 +2,11 @@
   "drive": {
     "folder": "Subjects",
     "folderId": "1aM8JtEJ8VIfZ9CmgmSBCXLz5EIuS7Mdo",
-    "current": "1-xPolPIU9wgRQOtM8WzfQExphKleQue9",
     "archive": "13ZFHZE7z11_G3Dp3igLwXy1XBLZH_O3P",
     "archiveByVolume": {
       "Full book": "1WRB7UwXhFtEC7YuYaud_lVdcnKX_pIL5"
-    }
+    },
+    "layout": "Subjects/<Volume> \u2013 <edition>.pdf (latest of each volume); Subjects/Archive/<Volume>/ (older)"
   },
   "volumes": {
     "02-dsa": {

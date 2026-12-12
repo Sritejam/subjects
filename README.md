@@ -2,7 +2,8 @@
 
 My revision book and knowledge tracker. I learn through full Udemy courses; this repo fills the gaps, revises what I forget and tracks what I know.
 
-- **Read:** one PDF book of every subject, an *edition* every week or two. It is uploaded to the Google Drive folder **Subjects** as `Subjects – YYYY-MM-DD.pdf`. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
+- **Read:** one PDF per subject (a *volume*: DSA, Data, AI, …). The latest of each sits in the Google Drive folder **Subjects** as `<Volume> – YYYY-MM-DD.pdf`; older ones move to `Subjects/Archive/<Volume>/`. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
+- **Release:** creating a git tag `edition-YYYY-MM-DD` (GitHub → Releases → Draft a new release) runs [the release workflow](.github/workflows/release.yml): it builds the volumes, puts them in Drive and makes a GitHub Release. One-time setup: [meta/release-setup.md](meta/release-setup.md). History: [packs/changelog.md](packs/changelog.md), [packs/manifest.json](packs/manifest.json).
 - **Write:** notes are written by Claude sessions from official sources only, with every fact cited. Ask a session "add X" or "I finished §5".
 
 ## Where things are
@@ -25,5 +26,6 @@ My revision book and knowledge tracker. I learn through full Udemy courses; this
 
 ```bash
 cd tools/pdf && npm ci
-node build.mjs --root ../.. --out ../../packs/subjects-$(date +%F).pdf --title "Subjects" --edition $(date +%F)
+node release.mjs --dry        # which volumes changed
+node build.mjs --root ../.. --volume 12-ai --out ../../packs/ai.pdf --edition $(date +%F)
 ```

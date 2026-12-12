@@ -1,0 +1,103 @@
+name: Release edition
+
+# Creating a tag edition-YYYY-MM-DD builds that edition's volumes, puts them in the Drive folder "Subjects"
+# (the previous file of each volume moves to Subjects/Archive/<Volume>/) and attaches them to a GitHub Release.
+# Setup (once): meta/release-setup.md. Secret RCLONE_CONF = an rclone config with a remote named "gdrive"
+# whose root_folder_id is the "Subjects" folder.
+on:
+  push:
+    tags: ["edition-*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to (re)publish, e.g. edition-2026-12-12"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/pdf/package-lock.json
+      - name: Install builder
+        working-directory: tools/pdf
+        run: |
+          npm ci
+          npm install -g playwright
+          npx playwright install --with-deps chromium
+
+      - name: Build the edition's volumes
+        working-directory: tools/pdf
+        run: |
+          export NODE_PATH="$(npm root -g)"
+          ED="${TAG#edition-}"
+          echo "ED=$ED" >> "$GITHUB_ENV"
+          # volumes listed for this edition in packs/manifest.json; if the tag has no entry, build every volume
+          node -e '
+            const m = require("../../packs/manifest.json");
+            const e = (m.editions || []).find((x) => x.edition === process.argv[1]);
+            console.log((e ? e.volumes : Object.keys(m.volumes || {})).join("\n"));
+          ' "$ED" > /tmp/volumes.txt
+          if [ ! -s /tmp/volumes.txt ]; then
+            node -e 'import("./volumes.mjs").then(({collect}) => console.log(collect(require("path").resolve("../..")).volumes.map((v) => v.key).join("\n")))' > /tmp/volumes.txt
+          fi
+          echo "Volumes:"; cat /tmp/volumes.txt
+          mkdir -p "../../packs/out/$ED"
+          while read -r key; do
+            [ -n "$key" ] || continue
+            title="$(node -e 'import("./volumes.mjs").then(({collect}) => { const v = collect(require("path").resolve("../..")).volumes.find((x) => x.key === process.argv[1]); console.log(v ? v.title : "") })' "$key")"
+            [ -n "$title" ] || { echo "skip $key (no notes)"; continue; }
+            node build.mjs --root ../.. --volume "$key" --title Subjects --edition "$ED" --out "../../packs/out/$ED/$title – $ED.pdf"
+          done < /tmp/volumes.txt
+          ls -l "../../packs/out/$ED"
+
+      - name: Upload to Google Drive
+        env:
+          RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
+        run: |
+          if [ -z "$RCLONE_CONF" ]; then echo "::warning::RCLONE_CONF secret not set: skipping Drive (see meta/release-setup.md)"; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+          mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
+          existing="$(rclone lsf gdrive: --files-only)"
+          for f in "packs/out/$ED"/*.pdf; do
+            name="$(basename "$f")"
+            title="${name% – *}"
+            if grep -Fxq "$name" <<<"$existing"; then echo "already in Drive: $name"; continue; fi
+            # previous editions of this volume -> Archive/<Volume>/
+            grep -F "$title – " <<<"$existing" | while read -r old; do
+              [ "${old% – *}" = "$title" ] || continue
+              echo "archive: $old"
+              rclone moveto "gdrive:$old" "gdrive:Archive/$title/$old"
+            done
+            echo "upload: $name"
+            rclone copyto "$f" "gdrive:$name"
+          done
+
+      - name: GitHub Release with the PDFs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="$(awk -v h="## $ED" '$0==h{f=1;next} /^## /{f=0} f' packs/changelog.md)"
+          [ -n "$notes" ] || notes="Edition $ED"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" packs/out/"$ED"/*.pdf --clobber
+          else
+            gh release create "$TAG" packs/out/"$ED"/*.pdf --title "Edition $ED" --notes "$notes"
+          fi
