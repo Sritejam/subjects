@@ -119,7 +119,7 @@ subjects/
 - [x] Move `_about/*` → `meta/`; move `00-roadmap … 17-gha-workflows`, `_example-topic`, `scripts/progress.py` → `archive/`; delete `.github/workflows/progress.yml`
 - [x] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
 - [x] `.github/workflows/book.yml` (build PDF, upload artifact)
-- [ ] `tracker/NN-domain.md` per domain from `_samples/tracker-data.md` format; carry over the old checklist items as "planned notes" rows
+- [x] `tracker/NN-domain.md` per domain from `_samples/tracker-data.md` format; carry over the old checklist items as "planned notes" rows
 - [ ] `resources/catalog.md`: every resource from the old folders + PLAN-restructure appendix, with licence and verified date
 - [ ] README rewrite: what this is, how to get the book (Drive → Goodnotes), links to PLAN, STYLE, maps
 - [ ] Remove `_samples/` once everything is moved
