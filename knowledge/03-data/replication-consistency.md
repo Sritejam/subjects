@@ -25,7 +25,8 @@ flowchart LR
 - **Observe:** replication lag (seconds behind leader), failover events, and "I saved but it's gone" user reports.
 
 **See it, go deeper**
-- 🧪 [System Design in Depth](https://system-design-in-depth.vedgupta.in) — run its replication and consensus simulators; kill the leader · free · 15 min
+- 🧪 [System Design in Depth: Replication](https://in-depth.vedgupta.in/system-design/topic/replication/) — run its simulator and watch out-of-sync replicas converge · free · 10 min
+- 🧪 [System Design in Depth: Consensus](https://in-depth.vedgupta.in/system-design/topic/consensus/) — run its simulator: one node crashes, messages are delayed, and the rest still agree · free · 10 min
 - 🧪 [The Secret Lives of Data: Raft](https://thesecretlivesofdata.com/raft/) ⚠ unverified — animated leader election and log replication · free · 10 min
 - 📘 *Designing Data-Intensive Applications*, ch. 5 — the replication chapter · book
 

@@ -1,7 +1,7 @@
 // Shared by build.mjs and release.mjs: which files make up each volume.
 //
-// A volume = one knowledge domain (knowledge/NN-name/) that has at least one note,
-// plus the maps (maps/{certs,courses,paths}/*.md) whose links point mostly into that domain.
+// A volume = one knowledge domain (knowledge/NN-name/) that has at least one note.
+// Maps (maps/{certs,courses,paths}/*.md) are listed for tools but never printed: they stay on GitHub.
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve, basename, relative } from "node:path";
 import { createHash } from "node:crypto";
@@ -46,9 +46,9 @@ export function collect(root) {
 // Short name used in file names and tags: "12-ai" -> "ai", "03-data" -> "data"
 export const slugOf = (key) => key.replace(/^\d+-/, "");
 
-// Hash of everything printed in a volume (notes, chapter README, its maps). Used to see which volumes changed.
+// Hash of everything printed in a volume (chapter README and notes). Used to see which volumes changed.
 export function hashOf(vol, root) {
   const h = createHash("sha256");
-  for (const f of [vol.readme, ...vol.notes, ...vol.maps].filter(Boolean).sort()) h.update(relative(root, f) + "\0" + md(f) + "\0");
+  for (const f of [vol.readme, ...vol.notes].filter(Boolean).sort()) h.update(relative(root, f) + "\0" + md(f) + "\0");
   return h.digest("hex").slice(0, 16);
 }

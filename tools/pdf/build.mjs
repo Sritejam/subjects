@@ -1,7 +1,7 @@
 // Build the whole repo into ONE companion-style book PDF for iPad / Goodnotes.
 //
 // Usage: node build.mjs --root <dir> --out <book.pdf> [--title "Subjects"] [--edition 2026-12-12] [--volume 12-ai]
-//   --volume NN-name  build one VOLUME: that knowledge domain + the maps that point mostly into it.
+//   --volume NN-name  build one VOLUME: that knowledge domain.
 //                     Links to notes in other volumes print as "Title (Volume)" without a link.
 //   (no --volume)     build the whole repo as one book (used by CI as a full check).
 //
@@ -9,10 +9,10 @@
 //   CHANGES.md                      optional "What changed" page
 //   knowledge/NN-chapter/README.md  chapter intro; its links decide note order
 //   knowledge/NN-chapter/*.md       concept notes
-//   maps/{certs,courses,paths}/*.md cert / course / path maps, in that order (links become page refs)
-// Only knowledge/ and maps/ are read; archive/, sources/, tracker/ are never printed. Chapters with no notes are skipped.
+// Only knowledge/ is printed. maps/ (certs, courses, paths) stay on GitHub for sessions to read, never in the PDF
+// (owner's choice, 2026-12-12); links to them print as plain text. Chapters with no notes are skipped.
 //
-// Output: cover · what changed · contents (page numbers) · Part 1 Knowledge · Part 2 Maps · answer key,
+// Output: cover · what changed · contents (page numbers) · chapters and notes (each note with its back page),
 // with PDF bookmarks, working cross-links, each note on a new page, wide right margin for pencil notes.
 import { readFileSync, writeFileSync, mkdtempSync, readdirSync, existsSync, statSync } from "node:fs";
 import { dirname, join, resolve, relative, basename } from "node:path";
@@ -30,12 +30,14 @@ const root = resolve(opt.root);
 
 // ---------- collect files ----------
 import { collect, md, titleOf } from "./volumes.mjs";
+// GitHub's heading anchor: lower case, punctuation dropped, spaces to "-"
+const slug = (t) => t.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N}\s_-]/gu, "").trim().replace(/\s/g, "-");
 const idOf = (f) => "n-" + relative(root, f).replace(/\.md$/, "").replace(/[^a-zA-Z0-9]+/g, "-");
 const all = collect(root);
 const vol = opt.volume ? all.volumes.find((v) => v.key === opt.volume) : null;
 if (opt.volume && !vol) { console.error(`no volume ${opt.volume}; have: ${all.volumes.map((v) => v.key).join(", ")}`); process.exit(1); }
 const chapters = vol ? [vol] : all.chapters;
-const maps = vol ? vol.maps : all.maps;
+const maps = []; // maps are never printed
 const changes = existsSync(join(root, "CHANGES.md")) ? join(root, "CHANGES.md") : null;
 
 const inBook = new Set([...chapters.flatMap((c) => [c.readme, ...c.notes]).filter(Boolean), ...maps]);
@@ -48,15 +50,18 @@ function render(file, headingShift, cls, text = null) {
   const marked = new Marked({ gfm: true });
   marked.use({
     renderer: {
-      heading({ tokens, depth }) {
+      heading({ tokens, depth, text: raw }) {
         const lvl = Math.min(depth + headingShift, 6);
-        return `<h${lvl} class="${depth === 1 ? cls + "-title" : ""}">${this.parser.parseInline(tokens)}</h${lvl}>\n`;
+        const id = depth > 1 ? ` id="${idOf(file)}--${slug(raw)}"` : "";
+        return `<h${lvl}${id} class="${depth === 1 ? cls + "-title" : ""}">${this.parser.parseInline(tokens)}</h${lvl}>\n`;
       },
       link({ href, tokens }) {
         const text = this.parser.parseInline(tokens);
         if (/^https?:/.test(href)) return `<a href="${href}">${text}</a>`;
         const target = resolve(dirname(file), href.split("#")[0]);
-        if (inBook.has(target)) return `<a class="xref" href="#${idOf(target)}">${text}</a>`;
+        // note.md#section links jump to that heading (GitHub-style slug), plain note.md links to the note
+        const frag = href.includes("#") ? href.split("#")[1] : "";
+        if (inBook.has(target)) return `<a class="xref" href="#${idOf(target)}${frag ? "--" + frag : ""}">${text}</a>`;
         const other = volumeOfFile(target);
         if (!other) return `<span>${text}</span>`;
         const plain = text.replace(/<[^>]+>/g, "").trim();
@@ -71,10 +76,6 @@ function render(file, headingShift, cls, text = null) {
 const toc = [];
 const run = (t) => `<div class="running" data-chapter="${String(t).replace(/"/g, "&quot;")}"></div>`;
 let body = "";
-if (!vol) {
-  body += `<section class="part" id="part-1">${run("Part 1 · Knowledge")}<h1>Part 1 · Knowledge</h1></section>`;
-  toc.push(`<li class="toc-part"><a href="#part-1">Part 1 · Knowledge</a></li>`);
-}
 const ACCENTS = [["#2b6cb0", "#ebf4fc"], ["#2f855a", "#eaf6ee"], ["#b7791f", "#fdf5e4"], ["#6b46c1", "#f2edfb"], ["#c53030", "#fcecec"], ["#2c7a7b", "#e7f5f5"], ["#97266d", "#fbebf4"], ["#4a5568", "#eff1f4"]];
 const acc = (i) => `style="--accent:${ACCENTS[i % ACCENTS.length][0]};--tint:${ACCENTS[i % ACCENTS.length][1]}"`;
 for (const ch of chapters) {
@@ -86,15 +87,6 @@ for (const ch of chapters) {
   for (const n of ch.notes) {
     body += `<section class="note" id="${idOf(n)}" ${A}>${run(`${chTitle} · ${titleOf(n)}`)}${render(n, 2, "note")}</section>`;
     toc.push(`<li class="toc-note"><a href="#${idOf(n)}">${titleOf(n)}</a></li>`);
-  }
-}
-if (maps.length) {
-  const P2 = vol ? "Maps" : "Part 2 · Maps";
-  body += `<section class="part" id="part-2">${run(P2)}<h1>${P2}</h1><p class="part-sub">Certs, courses and paths. Each line points to the page of the note.</p></section>`;
-  toc.push(`<li class="toc-part"><a href="#part-2">${P2}</a></li>`);
-  for (const m of maps) {
-    body += `<section class="map" id="${idOf(m)}" ${acc(7)}>${run("Maps · " + titleOf(m))}${render(m, 1, "map")}</section>`;
-    toc.push(`<li class="toc-chapter"><a href="#${idOf(m)}">${titleOf(m)}</a></li>`);
   }
 }
 

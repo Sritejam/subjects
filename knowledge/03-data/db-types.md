@@ -24,7 +24,7 @@ flowchart LR
 - **ACE trap:** match the Google product to the access pattern: Cloud SQL (relational), Spanner (relational, global scale), Firestore (document), Bigtable (wide-column), BigQuery (analytics).
 
 **See it, go deeper**
-- 🖼 [ByteByteGo system-design-101](https://github.com/ByteByteGoHq/system-design-101) — the database visuals, including "which database to use" · free · 10 min
+- 🖼 [ByteByteGo: which type of database to use](https://bytebytego.com/guides/how-do-you-decide-which-type-of-database-to-use) — the one-picture decision chart; then [Understanding database types](https://bytebytego.com/guides/understanding-database-types) · free · 10 min
 - 📘 *Designing Data-Intensive Applications*, ch. 2 — data models compared, when a quiz miss points here · book
 
 **Quiz**

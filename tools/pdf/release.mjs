@@ -7,7 +7,7 @@
 //   node release.mjs --set-drive <volume-key> <drive-file-id>   record the Drive id of a volume's current file
 //
 // What it does (not --dry):
-//   1. builds packs/out/<edition>/<Volume> – <edition>.pdf for each changed volume (What changed = CHANGES.md lines for that volume)
+//   1. builds packs/out/<edition>/<Volume>.pdf for each changed volume (no date in the name: the latest is always <Volume>.pdf) (What changed = CHANGES.md lines for that volume)
 //   2. updates packs/manifest.json (per volume: edition, content hash, file name; Drive ids kept until replaced)
 //   3. moves CHANGES.md into packs/changelog.md under the edition, resets CHANGES.md
 //   4. prints a JSON summary for the publish steps (git tag, GitHub Release, Drive)
@@ -59,7 +59,7 @@ const outDir = join(packs, "out", edition);
 mkdirSync(outDir, { recursive: true });
 const built = [];
 for (const { v, hash, prev } of changed) {
-  const file = `${v.title} – ${edition}.pdf`;
+  const file = `${v.title}.pdf`;
   const out = join(outDir, file);
   execFileSync("node", [join(here, "build.mjs"), "--root", root, "--out", out, "--title", "Subjects", "--edition", edition, "--volume", v.key], { stdio: "inherit" });
   built.push({ key: v.key, slug: slugOf(v.key), title: v.title, file, path: out, previousEdition: prev?.edition ?? null, previousDriveId: prev?.driveId ?? null });

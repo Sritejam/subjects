@@ -87,6 +87,7 @@ Answer in 1–3 lines.
 
 Rules:
 - Bold labels (`**Traps and failure modes**`), not `##` headings, below the title, so the note reads as one block like the companion, not a form.
+- **Links go to the exact page, never a home page** (owner, 2026-12-12): the tool page, guide or doc section for that topic (`visualgo.net/en/sorting`, not `visualgo.net`). A link to a section of another note uses `note.md#heading`; the PDF jumps to that heading.
 - **Chapter README "Visual tour"**: each line names the tool and what to do, then `→ [Note](note.md)`; no URL in the README. The full link lives in that note's **See it** box, and the PDF line jumps straight to that box. Tools whose note doesn't exist yet go in one *Coming with future notes:* line.
 - Course references go in the italic line when known: `*… (Udemy Terraform §4–5)*`.
 - No "My notes" section: handwritten notes live in Goodnotes; typed misses live in the tracker.
@@ -103,8 +104,9 @@ Order of the book:
 1. **Cover**, with the edition (e.g. `2027-01`).
 2. **What changed**: new and changed notes in this edition, with page numbers, so you only re-read those.
 3. **Contents**, with page numbers. The PDF also has bookmarks (the Goodnotes outline).
-4. **Part 1 · Knowledge**: one chapter per domain. A chapter opens with a mind map, a visual tour, and its list of notes. Notes follow the order in the chapter README. Each note is followed by its **back page**: Answers, Deeper (⊕ content), Sources, then the ←/→ links.
-5. **Part 2 · Maps**: certs, courses and paths. Each line points to the page of the note, so the book follows any course.
+4. **The chapter**: its domain. A chapter opens with a mind map, a visual tour, and its list of notes. Notes follow the order in the chapter README. Each note is followed by its **back page**: Answers, Deeper (⊕ content), Sources, then the ←/→ links.
+
+**Maps are not printed** (owner, 2026-12-12). Certs, courses and paths stay in `maps/` on GitHub for sessions to read; the PDF holds only knowledge. A link from a note to a map prints as plain text.
 
 Rules:
 - Lato 11 pt, ▸ bullets, A4. The text column is ~150 mm wide; a **~31 mm side column** on the right holds "Before this" and the ⊕ links. Diagrams, code and Deeper panels use the full width. Space next to the side notes is left free for pencil notes.

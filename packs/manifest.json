@@ -6,38 +6,65 @@
     "archiveByVolume": {
       "Full book": "1WRB7UwXhFtEC7YuYaud_lVdcnKX_pIL5"
     },
-    "layout": "Subjects/<Volume> \u2013 <edition>.pdf (latest of each volume); Subjects/Archive/<Volume>/ (older)"
+    "layout": "Subjects/<Volume> – <edition>.pdf (latest of each volume); Subjects/Archive/<Volume>/ (older)"
   },
   "volumes": {
     "02-dsa": {
       "title": "DSA intuition",
       "slug": "dsa",
-      "edition": "2026-12-12",
-      "hash": "590dc5f09b8cde6b",
-      "file": "DSA intuition \u2013 2026-12-12.pdf",
-      "driveId": "1VbOj2_amr_ofzP7fdSUupy0Lu2dSOYBx",
-      "previous": []
+      "edition": "2026-12-12.2",
+      "hash": "62ee8212dbae3592",
+      "file": "DSA intuition.pdf",
+      "driveId": null,
+      "previous": [
+        {
+          "edition": "2026-12-12",
+          "file": "DSA intuition – 2026-12-12.pdf",
+          "driveId": "1VbOj2_amr_ofzP7fdSUupy0Lu2dSOYBx"
+        }
+      ]
     },
     "03-data": {
       "title": "Data and databases",
       "slug": "data",
-      "edition": "2026-12-12",
-      "hash": "623ec4ca7825845f",
-      "file": "Data and databases \u2013 2026-12-12.pdf",
-      "driveId": "1KDuZHrjwN4f6xaqc_AUMi8GhSBt5Gegt",
-      "previous": []
+      "edition": "2026-12-12.2",
+      "hash": "e20f854e4e68e352",
+      "file": "Data and databases.pdf",
+      "driveId": null,
+      "previous": [
+        {
+          "edition": "2026-12-12",
+          "file": "Data and databases – 2026-12-12.pdf",
+          "driveId": "1KDuZHrjwN4f6xaqc_AUMi8GhSBt5Gegt"
+        }
+      ]
     },
     "12-ai": {
       "title": "AI",
       "slug": "ai",
-      "edition": "2026-12-12",
-      "hash": "6c4e2db801f9b828",
-      "file": "AI \u2013 2026-12-12.pdf",
-      "driveId": "1zi70CmRSzEHRjqtHAJQrHQWjSZZRPZXh",
-      "previous": []
+      "edition": "2026-12-12.2",
+      "hash": "b5dfb30b7b875652",
+      "file": "AI.pdf",
+      "driveId": null,
+      "previous": [
+        {
+          "edition": "2026-12-12",
+          "file": "AI – 2026-12-12.pdf",
+          "driveId": "1zi70CmRSzEHRjqtHAJQrHQWjSZZRPZXh"
+        }
+      ]
     }
   },
   "editions": [
+    {
+      "edition": "2026-12-12.2",
+      "tag": "edition-2026-12-12.2",
+      "volumes": [
+        "02-dsa",
+        "03-data",
+        "12-ai"
+      ]
+    },
     {
       "edition": "2026-12-12",
       "tag": "edition-2026-12-12",

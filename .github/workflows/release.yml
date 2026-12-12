@@ -1,7 +1,7 @@
 name: Release edition
 
 # Creating a tag edition-YYYY-MM-DD builds that edition's volumes, puts them in the Drive folder "Subjects"
-# (the previous file of each volume moves to Subjects/Archive/<Volume>/) and attaches them to a GitHub Release.
+# as <Volume>.pdf (the file it replaces moves to Subjects/Archive/<Volume>/<Volume> – <edition>.pdf) and attaches them to a GitHub Release.
 # Setup (once): meta/release-setup.md. Secret RCLONE_CONF = an rclone config with a remote named "gdrive"
 # whose root_folder_id is the "Subjects" folder.
 on:
@@ -49,46 +49,59 @@ jobs:
           export NODE_PATH="$(npm root -g)"
           ED="${TAG#edition-}"
           echo "ED=$ED" >> "$GITHUB_ENV"
-          # volumes listed for this edition in packs/manifest.json; if the tag has no entry, build every volume
-          node -e '
-            const m = require("../../packs/manifest.json");
+          # key <TAB> title <TAB> previous edition, for the volumes listed for this edition in packs/manifest.json
+          # (if the tag has no entry there: every volume)
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { resolve } from "node:path";
+            import { collect } from "./volumes.mjs";
+            const m = JSON.parse(readFileSync("../../packs/manifest.json", "utf8"));
+            const vols = collect(resolve("../..")).volumes;
             const e = (m.editions || []).find((x) => x.edition === process.argv[1]);
-            console.log((e ? e.volumes : Object.keys(m.volumes || {})).join("\n"));
-          ' "$ED" > /tmp/volumes.txt
-          if [ ! -s /tmp/volumes.txt ]; then
-            node -e 'import("./volumes.mjs").then(({collect}) => console.log(collect(require("path").resolve("../..")).volumes.map((v) => v.key).join("\n")))' > /tmp/volumes.txt
-          fi
-          echo "Volumes:"; cat /tmp/volumes.txt
+            for (const key of e ? e.volumes : vols.map((v) => v.key)) {
+              const v = vols.find((x) => x.key === key);
+              if (!v) { console.error("skip " + key + " (no notes)"); continue; }
+              const prev = (m.volumes?.[key]?.previous ?? []).at(-1)?.edition ?? "";
+              console.log([key, v.title, prev].join("\t"));
+            }
+          ' "$ED" > /tmp/volumes.tsv
+          echo "Volumes:"; cat /tmp/volumes.tsv
           mkdir -p "../../packs/out/$ED"
-          while read -r key; do
-            [ -n "$key" ] || continue
-            title="$(node -e 'import("./volumes.mjs").then(({collect}) => { const v = collect(require("path").resolve("../..")).volumes.find((x) => x.key === process.argv[1]); console.log(v ? v.title : "") })' "$key")"
-            [ -n "$title" ] || { echo "skip $key (no notes)"; continue; }
-            node build.mjs --root ../.. --volume "$key" --title Subjects --edition "$ED" --out "../../packs/out/$ED/$title – $ED.pdf"
-          done < /tmp/volumes.txt
+          while IFS=$'\t' read -r key title prev; do
+            node build.mjs --root ../.. --volume "$key" --title Subjects --edition "$ED" --out "../../packs/out/$ED/$title.pdf"
+          done < /tmp/volumes.tsv
           ls -l "../../packs/out/$ED"
 
+      # Drive layout: Subjects/<Volume>.pdf is always the latest (no date in the name).
+      # The file it replaces moves to Subjects/Archive/<Volume>/<Volume> – <its edition>.pdf.
+      # Each uploaded file's Drive description is "edition <ED>": that is how a re-run knows it is already there,
+      # and which edition name the file gets when it is archived.
       - name: Upload to Google Drive
         env:
           RCLONE_CONF: ${{ secrets.RCLONE_CONF }}
         run: |
           if [ -z "$RCLONE_CONF" ]; then echo "::warning::RCLONE_CONF secret not set: skipping Drive (see meta/release-setup.md)"; exit 0; fi
-          sudo apt-get update -qq && sudo apt-get install -y -qq rclone
+          curl -fsSL https://rclone.org/install.sh | sudo bash   # current rclone: Drive metadata needs v1.65+
           mkdir -p ~/.config/rclone && printf '%s\n' "$RCLONE_CONF" > ~/.config/rclone/rclone.conf
-          existing="$(rclone lsf gdrive: --files-only)"
-          for f in "packs/out/$ED"/*.pdf; do
-            name="$(basename "$f")"
-            title="${name% – *}"
-            if grep -Fxq "$name" <<<"$existing"; then echo "already in Drive: $name"; continue; fi
-            # previous editions of this volume -> Archive/<Volume>/
-            grep -F "$title – " <<<"$existing" | while read -r old; do
+          rclone lsf gdrive: --files-only > /tmp/drive.txt
+          while IFS=$'\t' read -r key title prev; do
+            f="packs/out/$ED/$title.pdf"; name="$title.pdf"
+            # older dated names (before 2026-12-13) -> Archive/<Volume>/ as they are
+            grep -F "$title – " /tmp/drive.txt | while read -r old; do
               [ "${old% – *}" = "$title" ] || continue
-              echo "archive: $old"
-              rclone moveto "gdrive:$old" "gdrive:Archive/$title/$old"
+              echo "archive (old name): $old"; rclone moveto "gdrive:$old" "gdrive:Archive/$title/$old"
             done
-            echo "upload: $name"
-            rclone copyto "$f" "gdrive:$name"
-          done
+            if grep -Fxq "$name" /tmp/drive.txt; then
+              info="$(rclone lsjson --stat -M "gdrive:$name")"
+              desc="$(jq -r '.Metadata.description // ""' <<<"$info")"
+              if [ "$desc" = "edition $ED" ]; then echo "already in Drive: $name ($desc)"; continue; fi
+              case "$desc" in "edition "*) old_ed="${desc#edition }" ;; *) old_ed="${prev:-$(jq -r '.ModTime[0:10]' <<<"$info")}" ;; esac
+              echo "archive: $name -> Archive/$title/$title – $old_ed.pdf"
+              rclone moveto "gdrive:$name" "gdrive:Archive/$title/$title – $old_ed.pdf"
+            fi
+            echo "upload: $name (edition $ED)"
+            rclone copyto -M --metadata-set "description=edition $ED" "$f" "gdrive:$name"
+          done < /tmp/volumes.tsv
 
       - name: GitHub Release with the PDFs
         env:

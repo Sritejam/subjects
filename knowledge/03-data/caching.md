@@ -73,8 +73,8 @@ sequenceDiagram
 </details>
 
 **See it, go deeper**
-- 🧪 [Paperdraw](https://paperdraw.dev) — draw client → app → DB, run traffic, add a cache, then kill it and watch the DB · free · 15 min
-- 🖼 [ByteByteGo system-design-101](https://github.com/ByteByteGoHq/system-design-101) — the caching visuals: where caches sit, eviction, top strategies · free · 10 min
+- 🧪 [Paperdraw simulator](https://paperdraw.dev/?canvas) — draw client → app → DB, run traffic, add a cache, then kill it and watch the DB · free · 15 min
+- 🖼 ByteByteGo visuals: [where caches sit](https://bytebytego.com/guides/cache-systems-every-developer-should-know), [eviction](https://bytebytego.com/guides/most-popular-cache-eviction), [top 5 strategies](https://bytebytego.com/guides/top-5-caching-strategies) · free · 10 min
 - 🖼 [MDN request collapse diagram](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#request_collapse) — many clients, one origin request · free · 2 min
 - 📘 [System Design Primer: Cache](https://github.com/donnemartin/system-design-primer#cache) — all four update patterns on one page, with diagrams · free · 15 min
 

@@ -28,8 +28,8 @@ _Bottom to top: O(1), O(log n), O(n), O(n log n), O(n²)._
 - **Interview trap:** O(n + m) is not O(n) when m can be large; keep both inputs.
 
 **See it, go deeper**
-- 🧪 [VisuAlgo: sorting](https://visualgo.dev) — run bubble sort and merge sort on the same 30 items and count the steps · free · 10 min
-- 🧪 [AlgoVision](https://www.algovision.dev) — edit the input and scrub the timeline to see why one algorithm is faster · free · 10 min
+- 🧪 [VisuAlgo: sorting](https://visualgo.net/en/sorting) — run bubble sort and merge sort on the same 30 items and count the steps · free · 10 min
+- 🧪 [AlgoVision: merge sort](https://www.algovision.dev/m/merge-sort) — edit the input array and scrub the timeline to watch the halving and merging that make it O(n log n) · free · 10 min
 - 📘 *Grokking Algorithms*, ch. 1 — the gentlest explanation of Big O with pictures · book
 
 **Quiz**

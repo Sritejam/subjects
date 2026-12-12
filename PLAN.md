@@ -25,8 +25,8 @@ It summarizes and points; it does not re-teach at course length. Visuals come fi
 | D2 | **Companion style** for notes, exactly as in [STYLE.md §4](STYLE.md). No front matter. No "my notes" section. |
 | D3 | **Grounded, not from AI memory.** Notes are written from official pages that were actually read; every fact carries `<sup>n</sup>`; unsourced points are marked ⚠. A source record per note in `sources/`. [STYLE.md §12](STYLE.md) |
 | D4 | **⊕ expandables** for prereqs, edge cases and optimisations. Expand on GitHub; in the PDF they are tappable lines + a Deeper page with back links. |
-| D5 | **One PDF per subject ("volume")**, released as **editions** (`YYYY-MM-DD`). A volume = one knowledge domain + the maps that point mostly into it. Cover · What changed (this volume only) · Contents · chapter · notes (each with its back page: answers, deeper, sources) · Maps. Only volumes whose content changed get a new edition, so the owner re-imports only those. Links into another volume print as "Title (Volume volume)", not tappable. The full one-file book is still built by CI as a check. [STYLE.md §4b](STYLE.md) |
-| D6 | **Delivery via Google Drive**, folder **`Subjects`**: the latest file of each volume sits directly in `Subjects/` (`AI – 2026-12-12.pdf`); when a volume gets a new edition its old file moves to `Subjects/Archive/<Volume>/`. `Archive/Full book/` keeps the early one-file books. No `Current/` folder. The owner imports from the iPad Files picker. |
+| D5 | **One PDF per subject ("volume")**, released as **editions** (`YYYY-MM-DD`). A volume = one knowledge domain. Cover · What changed (this volume only) · Contents · chapter · notes (each with its back page: answers, deeper, sources). **Maps are not printed** (owner, 2026-12-12): they stay on GitHub for sessions to use. Only volumes whose content changed get a new edition, so the owner re-imports only those. Links into another volume print as "Title (Volume volume)", not tappable. The full one-file book is still built by CI as a check. [STYLE.md §4b](STYLE.md) |
+| D6 | **Delivery via Google Drive**, folder **`Subjects`**: the latest file of each volume sits directly in `Subjects/` with **no date in the name** (`AI.pdf`; owner, 2026-12-12); when a volume gets a new edition its old file moves to `Subjects/Archive/<Volume>/<Volume> – <edition>.pdf`. The Drive file's description says `edition <ED>`. `Archive/Full book/` keeps the early one-file books. No `Current/` folder. The owner imports from the iPad Files picker. |
 | D6b | **Versioning and automation:** each release is a git tag `edition-YYYY-MM-DD`. Creating the tag runs `.github/workflows/release.yml`: it builds that edition's volumes, uploads them to Drive (archiving the previous file of each) and attaches them to a GitHub Release. Setup once: [meta/release-setup.md](meta/release-setup.md). `packs/manifest.json` lists each edition's volumes and commit; `packs/changelog.md` keeps every edition's changes. PDFs are never committed. |
 | D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
 | D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
@@ -47,7 +47,7 @@ subjects/
 ├── knowledge/           NOTES, the only content (12 domains, below)
 │   └── NN-domain/README.md   chapter intro: mind map, visual tour, ordered list of notes
 ├── sources/NN-domain/<note>.md   source record per note (not printed)
-├── maps/                certs/, courses/, paths/  (printed as Part 2 of the book)
+├── maps/                certs/, courses/, paths/  (on GitHub only; not printed)
 ├── tracker/             NN-domain.md: status table, key-point checkboxes, misses
 ├── resources/catalog.md every resource once (link, type, free/paid, licence, verified date)
 ├── CHANGES.md           "What changed" for the next edition (reset after each release)
@@ -93,7 +93,7 @@ subjects/
 
 ### 4c. "Release an edition"
 1. `cd tools/pdf && npm ci && node release.mjs --dry`: lists changed volumes (content hash vs `packs/manifest.json`). Use `--all` only after a layout change.
-2. `node release.mjs`: builds `packs/out/<edition>/<Volume> – <edition>.pdf` for each changed volume, adds the edition (and its volumes) to the manifest, moves `CHANGES.md` into `packs/changelog.md`, resets `CHANGES.md`.
+2. `node release.mjs`: builds `packs/out/<edition>/<Volume>.pdf` for each changed volume, adds the edition (and its volumes) to the manifest, moves `CHANGES.md` into `packs/changelog.md`, resets `CHANGES.md`.
 3. Look at each PDF (3–4 pages as images): contents numbers, footer, a ⊕ link, an "Answer p.N" link, no code.
 4. Commit and push. Put the commit id in `packs/manifest.json` → `editions[0].commit` (commit + push again).
 5. **Publishing is done by the tag.** Cloud sessions cannot create tags (the proxy refuses; don't work around it). Tell the owner: *"Edition `<edition>` is ready: create tag `edition-<edition>` on `main` (github.com → Releases → Draft a new release)."* The workflow then uploads to Drive and makes the GitHub Release.

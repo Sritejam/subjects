@@ -18,3 +18,8 @@ So the book holds **knowledge for planning, connecting dots and architecting**: 
 - Do not assume my background; run a diagnostic and tailor the plan to what I pass.
 - Check online, not from memory, and give complete lists with all links, nothing trimmed or filtered.
 - Include only what is needed, and draft carefully.
+
+## The PDFs (owner, 2026-12-12)
+- One PDF per subject, named without a date (`AI.pdf`); old editions go to `Archive/<Volume>/`, dated there.
+- No maps (certs, courses, paths) in the PDFs. They stay on GitHub for AI sessions to reference.
+- Every link goes to the exact page for that topic, never a site's home page.

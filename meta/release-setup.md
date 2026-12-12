@@ -1,6 +1,6 @@
 # Release setup (once)
 
-The workflow [.github/workflows/release.yml](../.github/workflows/release.yml) runs when a tag `edition-YYYY-MM-DD` is created. It builds that edition's volumes, puts them in the Google Drive folder **Subjects** (the previous file of each volume moves to `Subjects/Archive/<Volume>/`) and attaches them to a GitHub Release.
+The workflow [.github/workflows/release.yml](../.github/workflows/release.yml) runs when a tag `edition-YYYY-MM-DD` is created. It builds that edition's volumes, puts them in the Google Drive folder **Subjects** as `<Volume>.pdf` (the file it replaces moves to `Subjects/Archive/<Volume>/<Volume> – <edition>.pdf`) and attaches them to a GitHub Release.
 
 To reach your Drive, GitHub needs one secret, made with [rclone](https://rclone.org) on your own computer (it opens a Google sign-in in your browser, so it can't be done from a cloud session).
 

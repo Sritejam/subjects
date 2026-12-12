@@ -2,7 +2,7 @@
 
 My revision book and knowledge tracker. I learn through full Udemy courses; this repo fills the gaps, revises what I forget and tracks what I know.
 
-- **Read:** one PDF per subject (a *volume*: DSA, Data, AI, …). The latest of each sits in the Google Drive folder **Subjects** as `<Volume> – YYYY-MM-DD.pdf`; older ones move to `Subjects/Archive/<Volume>/`. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
+- **Read:** one PDF per subject (a *volume*: DSA, Data, AI, …). The latest of each sits in the Google Drive folder **Subjects** as `<Volume>.pdf` (e.g. `AI.pdf`); older editions move to `Subjects/Archive/<Volume>/<Volume> – YYYY-MM-DD.pdf`. Maps (certs, courses, paths) are not in the PDFs; they stay here. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
 - **Release:** creating a git tag `edition-YYYY-MM-DD` (GitHub → Releases → Draft a new release) runs [the release workflow](.github/workflows/release.yml): it builds the volumes, puts them in Drive and makes a GitHub Release. One-time setup: [meta/release-setup.md](meta/release-setup.md). History: [packs/changelog.md](packs/changelog.md), [packs/manifest.json](packs/manifest.json).
 - **Write:** notes are written by Claude sessions from official sources only, with every fact cited. Ask a session "add X" or "I finished §5".
 

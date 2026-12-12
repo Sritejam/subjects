@@ -22,6 +22,7 @@ mindmap
 **Visual tour** — use in this order; each line jumps to the note where the visual lives
 - 🖼 ByteByteGo database visuals — "which database to use" → [Database types](db-types.md)
 - 🧪 Paperdraw — add a cache, then kill it and watch the database → [Caching](caching.md)
+- 🧪 System Design in Depth — replication, then consensus simulators → [Replication and consistency](replication-consistency.md)
 
 *Coming with future notes:* DSA Animator SQL (SQL) · PlanetScale B-trees and Indexing visualized (Indexes and B-trees)
 

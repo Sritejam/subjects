@@ -1,5 +1,12 @@
 # Edition changelog
 
+## 2026-12-12.2
+
+Volumes: DSA intuition, Data and databases, AI
+
+- Links in See it boxes now open the exact tool page for the topic, not the site's home page: [Big O](knowledge/02-dsa/big-o.md) (VisuAlgo sorting, AlgoVision merge sort), [Caching](knowledge/03-data/caching.md) (Paperdraw simulator, three ByteByteGo caching visuals), [Database types](knowledge/03-data/db-types.md) (ByteByteGo "which database" chart), [Replication and consistency](knowledge/03-data/replication-consistency.md) (replication and consensus simulators).
+- The AI volume no longer prints the CCDV-F course map; maps stay on GitHub. See the [AI chapter](knowledge/12-ai/README.md).
+
 ## 2026-12-12
 
 Volumes: DSA intuition, Data and databases, AI
