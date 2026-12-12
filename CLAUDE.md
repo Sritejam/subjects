@@ -1,6 +1,6 @@
 # Rules for Claude sessions in this repo
 
-Read these before doing anything: **[PLAN.md](PLAN.md)** (what to do next, workflows, environment facts) and **[STYLE.md](STYLE.md)** (how notes look, how they are sourced).
+Read these before doing anything: **[TODO.md](TODO.md)** (everything still open), **[PLAN.md](PLAN.md)** (what to do next, workflows, environment facts) and **[STYLE.md](STYLE.md)** (how notes look, how they are sourced).
 
 ## The owner
 - Learns through full Udemy courses; uses this repo to revise, fill gaps and track. Reads the book PDF on iPad in Goodnotes.
@@ -8,6 +8,7 @@ Read these before doing anything: **[PLAN.md](PLAN.md)** (what to do next, workf
 - Preferences ([meta/preferences.md](meta/preferences.md)): check online, not from memory; complete lists with all links; don't assume background; visual, interactive, free tools first; concepts before syntax.
 
 ## Hard rules
+0. **TODO.md is the one to-do list.** At the start of a session (and whenever the owner says "continue"), read it and tell the owner the open **For you** items in a few short lines, then work through **For the next session**. Whenever you ask the owner to do something, leave work unfinished, or spot a problem you don't fix, add a dated line to TODO.md in the same commit. Tick lines when done. Never leave a to-do only in the chat.
 1. **Never write a fact from memory.** Read the official source first (STYLE.md §12), record it in `sources/`, cite it with `<sup>n</sup>`. If you can't source it, mark it `⚠ … not yet sourced` and list it under "Still needed".
 2. **One concept, one home.** Before creating a note, search `knowledge/` for an existing one; extend it instead of duplicating.
 3. **Follow STYLE.md exactly** (companion layout, ⊕ expandables, icons, plain English, own words). No front matter in notes; tracking only in `tracker/`.
@@ -20,6 +21,8 @@ Read these before doing anything: **[PLAN.md](PLAN.md)** (what to do next, workf
 ## Handy commands
 ```bash
 cd tools/pdf && npm ci
-node build.mjs --root ../.. --out ../../packs/subjects-$(date +%F).pdf --title "Subjects" --edition $(date +%F)
-pdftotext -layout ../../packs/subjects-*.pdf - | grep -E "p\. [0-9]+$"   # footer check
+node release.mjs --dry                                   # which volumes changed since their last edition
+node build.mjs --root ../.. --volume 12-ai --out /tmp/ai.pdf --edition test   # one volume, to check by eye
+node release.mjs                                         # release: builds changed volumes, manifest, changelog (PLAN 4c)
+pdftotext -layout /tmp/ai.pdf - | grep -E "p\. [0-9]+$"  # footer check
 ```

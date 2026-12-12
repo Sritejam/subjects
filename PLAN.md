@@ -159,6 +159,11 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
 - [ ] Redo the 3 non-caching sample notes (Big O, DB types, replication) to the grounded standard
 - [ ] Release edition 1 to Drive (4c)
 
+### Phase 3b: full topic outline per subject (before writing more notes in a subject)
+- [ ] For each subject, check `tracker/NN-*.md` "Planned notes" (today: only the top-level items of the old checklists) against the official syllabus, exam guide or docs index for it; add missing topics and sub-topics, each with its source. Mark overlaps (one concept, one home). Start with the subject the owner is studying (AI / CCDV-F), then the core path (01–04, 11).
+- [ ] Draw each chapter README mind map from that outline (4–5 branches, children under them).
+- [ ] Notes are then written from the outline, in course order; each edition adds the ones written since the last. The PDF shows only written notes unless the owner approves showing planned ones (TODO.md).
+
 ### Phase 4: rolling editions (ongoing)
 - [ ] Cert maps from the official exam guides (now reachable): GCP ACE, PCSE, Terraform 004, GH-200, CCDV-F, LCAE, NCP-AAI, each objective → note or `_no note yet_`
 - [ ] Domains in order: core path (01–04, 11) → the owner's next course → cloud (07–10) → AI (12)
@@ -168,6 +173,9 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
 - [ ] `quiz`, `revise`, `log-miss` skills; tracker review dates; re-check notes whose sources are > 12 months old
 
 ## 7. Open items (ask the owner when relevant)
+
+All open owner items are also in [TODO.md](TODO.md), which every session reads first.
+
 
 1. ~~Current course~~ (done: CCDV-F, Domain 5). Still useful: the lecture list of the course, for §-level mapping.
 2. List of finished and planned courses (for `maps/courses/`).

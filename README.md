@@ -20,7 +20,7 @@ My revision book and knowledge tracker. I learn through full Udemy courses; this
 
 ## The rules
 
-[PLAN.md](PLAN.md) is the plan and the to-do list · [STYLE.md](STYLE.md) is how notes look and how they are sourced · [CLAUDE.md](CLAUDE.md) is what every Claude session reads first · [CHANGES.md](CHANGES.md) is what the next edition will say is new.
+[TODO.md](TODO.md) is everything still open, for you and for the next session · [PLAN.md](PLAN.md) is the plan · [STYLE.md](STYLE.md) is how notes look and how they are sourced · [CLAUDE.md](CLAUDE.md) is what every Claude session reads first · [CHANGES.md](CHANGES.md) is what the next edition will say is new.
 
 ## Build the book yourself
 
