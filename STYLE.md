@@ -8,7 +8,7 @@ Fixed **before** migration so every note looks and reads the same. If something 
 2. **One concept, one home.** Content is written once in `knowledge/`. Everywhere else links to it. Never copy a paragraph between files.
 3. **Short and skimmable.** Title + italic line + diagram fit on one screen; every bullet starts with a bold phrase you can skim. Depth goes behind links.
 4. **Curated, not complete.** Each note gets the best 1–3 resources, not every resource. The full list lives in `resources/catalog.md`.
-5. **Honest sources.** Every external fact or outline says where it came from and whether it was checked.
+5. **Grounded in official sources.** Notes are written from official docs and specs that were actually read, not from AI memory. Every fact carries a source number; unsourced points are marked ⚠ (§12).
 
 ## 2. Files and names
 
@@ -40,13 +40,30 @@ Modelled on the course companion PDFs: a heading, one italic line saying what it
 
 *One italic sentence: what this is and the single trade-off that matters.*
 
+**Before this:** [Prereq note](../x.md) · [Another](../y.md)
+
+<details><summary>⊕ Prereq: short refresher for a prereq that has no note</summary>
+
+- 2–4 sourced bullets.<sup>1</sup>
+</details>
+
 <one Mermaid diagram (or credited image) — the visual you should remember>
 
-- **Bold lead-in that states the fact.** Then 1–3 sentences of detail: numbers, decision rules, when to choose what.
+- **Bold lead-in that states the fact.** Then 1–3 sentences of detail: numbers, decision rules, when to choose what.<sup>1</sup>
 - … 4–8 bullets total, in learning order. Each bullet stands alone when skimmed.
 
 **Traps and failure modes**
 - **Name:** what goes wrong, how you'd notice, the fix. Include abuse/security and exam traps here.
+
+<details><summary>⊕ Edge case: name</summary>
+
+- Sourced bullets.<sup>2</sup>
+</details>
+
+<details><summary>⊕ Optimisation: name</summary>
+
+- Sourced bullets.<sup>2</sup>
+</details>
 
 **See it, go deeper**
 - 🧪 [Tool](url) — what to do there · free · ~10 min   (max 3 lines, visual/interactive first)
@@ -59,6 +76,10 @@ Modelled on the course companion PDFs: a heading, one italic line saying what it
 Answer in 1–3 lines.
 </details>
 
+**Sources** · checked YYYY-MM-DD
+1. Publisher — [Page title](url) · official
+2. Publisher — [Page title](url) · vendor
+
 ---
 ← [prereq](../x.md) · → [next](../y.md) · ↔ [compare](../z.md)
 ```
@@ -68,6 +89,9 @@ Rules:
 - Course references go in the italic line when known: `*… (Udemy Terraform §4–5)*`.
 - No "My notes" section: handwritten notes live in Goodnotes; typed misses live in the tracker.
 - Empty parts are left out, not marked TODO; the tracker shows what's missing.
+- **Expandables (⊕):** `<details>` whose summary starts with `⊕ Prereq:`, `⊕ Edge case:` or `⊕ Optimisation:`. Keep the main bullets to what you must know; put the rest here. On GitHub and Obsidian they expand in place. In the PDF each becomes a tappable line with a page number, and its content moves to a **Deeper** panel at the end of the note with a "↩ back" link. Quiz `<details>` have no ⊕.
+- **Before this:** prereq notes as links (the PDF shows their page numbers). A prereq with no note of its own gets a `⊕ Prereq:` refresher instead.
+- **Source numbers:** every fact ends with `<sup>n</sup>` pointing into **Sources**. See §12.
 
 ## 4b. Print / iPad (Goodnotes): one book, in editions
 
@@ -155,3 +179,24 @@ Each vendored repo gets a row in `vendor/README.md`: name, licence, pinned commi
 1. Check it against the rubric: visual/interactive? free? short? maintained (last update)? reputable or official? licence?
 2. Add one row to `resources/catalog.md`.
 3. Add it to at most the 1–2 notes it fits best (See it / Learn it), replacing a weaker one if the list is full.
+
+## 12. Grounding: every fact has a source
+
+Notes are written from sources that were actually read, not from an AI model's memory.
+
+**Source tiers** (use the highest tier that covers the point):
+1. **Official**: the spec or standard (RFC, language spec), the vendor's own docs for its product, the official exam guide.
+2. **Vendor docs for a general concept**: e.g. Redis docs for caching patterns. Say which product they describe.
+3. **Reference**: MDN, well-known textbooks, the original paper. Fine for concepts, never for exam facts.
+4. **Secondary** (blogs, courses, videos): may go in **See it, go deeper**, but cannot be the only source of a fact.
+
+**How a note is written**
+1. **Find the official pages** for the topic: the exam guide objectives (for cert notes), the product docs, the spec. Many docs are published as source on GitHub (github/docs, kubernetes/website, golang/website, hashicorp/web-unified-docs, mdn/content, redis/docs, python/cpython `Doc/`); read those when the website is blocked.
+2. **Read them and list their main points** in a source record, `sources/<domain>/<note>.md`: one row per source (link, tier, repo path, commit or date read), then the coverage list.
+3. **Write the note from that list**: main bullets for what you must know, ⊕ for prereqs, edge cases and optimisations. Every fact gets `<sup>n</sup>`.
+4. **Coverage check:** each main point of each source is marked ✔ main text, ⊕ expandable, or ✗ left out *with a reason* (e.g. "belongs in the CDN note"). For cert notes, every exam objective must map to a note or be listed as a gap.
+5. **Anything not sourced** is marked `⚠ … not yet sourced` in the note and listed under **Still needed** in the source record. It is never stated as fact without the ⚠.
+6. **Re-check:** the source record keeps the date read; notes older than ~12 months, or whose product had a major release, are re-checked (the tracker flags them).
+
+Text is written in our own words. Short code, command names and config keys may be quoted exactly.
+

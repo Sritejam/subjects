@@ -141,6 +141,15 @@ code{font-family:"DejaVu Sans Mono",monospace;font-size:9pt}
 section.answers h2{font-size:12pt;margin:14px 0 4px}
 section.answers p{margin:3px 0}
 hr{border:0;border-top:1px solid #ccc;margin:14px 0 6px}
+p.deep-link{margin:3px 0;font-weight:700}
+.deeper{margin-top:16px}
+.deeper-head{font-weight:700;font-size:12pt;margin:0 0 6px;border-top:2px solid #888;padding-top:6px}
+.deep{background:#f3f3f3;border-left:3px solid #888;padding:4px 10px;margin:8px 0;break-inside:avoid}
+.deep-title{font-weight:700;margin:2px 0 4px}
+.deep p.back{text-align:right;margin:2px 0;font-size:9pt}
+sup{font-size:6.5pt;color:#888;line-height:0}
+p.sources-head,ol.sources{font-size:8.5pt;color:#444}
+ol.sources li{margin:1px 0}
 hr + p{font-size:9pt;color:#444}
 </style></head><body>
 <section class="cover"><h1>${opt.title}</h1><p>Revision companion · edition ${opt.edition}</p></section>
@@ -164,6 +173,36 @@ await page.evaluate(async () => {
     d.className = "mermaid";
     d.textContent = c.textContent;
     c.parentElement.replaceWith(d);
+  });
+  // Expandables: <details> whose summary starts with ⊕ (prereq, edge case, optimisation).
+  // In place: a tappable line with a page number. Content: a "Deeper" panel at the end of the note, with a back link.
+  let dn = 0;
+  document.querySelectorAll("section.note").forEach((note) => {
+    const deep = [...note.querySelectorAll("details")].filter((d) => d.querySelector("summary")?.textContent.trim().startsWith("⊕"));
+    if (!deep.length) return;
+    const panel = document.createElement("div");
+    panel.className = "deeper";
+    panel.innerHTML = `<p class="deeper-head">Deeper · ${note.querySelector(".note-title")?.textContent ?? ""}</p>`;
+    note.appendChild(panel);
+    deep.forEach((d) => {
+      const id = "deep-" + ++dn;
+      const s = d.querySelector("summary");
+      const label = s.innerHTML.trim();
+      s.remove();
+      const stub = document.createElement("p");
+      stub.className = "deep-link";
+      stub.id = id + "-from";
+      stub.innerHTML = `<a class="xref" href="#${id}">${label}</a>`;
+      d.replaceWith(stub);
+      panel.insertAdjacentHTML("beforeend", `<div class="deep" id="${id}"><p class="deep-title">${label}</p>${d.innerHTML}<p class="back"><a class="xref" href="#${id}-from">↩ back</a></p></div>`);
+    });
+  });
+  // Sources list: smaller print
+  document.querySelectorAll("section.note p > strong").forEach((b) => {
+    if (!b.textContent.startsWith("Sources")) return;
+    const ol = b.parentElement.nextElementSibling;
+    b.parentElement.classList.add("sources-head");
+    if (ol?.tagName === "OL") ol.classList.add("sources");
   });
   // Quiz: questions stay with writing space; answers move to the answer key, grouped by note
   const key = document.querySelector("section.answers");

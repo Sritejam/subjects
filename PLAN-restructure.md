@@ -59,6 +59,7 @@ subjects/
 │   ├── cloud-track.md        GH-200 → Terraform → ACE → GKE → PCSE
 │   └── ai-track.md           LLM fundamentals → CCDV-F → LCAE → NCP-AAI
 │
+├── sources/                  SOURCE RECORDS (not in the book): per note, the official pages read, commit/date, coverage ✔/⊕/✗ (STYLE.md §12)
 ├── tracker/                  TRACKING DATA (not in notes): per-domain status, confidence, review dates, covered_by, depth,
 │                             tickable key points, misses. Updated by the AI skills.
 │
