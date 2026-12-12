@@ -1,0 +1,153 @@
+# Subjects: master plan
+
+Status: **approved 2026-12-12**. This file is the plan every session follows. Background and research: [PLAN-restructure.md](PLAN-restructure.md) (history, not instructions). House style: [STYLE.md](STYLE.md). Session rules: [CLAUDE.md](CLAUDE.md).
+
+---
+
+## 1. What this repo is
+
+The owner learns mainly through **full Udemy courses**, then forgets sub-topics, meets gaps the course skipped, or lacks prerequisites. This repo is:
+
+- a **revision book**: one PDF of every subject, read and annotated on **iPad in Goodnotes** with Apple Pencil;
+- a **gap filler**: sub-topics a course skipped or went light on, and the foundations it assumed;
+- a **knowledge tracker** run by AI skills (what's covered, from which course, what's due for revision).
+
+It summarizes and points; it does not re-teach at course length. Visuals come first (hand-picked interactive tools, diagrams, visual repos).
+
+## 2. Decisions (all approved)
+
+| # | Decision |
+|---|---|
+| D1 | **One concept, one home.** Content lives once in `knowledge/`. Certs, courses and paths are *maps* that link to notes. |
+| D2 | **Companion style** for notes, exactly as in [STYLE.md §4](STYLE.md). No front matter. No "my notes" section. |
+| D3 | **Grounded, not from AI memory.** Notes are written from official pages that were actually read; every fact carries `<sup>n</sup>`; unsourced points are marked ⚠. A source record per note in `sources/`. [STYLE.md §12](STYLE.md) |
+| D4 | **⊕ expandables** for prereqs, edge cases and optimisations. Expand on GitHub; in the PDF they are tappable lines + a Deeper page with back links. |
+| D5 | **One book PDF for all subjects**, released as **editions** (`YYYY-MM-DD`). Cover · What changed · Contents · Part 1 Knowledge · Part 2 Maps · Answer key. Colour per chapter, coloured blocks, side column. [STYLE.md §4b](STYLE.md) |
+| D6 | **Delivery via Google Drive**: each edition is uploaded as a new file to the Drive folder **`Subjects`**. The owner imports it into Goodnotes from the iPad Files picker. Not GitHub downloads. |
+| D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
+| D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
+| D9 | **Granularity:** one note per concept (~150 notes in the end). |
+| D10 | **Order of writing:** the chapter(s) for the owner's **current Udemy course** first, then the core path, then cloud and AI tracks. |
+| D11 | Work happens in **Claude Code sessions** (desktop or mobile), on demand: the owner asks "add X" / "I finished §5"; the session grounds, writes, builds, publishes. |
+| D12 | Visual resources: **link** by default; embed only MIT / Apache-2.0 / CC BY with credit; vendoring as submodules is **not** done for now (links only). |
+
+## 3. Target layout
+
+```
+subjects/
+├── README.md            short intro + how to get the book + dashboard (generated)
+├── CLAUDE.md            rules for every Claude session in this repo
+├── PLAN.md              this plan (status ticks in §6)
+├── STYLE.md             house style + grounding rules
+├── .claude/skills/      add-topic, build-book, publish-edition, course-map, course-progress, quiz, revise, log-miss, add-resource
+├── knowledge/           NOTES, the only content (12 domains, below)
+│   └── NN-domain/README.md   chapter intro: mind map, visual tour, ordered list of notes
+├── sources/NN-domain/<note>.md   source record per note (not printed)
+├── maps/                certs/, courses/, paths/  (printed as Part 2 of the book)
+├── tracker/             NN-domain.md: status table, key-point checkboxes, misses
+├── resources/catalog.md every resource once (link, type, free/paid, licence, verified date)
+├── CHANGES.md           "What changed" for the next edition (reset after each release)
+├── packs/               built PDFs (git-ignored except the latest, see §5)
+├── tools/pdf/           book builder (node)
+├── meta/                preferences, how-to-learn, books, verification notes (moved from _about/)
+└── archive/             old 00–17 checklist folders, read-only, for reference during migration
+```
+
+**Domains** (`knowledge/`):
+
+| Folder | Covers | Feeds maps |
+|---|---|---|
+| `01-foundations` | shell, git, pull requests, HTTP & DNS, containers | core path |
+| `02-dsa` | structures, Big O, sorting/searching, recursion | core path |
+| `03-data` | DB types, SQL, indexes & B-trees, caching, replication & consistency | core, ACE |
+| `04-system-design` | building blocks, scaling, reliability patterns, state & sessions, estimation, case studies | core |
+| `05-languages` | memory management (Go/Rust/Python), Go basics → concurrency → tooling | core, Go |
+| `06-apis` | REST/gRPC/GraphQL, resource design, OpenAPI contracts, idempotency & pagination | APIs |
+| `07-delivery` | CI/CD concepts, GitHub Actions (workflows, actions, runners, secrets/OIDC, enterprise), versioning, Terraform (IaC, workflow, state, modules, HCP) | GH-200, Terraform 004, ACE |
+| `08-cloud-gcp` | resource hierarchy & billing, IAM & service accounts, compute, storage & data, networking, operations | ACE, PCSE |
+| `09-kubernetes-gke` | k8s objects, cluster modes, GKE networking, GKE security, scaling & upgrades | GKE, ACE |
+| `10-security` | authn/authz, secrets, injection, least privilege, supply chain, KMS/DLP, SCC & compliance | PCSE, core |
+| `11-observability` | logs/metrics/traces, SLOs & alerting | core, ACE, PCSE |
+| `12-ai` | LLM fundamentals, prompting & context, structured output, RAG, tools & MCP, agents, evals, safety, LLMOps; `platforms/` (Claude API, Claude Code, Agent SDK, LangChain/LangGraph, LangSmith, NVIDIA NIM/NeMo) | CCDV-F, LCAE, NCP-AAI |
+
+**Maps** (`maps/`): `certs/` ccdv-f, gcp-ace, gcp-pcse, lcae, ncp-aai, terraform-004, gh-200 · `courses/` one per Udemy course · `paths/` core-engineering, cloud-track, ai-track. Overlap table (which old folder goes where): [PLAN-restructure.md §2](PLAN-restructure.md).
+
+## 4. Workflows (what a session does)
+
+### 4a. "Add topic X" / "write the notes for chapter Y"
+1. Read [CLAUDE.md](CLAUDE.md), this plan, [STYLE.md](STYLE.md). Look at the existing chapter README and tracker.
+2. **Find official sources** (STYLE §12 tiers). Exam guides for cert topics. If a website is blocked, look for its docs-as-code repo on GitHub (`git clone --depth 1 --filter=blob:none --no-checkout`, then `git checkout HEAD -- <path>`; never `git grep` across a blobless clone, it downloads everything).
+3. **Write the source record** `sources/NN-domain/<note>.md` (table of sources + coverage ✔/⊕/✗ + Still needed).
+4. **Write the note** in `knowledge/NN-domain/<note>.md` from that record. Add it to the chapter README's note list (order = reading order) and to the tracker. Link from the relevant maps.
+5. **Check:** run every "Try it" snippet; check every link resolves; every fact has `<sup>n</sup>` or ⚠.
+6. Add a line to `CHANGES.md` (`- **New:** [Title](knowledge/…)` or `- **Changed:** …: what changed`).
+7. Commit per note (or small group), push.
+
+### 4b. "I'm starting / finished part of course Z"
+- Starting: owner pastes the curriculum (Udemy pages can't be read). Create `maps/courses/<id>.md`: `§ | Section | Notes | Done | Depth`. Missing notes become the next "add topic" work, in course order.
+- Progress: tick in the course map and tracker; ask the owner to rate depth (deep / ok / light / skipped); light/skipped sections get gap notes or ⊕ prereqs.
+
+### 4c. "Release an edition"
+1. Build: `cd tools/pdf && npm ci && node build.mjs --root ../.. --out ../../packs/subjects-YYYY-MM-DD.pdf --title "Subjects" --edition YYYY-MM-DD`.
+2. Look at the PDF (read 3–4 pages as images): contents numbers, footer, a ⊕ link, a diagram.
+3. Upload to Google Drive folder `Subjects` with the Drive connector (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`, `base64Content` as a file reference `sha256:<hex>:<absolute path>`; get the hex with `sha256sum`). Title: `Subjects – YYYY-MM-DD.pdf`. Each edition is a new file (Drive's update tool cannot replace content). If the connector isn't available in the session, say so and leave the PDF in `packs/`.
+4. Move `CHANGES.md` content into `packs/changelog.md` under the edition date, then reset `CHANGES.md`.
+5. Commit, push. Tell the owner: edition name, what changed (one line per chapter), the Drive file name.
+
+### 4d. Revision (later phase)
+`revise` lists due/weak notes from `tracker/`; `quiz` asks the note's quiz + new "what breaks if…" questions, updates confidence and next review, logs misses.
+
+## 5. Environment and tooling facts
+
+- **Use the cloud environment "Subjects study notes (official docs)".** It allows: docs.cloud.google.com, cloud.google.com, developer.hashicorp.com, docs.anthropic.com, platform.claude.com, docs.nvidia.com, docs.langchain.com, go.dev, pkg.go.dev, kubernetes.io, docs.github.com, docs.aws.amazon.com, www.rfc-editor.org, developer.mozilla.org, redis.io, docs.python.org, plus GitHub and package registries. If another official host is blocked, ask the owner before adding it.
+- Docs-as-code repos that work over GitHub: github/docs, kubernetes/website, golang/website, hashicorp/web-unified-docs, mdn/content, redis/docs, python/cpython (`Doc/`).
+- **PDF builder** `tools/pdf/build.mjs`: Node 22, Playwright (global, via `createRequire`), marked, mermaid, pagedjs 0.4.3, Lato. Known paged.js limits: one `string-set` selector per name (we use the `.running` marker div); no `leader()`.
+- `packs/`: keep only the latest PDF in git (older editions live in Drive). Add `packs/*.pdf` to `.gitignore` except `packs/latest.pdf`, or commit the latest edition file and delete the previous one.
+- CI: replace `progress.yml` with `book.yml` that builds the PDF on push to `main` and uploads it as a workflow artifact (no auto-commit, no tokens spent).
+- Token budget: grounded notes cost the most (reading sources). Aim for **3–6 notes per session**; finish a note fully (record + note + checks) before starting the next.
+
+## 6. Rollout (tick as done)
+
+### Phase 0: style and tooling ✅
+- [x] STYLE.md companion style, grounding rules (§12), ⊕ expandables, book layout
+- [x] Book builder with contents, page refs, answer key, colour, side column
+- [x] Test edition in `_samples/book/` (approved)
+
+### Phase 1: skeleton (1 session)
+- [ ] Create `knowledge/01…12` with a README per domain (title, italic line, mind map placeholder, empty note list), `sources/`, `tracker/`, `maps/{certs,courses,paths}/`, `resources/catalog.md`, `packs/`, `meta/`, `CHANGES.md`
+- [ ] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`
+- [ ] Move `_about/*` → `meta/`; move `00-roadmap … 17-gha-workflows`, `_example-topic`, `scripts/progress.py` → `archive/`; delete `.github/workflows/progress.yml`
+- [ ] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
+- [ ] `.github/workflows/book.yml` (build PDF, upload artifact)
+- [ ] `tracker/NN-domain.md` per domain from `_samples/tracker-data.md` format; carry over the old checklist items as "planned notes" rows
+- [ ] `resources/catalog.md`: every resource from the old folders + PLAN-restructure appendix, with licence and verified date
+- [ ] README rewrite: what this is, how to get the book (Drive → Goodnotes), links to PLAN, STYLE, maps
+- [ ] Remove `_samples/` once everything is moved
+- Done when: a build from root gives the 4 sample notes in the right chapters, and no file links to a missing path.
+
+### Phase 2: skills (1 session)
+- [ ] `.claude/skills/add-topic/SKILL.md`: workflow 4a, including the source-record template and the checks
+- [ ] `.claude/skills/build-book/SKILL.md` and `publish-edition/SKILL.md`: workflow 4c
+- [ ] `.claude/skills/course-map/` and `course-progress/`: workflow 4b
+- [ ] Try each skill once on a small real task
+- Done when: "add topic X" in a new session follows 4a without extra instructions.
+
+### Phase 3: edition 1 (2–4 sessions)
+- [ ] Owner gives the current Udemy course (+ pasted curriculum) → `maps/courses/<id>.md`
+- [ ] Write the notes that course needs, in course order, plus its prereqs as notes or ⊕
+- [ ] Redo the 3 non-caching sample notes (Big O, DB types, replication) to the grounded standard
+- [ ] Release edition 1 to Drive (4c)
+
+### Phase 4: rolling editions (ongoing)
+- [ ] Cert maps from the official exam guides (now reachable): GCP ACE, PCSE, Terraform 004, GH-200, CCDV-F, LCAE, NCP-AAI, each objective → note or `_no note yet_`
+- [ ] Domains in order: core path (01–04, 11) → the owner's next course → cloud (07–10) → AI (12)
+- [ ] An edition every 1–2 weeks or per finished chapter
+
+### Phase 5: revision
+- [ ] `quiz`, `revise`, `log-miss` skills; tracker review dates; re-check notes whose sources are > 12 months old
+
+## 7. Open items (ask the owner when relevant)
+
+1. Current Udemy course, section reached, and its curriculum (needed for Phase 3).
+2. List of finished and planned courses (for `maps/courses/`).
+3. Whether to try Obsidian on the iPad as well (optional; GitHub + Goodnotes is the default).

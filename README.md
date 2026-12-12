@@ -1,5 +1,7 @@
 # Subjects
 
+> **Being restructured.** The plan is in [PLAN.md](PLAN.md), the style in [STYLE.md](STYLE.md), rules for Claude sessions in [CLAUDE.md](CLAUDE.md). The checklists below are the old layout and will move to `archive/` in Phase 1.
+
 AI-era dev learning plan as nested Markdown checklists. Source: the Claude doc *AI-era dev learning plan: topics, references, preferences*.
 
 **Start here:** [How to learn](_about/how-to-learn.md) · [Roadmap](00-roadmap/) · [Books](_about/books.md) · [Verification notes](_about/verification-notes.md) · [My preferences](_about/preferences.md)

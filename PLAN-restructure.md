@@ -1,4 +1,6 @@
-# Restructure plan (draft for review)
+# Restructure plan (history: superseded by [PLAN.md](PLAN.md))
+
+> **This file is background research and the first draft.** The approved plan, with the task list, is [PLAN.md](PLAN.md). Where they differ, PLAN.md wins.
 
 **Goal:** your **Udemy courses stay the main way you learn**. This repo sits around them as:
 - a **revision guide** you skim (each concept in 1–2 minutes, visual first),
