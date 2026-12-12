@@ -72,4 +72,4 @@ Different speeds don't share cached prefixes, so it is a cache miss.<sup>1</sup>
 2. Anthropic — [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · official
 
 ---
-← [Thinking and effort levels](thinking-effort.md)
+← [Thinking and effort levels](thinking-effort.md) · → [Prompt caching](prompt-caching.md)

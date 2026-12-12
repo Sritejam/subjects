@@ -23,3 +23,4 @@ mindmap
 3. [Models compared: Opus, Sonnet, Haiku](models-compared.md)
 4. [Thinking and effort levels](thinking-effort.md)
 5. [Fast mode](fast-mode.md)
+6. [Prompt caching and cache breakpoints](prompt-caching.md)
