@@ -6,7 +6,8 @@
 //   CHANGES.md                      optional "What changed" page
 //   knowledge/NN-chapter/README.md  chapter intro; its links decide note order
 //   knowledge/NN-chapter/*.md       concept notes
-//   maps/*.md                       cert / course / path maps (links become page refs)
+//   maps/{certs,courses,paths}/*.md cert / course / path maps, in that order (links become page refs)
+// Only knowledge/ and maps/ are read; archive/, sources/, tracker/ are never printed. Chapters with no notes are skipped.
 //
 // Output: cover · what changed · contents (page numbers) · Part 1 Knowledge · Part 2 Maps · answer key,
 // with PDF bookmarks, working cross-links, each note on a new page, wide right margin for pencil notes.
@@ -39,11 +40,12 @@ const chapters = existsSync(kdir)
       const ordered = existsSync(readme) ? linksIn(readme).filter((f) => all.includes(f)) : [];
       const notes = [...new Set([...ordered, ...all.sort()])];
       return { dir, readme: existsSync(readme) ? readme : null, notes };
-    })
+    }).filter((c) => c.notes.length)
   : [];
-const maps = existsSync(join(root, "maps"))
-  ? readdirSync(join(root, "maps")).filter((f) => f.endsWith(".md")).sort().map((f) => join(root, "maps", f))
-  : [];
+const maps = ["certs", "courses", "paths"].flatMap((sub) => {
+  const d = join(root, "maps", sub);
+  return existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".md")).sort().map((f) => join(d, f)) : [];
+});
 const changes = existsSync(join(root, "CHANGES.md")) ? join(root, "CHANGES.md") : null;
 
 const inBook = new Set([...chapters.flatMap((c) => [c.readme, ...c.notes]).filter(Boolean), ...maps]);

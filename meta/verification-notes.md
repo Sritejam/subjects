@@ -14,7 +14,7 @@ Resources were checked between December 9 and 12, 2026. For most sites only the 
 - The correct address for sysdojo is learnsystem.design. learnsystems.design (with an s) did not load.
 
 ## Gaps
-Tracked as a checklist in [00-roadmap/02-gaps-to-fill.md](../00-roadmap/02-gaps-to-fill.md).
+Tracked as a checklist in [00-roadmap/02-gaps-to-fill.md](../archive/00-roadmap/02-gaps-to-fill.md).
 
 ## Topics 8–17 (added 12 Dec 2026)
 - Only the ACE outline was copied from an official page in full.

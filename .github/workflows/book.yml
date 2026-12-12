@@ -1,0 +1,36 @@
+name: Build book
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/pdf/package-lock.json
+      - name: Install builder dependencies
+        working-directory: tools/pdf
+        run: npm ci
+      - name: Install Playwright (the builder loads it from the global modules)
+        run: |
+          npm install -g playwright
+          npx playwright install --with-deps chromium
+      - name: Check Markdown links
+        run: python3 tools/check_links.py
+      - name: Build PDF
+        working-directory: tools/pdf
+        run: |
+          export NODE_PATH="$(npm root -g)"
+          mkdir -p ../../packs
+          node build.mjs --root ../.. --out ../../packs/subjects-$(date +%F).pdf --title "Subjects" --edition $(date +%F)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subjects-book
+          path: packs/*.pdf

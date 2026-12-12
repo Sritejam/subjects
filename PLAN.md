@@ -117,8 +117,8 @@ subjects/
 - [x] Create `knowledge/01…12` with a README per domain (title, italic line, mind map placeholder, empty note list), `sources/`, `tracker/`, `maps/{certs,courses,paths}/`, `resources/catalog.md`, `packs/`, `meta/`, `CHANGES.md`
 - [x] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`; keep `maps/courses/ccdv-f-udemy.md` (already in place)
 - [x] Move `_about/*` → `meta/`; move `00-roadmap … 17-gha-workflows`, `_example-topic`, `scripts/progress.py` → `archive/`; delete `.github/workflows/progress.yml`
-- [ ] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
-- [ ] `.github/workflows/book.yml` (build PDF, upload artifact)
+- [x] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
+- [x] `.github/workflows/book.yml` (build PDF, upload artifact)
 - [ ] `tracker/NN-domain.md` per domain from `_samples/tracker-data.md` format; carry over the old checklist items as "planned notes" rows
 - [ ] `resources/catalog.md`: every resource from the old folders + PLAN-restructure appendix, with licence and verified date
 - [ ] README rewrite: what this is, how to get the book (Drive → Goodnotes), links to PLAN, STYLE, maps
