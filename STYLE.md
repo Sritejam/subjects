@@ -106,7 +106,9 @@ Order of the book:
 6. **Answer key**: quiz answers grouped by note.
 
 Rules:
-- Lato font, ▸ bullets, A4, **wide right margin (~6 cm) for Apple Pencil notes**.
+- Lato 11 pt, ▸ bullets, A4. The text column is ~150 mm wide; a **~31 mm side column** on the right holds "Before this" and the ⊕ links. Diagrams, code and Deeper panels use the full width. Space next to the side notes is left free for pencil notes.
+- **Colour:** each chapter has an accent colour (titles, bullets, links, diagram fills). Fixed colours for blocks: **Traps** red, **See it** blue, **Try it** green, **Quiz** purple; ⊕ panels grey (prereq), amber (edge case), green (optimisation). Backgrounds are pale so pencil ink stays readable.
+- The **Deeper** panel starts on a new page after the note.
 - **Every note starts on a new page**, so pages of unchanged notes stay stable between editions.
 - Footer: `Chapter · Note` on the left, `p. N` on the right.
 - Links between notes become tappable cross-references with page numbers (`Caching p.11`); web links stay tappable; links to files outside the book become plain text.
