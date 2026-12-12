@@ -94,4 +94,4 @@ Any three of: `thinking: disabled` / manual `budget_tokens`, forced `tool_choice
 6. Anthropic — [Models overview](https://platform.claude.com/docs/en/models/overview) · official
 
 ---
-← [Token counting and cost](token-counting-cost.md)
+← [Token counting and cost](token-counting-cost.md) · → [SDKs and streaming](sdks-streaming.md)
