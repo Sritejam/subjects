@@ -70,7 +70,7 @@ One "predict, then run" exercise or a tiny lab. State the expected result.
 - **Abused by:** …
 
 ## Exam angle
-Only if `certs` is not empty: which cert, which objective, common traps.
+Which cert objective tests it and the common traps; if none, say so and give the interview angle instead.
 
 ## Self-quiz
 <details><summary>Q1 — question?</summary>
