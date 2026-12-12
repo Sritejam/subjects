@@ -4,7 +4,7 @@ Read these before doing anything: **[PLAN.md](PLAN.md)** (what to do next, workf
 
 ## The owner
 - Learns through full Udemy courses; uses this repo to revise, fill gaps and track. Reads the book PDF on iPad in Goodnotes.
-- Preferences ([meta/preferences.md](meta/preferences.md), currently `_about/preferences.md`): check online, not from memory; complete lists with all links; don't assume background; visual, interactive, free tools first; concepts before syntax.
+- Preferences ([meta/preferences.md](meta/preferences.md)): check online, not from memory; complete lists with all links; don't assume background; visual, interactive, free tools first; concepts before syntax.
 
 ## Hard rules
 1. **Never write a fact from memory.** Read the official source first (STYLE.md §12), record it in `sources/`, cite it with `<sup>n</sup>`. If you can't source it, mark it `⚠ … not yet sourced` and list it under "Still needed".
@@ -22,4 +22,3 @@ cd tools/pdf && npm ci
 node build.mjs --root ../.. --out ../../packs/subjects-$(date +%F).pdf --title "Subjects" --edition $(date +%F)
 pdftotext -layout ../../packs/subjects-*.pdf - | grep -E "p\. [0-9]+$"   # footer check
 ```
-(Until Phase 1 is done, the sample book is built with `--root ../../_samples/book`.)

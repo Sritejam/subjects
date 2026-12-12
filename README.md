@@ -1,47 +1,29 @@
 # Subjects
 
-> **Being restructured.** The plan is in [PLAN.md](PLAN.md), the style in [STYLE.md](STYLE.md), rules for Claude sessions in [CLAUDE.md](CLAUDE.md). The checklists below are the old layout and will move to `archive/` in Phase 1.
+My revision book and knowledge tracker. I learn through full Udemy courses; this repo fills the gaps, revises what I forget and tracks what I know.
 
-AI-era dev learning plan as nested Markdown checklists. Source: the Claude doc *AI-era dev learning plan: topics, references, preferences*.
+- **Read:** one PDF book of every subject, an *edition* every week or two. It is uploaded to the Google Drive folder **Subjects** as `Subjects – YYYY-MM-DD.pdf`. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
+- **Write:** notes are written by Claude sessions from official sources only, with every fact cited. Ask a session "add X" or "I finished §5".
 
-**Start here:** [How to learn](_about/how-to-learn.md) · [Roadmap](00-roadmap/) · [Books](_about/books.md) · [Verification notes](_about/verification-notes.md) · [My preferences](_about/preferences.md)
+## Where things are
 
-## How it works
-- One **folder per topic**, one **`.md` file per sub-topic**.
-- Inside a file, nest items with 2 spaces:
-  ```markdown
-  - [ ] Data structures
-    - [x] Lists
-    - [ ] Dicts
-  ```
-- **Tick** an item by changing `[ ]` to `[x]` (GitHub web editor, VS Code, or click it in Obsidian).
-- On every push, a GitHub Action recounts the boxes and updates the tables below and in each topic's README.
-  To update locally: `python3 scripts/progress.py`
-- To add a topic, copy `_example-topic/` (folders starting with `_` are ignored) and rename it.
+| Folder | What |
+|---|---|
+| [knowledge/](knowledge/) | The notes, one folder per domain: [Foundations](knowledge/01-foundations/README.md) · [DSA](knowledge/02-dsa/README.md) · [Data](knowledge/03-data/README.md) · [System design](knowledge/04-system-design/README.md) · [Languages](knowledge/05-languages/README.md) · [APIs](knowledge/06-apis/README.md) · [Delivery](knowledge/07-delivery/README.md) · [Cloud: GCP](knowledge/08-cloud-gcp/README.md) · [Kubernetes and GKE](knowledge/09-kubernetes-gke/README.md) · [Security](knowledge/10-security/README.md) · [Observability](knowledge/11-observability/README.md) · [AI](knowledge/12-ai/README.md) |
+| [maps/](maps/) | Certs, courses and paths. They link to notes; they hold no content. Now: [CCDV-F course](maps/courses/ccdv-f-udemy.md), [core engineering path](maps/paths/core-engineering.md) |
+| [tracker/](tracker/) | Per-domain status, planned notes, key points, misses |
+| [sources/](sources/) | What each note was written from (not printed) |
+| [resources/catalog.md](resources/catalog.md) | Every link once, with type, cost, licence |
+| [meta/](meta/) | [How to learn](meta/how-to-learn.md) · [Books](meta/books.md) · [Verification notes](meta/verification-notes.md) · [Preferences](meta/preferences.md) |
+| [archive/](archive/) | The old checklist folders (read-only, kept for reference) |
 
-## Progress
-<!-- progress:start -->
-| Topic | Done | Progress |
-|---|---|---|
-| [Roadmap](00-roadmap/) | 0/40 | ░░░░░░░░░░ 0% |
-| [Topic 1: Delivery layer](01-delivery-layer/) | 0/45 | ░░░░░░░░░░ 0% |
-| [Topic 2: DSA intuition](02-dsa-intuition/) | 0/22 | ░░░░░░░░░░ 0% |
-| [Topic 3: Data and databases](03-data-and-databases/) | 0/23 | ░░░░░░░░░░ 0% |
-| [Topic 4: System design](04-system-design/) | 0/47 | ░░░░░░░░░░ 0% |
-| [Topic 5: Language internals and session management](05-language-internals/) | 0/14 | ░░░░░░░░░░ 0% |
-| [Topic 6: Security and observability](06-security-observability/) | 0/19 | ░░░░░░░░░░ 0% |
-| [Topic 7: AI side](07-ai-side/) | 0/29 | ░░░░░░░░░░ 0% |
-| [Topic 8: Claude Certified Developer Foundations (CCDV-F)](08-claude-developer-foundations/) | 0/44 | ░░░░░░░░░░ 0% |
-| [Topic 9: GCP Associate Cloud Engineer (ACE)](09-gcp-ace/) | 0/99 | ░░░░░░░░░░ 0% |
-| [Topic 10: GCP Professional Cloud Security Engineer (PCSE)](10-gcp-security-engineer/) | 0/30 | ░░░░░░░░░░ 0% |
-| [Topic 11: APIs](11-apis/) | 0/27 | ░░░░░░░░░░ 0% |
-| [Topic 12: LangChain Certified Agent Engineer (LCAE)](12-langchain-lcae/) | 0/36 | ░░░░░░░░░░ 0% |
-| [Topic 13: NVIDIA-Certified Professional: Agentic AI (NCP-AAI)](13-nvidia-agentic-ai/) | 0/19 | ░░░░░░░░░░ 0% |
-| [Topic 14: Terraform (Terraform Associate 004)](14-terraform/) | 0/33 | ░░░░░░░░░░ 0% |
-| [Topic 15: GKE (Google Kubernetes Engine)](15-gke/) | 0/25 | ░░░░░░░░░░ 0% |
-| [Topic 16: Golang](16-golang/) | 0/31 | ░░░░░░░░░░ 0% |
-| [Topic 17: GitHub Actions workflows (GH-200)](17-gha-workflows/) | 0/26 | ░░░░░░░░░░ 0% |
-| [Maps](maps/) | 0/0 | — |
-| [Tools](tools/) | 0/0 | — |
-| **Overall** | **0/609** | ░░░░░░░░░░ 0% |
-<!-- progress:end -->
+## The rules
+
+[PLAN.md](PLAN.md) is the plan and the to-do list · [STYLE.md](STYLE.md) is how notes look and how they are sourced · [CLAUDE.md](CLAUDE.md) is what every Claude session reads first · [CHANGES.md](CHANGES.md) is what the next edition will say is new.
+
+## Build the book yourself
+
+```bash
+cd tools/pdf && npm ci
+node build.mjs --root ../.. --out ../../packs/subjects-$(date +%F).pdf --title "Subjects" --edition $(date +%F)
+```

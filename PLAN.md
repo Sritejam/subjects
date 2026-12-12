@@ -121,8 +121,8 @@ subjects/
 - [x] `.github/workflows/book.yml` (build PDF, upload artifact)
 - [x] `tracker/NN-domain.md` per domain from `_samples/tracker-data.md` format; carry over the old checklist items as "planned notes" rows
 - [x] `resources/catalog.md`: every resource from the old folders + PLAN-restructure appendix, with licence and verified date
-- [ ] README rewrite: what this is, how to get the book (Drive → Goodnotes), links to PLAN, STYLE, maps
-- [ ] Remove `_samples/` once everything is moved
+- [x] README rewrite: what this is, how to get the book (Drive → Goodnotes), links to PLAN, STYLE, maps
+- [x] Remove `_samples/` once everything is moved (kept only `_samples/book/subjects-test-edition.pdf`, which STYLE.md §4b links to; owner to decide)
 - Done when: a build from root gives the 4 sample notes in the right chapters, and no file links to a missing path.
 
 ### Phase 2: skills (1 session)
