@@ -22,7 +22,7 @@ It summarizes and points; it does not re-teach at course length. Visuals come fi
 | D2 | **Companion style** for notes, exactly as in [STYLE.md §4](STYLE.md). No front matter. No "my notes" section. |
 | D3 | **Grounded, not from AI memory.** Notes are written from official pages that were actually read; every fact carries `<sup>n</sup>`; unsourced points are marked ⚠. A source record per note in `sources/`. [STYLE.md §12](STYLE.md) |
 | D4 | **⊕ expandables** for prereqs, edge cases and optimisations. Expand on GitHub; in the PDF they are tappable lines + a Deeper page with back links. |
-| D5 | **One book PDF for all subjects**, released as **editions** (`YYYY-MM-DD`). Cover · What changed · Contents · Part 1 Knowledge · Part 2 Maps · Answer key. Colour per chapter, coloured blocks, side column. [STYLE.md §4b](STYLE.md) |
+| D5 | **One book PDF for all subjects**, released as **editions** (`YYYY-MM-DD`). Cover · What changed · Contents · Part 1 Knowledge (each note + its back page: answers, deeper, sources) · Part 2 Maps. Colour per chapter, coloured blocks, side column. [STYLE.md §4b](STYLE.md) |
 | D6 | **Delivery via Google Drive**: each edition is uploaded as a new file to the Drive folder **`Subjects`**. The owner imports it into Goodnotes from the iPad Files picker. Not GitHub downloads. |
 | D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
 | D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
@@ -110,7 +110,7 @@ subjects/
 
 ### Phase 0: style and tooling ✅
 - [x] STYLE.md companion style, grounding rules (§12), ⊕ expandables, book layout
-- [x] Book builder with contents, page refs, answer key, colour, side column
+- [x] Book builder with contents, page refs, answers on each note's back page, colour, side column
 - [x] Test edition in `_samples/book/` (approved)
 
 ### Phase 1: skeleton (1 session)
@@ -140,6 +140,13 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
 - [ ] ⛔ **BLOCKED 2026-12-12:** the official CCDV-F guide is linked from `claude.com/partners` to `anthropic-partners.skilljar.com/page/partner-certifications`, a host this environment blocks (it may also need a partner login). Owner: allow that host, or paste the guide. **Official blueprint first:** find Anthropic's official CCDV-F exam guide and write `maps/certs/ccdv-f.md` (domains, weights, objectives verbatim). Settle v1.0 vs v1.1 (see the ⚠ in the course map). If the official page's host is blocked, ask the owner to allow it.
 - [x] **D5 Model selection and optimization** (10 notes, 2026-12-12; ⚠ items in each `sources/12-ai/*.md` “Still needed”) notes in `knowledge/12-ai/` (current domain, highest value now), grounded in the official Claude docs (platform.claude.com / docs.anthropic.com): tokens & context windows, sampling & non-determinism, models compared (Opus/Sonnet/Haiku), extended/adaptive thinking & effort, fast mode, prompt caching & breakpoints, token counting & cost, model versions & deprecations, SDKs over REST & streaming connections, zero/one/few-shot
 - [x] Release a **mini edition** with D5 (Drive: `Subjects/Subjects – 2026-12-12.pdf`) so the owner can revise it while finishing the domain
+- [ ] **Review fixes (2026-12-12, second reviewer)**, do before D6:
+  - [ ] **Visual-first gap:** every D5 "See it" box is 📘 docs only. Add 1–2 visual/interactive tools where they fit, after checking each one exists, works and has a licence (STYLE §6, §11). Candidates (repos exist, checked with `git ls-remote`): poloclub/transformer-explainer (interactive: temperature, top-k, top-p → sampling note), bbycroft/llm-viz (3D walk through a GPT → tokens / next-token prereq), dqbd/tiktokenizer (token boundaries; it shows OpenAI tokenizers, so say Claude's differ → tokens note). Add them to `resources/catalog.md`.
+  - [ ] **AI chapter README:** the mind map has 10 branches on one level and prints tiny; regroup to 4–5 branches with children (e.g. Fundamentals / Building / Agents and tools / Quality and safety / Platforms). Add a **Visual tour** in the new format (STYLE §4 rules: `→ [Note](note.md)`, no URLs).
+  - [ ] **Title:** "Models compared: Opus, Sonnet, Haiku" also covers Fable 5.2 → rename to "Models compared: Haiku, Sonnet, Opus, Fable" (file name can stay).
+  - [ ] **Try it code:** keep lines ≤ 70 characters so they don't wrap in the PDF (sampling note wraps 4 lines).
+  - [ ] Re-read each `sources/12-ai/*.md` "Still needed" list; resolve what the docs can answer, keep the rest as ⚠.
+  - [ ] Rebuild, check the book visually (contents, a tour link, an "Answer p.N" link and its ↩ back), release a new edition to Drive.
 - [ ] **D6 Prompt and context engineering** (next in the course)
 - [ ] Back-fill **D1–D4** (already watched: revision value), then **D7, D8** as the course reaches them
 - [ ] Ask the owner for the depth rating of each finished domain; turn light/skipped topics into gap notes

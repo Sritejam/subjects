@@ -20,10 +20,11 @@ mindmap
       Recursion
 ```
 
-**Visual tour** — use in this order
-- 🧪 [VisuAlgo](https://visualgo.dev) — step through sorting, then binary search, then trees and graphs · free
-- 🧪 [AlgoVision](https://www.algovision.dev) — edit the input and scrub the timeline to see why one algorithm is faster · free
-- 🧪 [Staying.fun](https://staying.fun) — step through your own (or AI-written) code line by line · free tier
+**Visual tour** — use in this order; each line jumps to the note where the visual lives
+- 🧪 VisuAlgo: sorting — race two sorts and count the steps → [Big O](big-o.md)
+- 🧪 AlgoVision — scrub the timeline to see why one algorithm is faster → [Big O](big-o.md)
+
+*Coming with future notes:* VisuAlgo binary search, trees and graphs (Searching, Trees, Graphs) · Staying.fun code stepper (Recursion)
 
 **Notes in this chapter**
 1. [Big O](big-o.md)

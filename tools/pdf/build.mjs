@@ -99,7 +99,6 @@ if (maps.length) {
     toc.push(`<li class="toc-chapter"><a href="#${idOf(m)}">${titleOf(m)}</a></li>`);
   }
 }
-toc.push(`<li class="toc-part"><a href="#answers">Answer key</a></li>`);
 
 const font = (w, s) => `url("file://${join(here, `node_modules/@fontsource/lato/files/lato-latin-${w}-${s}.woff2`)}")`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><title>${opt.title}</title><style>
@@ -148,8 +147,8 @@ section.answers h2{font-size:12pt;margin:14px 0 4px}
 section.answers p{margin:3px 0}
 hr{border:0;border-top:1px solid #ccc;margin:14px 0 6px}
 p.deep-link{margin:3px 0;font-weight:700}
-.deeper{margin-top:0;break-before:page}
-.deeper-head{font-weight:700;font-size:12pt;margin:0 0 6px;border-top:2px solid #888;padding-top:6px}
+.deeper{margin-top:10px}
+.deeper-head{font-weight:700;font-size:11pt;margin:0 0 4px}
 .deep{background:#f3f3f3;border-left:3px solid #888;padding:4px 10px;margin:8px 0;break-inside:avoid}
 .deep-title{font-weight:700;margin:2px 0 4px}
 .deep p.back{text-align:right;margin:2px 0;font-size:9pt}
@@ -187,7 +186,6 @@ pre{background:#f6f8fa;border:1px solid #e1e4e8;border-left:3px solid #8a94a6}
 section.note{padding-right:36mm}
 section.note > .mermaid,section.note > pre{margin-right:-36mm}
 section.note .mermaid{clear:right}
-section.note .deeper{margin-right:-36mm}
 .box>p:first-child{break-after:avoid}
 .box.try{break-inside:avoid}
 .box.src{border:0;padding:0;margin:10px 0 0}
@@ -197,12 +195,32 @@ section.note .deeper{margin-right:-36mm}
 .side .side-head{font-weight:700;text-transform:uppercase;letter-spacing:.5px;font-size:7.5pt;color:var(--accent);margin-bottom:3px}
 .side p.deep-link{font-weight:700;margin:4px 0}
 .side a.xref::after{font-size:7pt}
+/* back page of each note: answers, deeper, sources */
+.backpage{break-before:page}
+section.note .backpage{margin-right:-36mm}
+.back-head{font-weight:700;font-size:13pt;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:3px;margin:0 0 8px}
+.ans-head{margin:0 0 4px;color:#6b46c1;font-size:11pt}
+.ans{background:#f3effb;border-left:4px solid #6b46c1;padding:2px 10px;margin:6px 0;break-inside:avoid}
+.ans p{margin:4px 0}
+.ans p.back{text-align:right;font-size:9pt;margin:0}
+a.ans-link{font-size:9pt;font-weight:400;white-space:nowrap;margin-left:6px}
+.back-src{margin-top:10px}
+/* contents entries look tappable */
+nav.toc li a{color:#1d2b4f}
+nav.toc .toc-note a{color:#2b6cb0}
+nav.toc li a::after{color:#2b6cb0}
+nav.toc li:hover{background:#ebf4fc}
+/* tables */
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:9.5pt;break-inside:auto}
+th{background:var(--tint);color:#1d2b4f;text-align:left;border-bottom:2px solid var(--accent)}
+th,td{padding:4px 6px;border:1px solid #d8dde6;vertical-align:top}
+td:first-child{font-weight:700;color:#1d2b4f}
+tr{break-inside:avoid}
 </style></head><body>
 <section class="cover"><h1>${opt.title}</h1><p>Revision companion · edition ${opt.edition}</p></section>
 ${changes ? `<section class="changes">${run("What changed")}${render(changes, 0, "changes")}</section>` : ""}
 <nav class="toc">${run("Contents")}<h1>Contents</h1><ol>${toc.join("")}</ol></nav>
 ${body}
-<section class="answers" id="answers">${run("Answer key")}<h1>Answer key</h1></section>
 </body></html>`;
 
 const dir = mkdtempSync(join(tmpdir(), "subjects-book-"));
@@ -223,13 +241,22 @@ await page.evaluate(async () => {
   // Expandables: <details> whose summary starts with ⊕ (prereq, edge case, optimisation).
   // In place: a tappable line with a page number. Content: a "Deeper" panel at the end of the note, with a back link.
   let dn = 0;
+  // Back page of a note: Answers, then Deeper, then Sources. Starts on a new page after the note.
+  const backOf = (note) => {
+    let b = note.querySelector(":scope > .backpage");
+    if (!b) {
+      b = document.createElement("div");
+      b.className = "backpage";
+      b.innerHTML = `<p class="back-head">Back of note · ${note.querySelector(".note-title")?.textContent ?? ""}</p><div class="answers-box"></div><div class="deeper"></div><div class="back-src"></div>`;
+      note.appendChild(b);
+    }
+    return b;
+  };
   document.querySelectorAll("section.note").forEach((note) => {
     const deep = [...note.querySelectorAll("details")].filter((d) => d.querySelector("summary")?.textContent.trim().startsWith("⊕"));
     if (!deep.length) return;
-    const panel = document.createElement("div");
-    panel.className = "deeper";
-    panel.innerHTML = `<p class="deeper-head">Deeper · ${note.querySelector(".note-title")?.textContent ?? ""}</p>`;
-    note.appendChild(panel);
+    const panel = backOf(note).querySelector(".deeper");
+    panel.innerHTML = `<p class="deeper-head">Deeper</p>`;
     deep.forEach((d) => {
       const id = "deep-" + ++dn;
       const s = d.querySelector("summary");
@@ -251,27 +278,26 @@ await page.evaluate(async () => {
     b.parentElement.classList.add("sources-head");
     if (ol?.tagName === "OL") ol.classList.add("sources");
   });
-  // Quiz: questions stay with writing space; answers move to the answer key, grouped by note
-  const key = document.querySelector("section.answers");
+  // Quiz: questions stay with writing space and an "Answer p.N" link; answers go to the note's back page with "↩ back"
+  let qn = 0;
   document.querySelectorAll("section.note").forEach((note) => {
     const details = [...note.querySelectorAll("details")];
     if (!details.length) return;
-    const h = document.createElement("h2");
-    h.textContent = note.querySelector(".note-title")?.textContent ?? "";
-    key.appendChild(h);
+    const ans = backOf(note).querySelector(".answers-box");
+    ans.innerHTML = `<p class="ans-head"><strong>Answers</strong></p>`;
     const box = document.createElement("div");
     box.className = "quiz";
     details[0].before(box);
     details.forEach((d) => {
+      const id = "q-" + ++qn;
       const q = d.querySelector("summary").textContent.trim();
       d.querySelector("summary").remove();
       const qh = q.replace(/`([^`]+)`/g, "<code>$1</code>");
-      box.insertAdjacentHTML("beforeend", `<p class="q"><strong>${qh}</strong></p>`);
-      key.insertAdjacentHTML("beforeend", `<p><strong>${q.split("—")[0].trim()}</strong> ${d.innerHTML.trim().replace(/^<p>|<\/p>$/g, "")}</p>`);
+      box.insertAdjacentHTML("beforeend", `<p class="q" id="${id}"><strong>${qh}</strong> <a class="xref ans-link" href="#${id}-a">Answer</a></p>`);
+      ans.insertAdjacentHTML("beforeend", `<div class="ans" id="${id}-a"><p><strong>${qh}</strong></p>${d.innerHTML.trim()}<p class="back"><a class="xref" href="#${id}">↩ back</a></p></div>`);
       d.remove();
     });
   });
-
   // Coloured boxes: a bold label paragraph and what follows it, up to the next label / hr / ⊕ link
   const LABELS = [["Traps", "traps"], ["See it", "see"], ["Try it", "try"], ["Quiz", "quizbox"], ["Visual tour", "visual"], ["Sources", "src"]];
   const labelOf = (el) => {
@@ -295,6 +321,23 @@ await page.evaluate(async () => {
         cur = next;
       }
     });
+  });
+  // "See it" box of each note gets an id; chapter Visual tour links to a note jump straight to it
+  document.querySelectorAll("section.note").forEach((note) => {
+    const see = note.querySelector(":scope > .box.see");
+    if (see) see.id = note.id + "-see";
+  });
+  document.querySelectorAll("section.chapter .box.visual a.xref").forEach((a) => {
+    const t = document.getElementById(a.getAttribute("href").slice(1) + "-see");
+    if (t) a.setAttribute("href", "#" + t.id);
+  });
+  // Sources (label box + list) move to the note's back page
+  document.querySelectorAll("section.note").forEach((note) => {
+    const src = note.querySelector(":scope > .box.src");
+    if (src) backOf(note).querySelector(".back-src").appendChild(src);
+    // the closing hr + ←/→ line goes to the end of the back page
+    const hr = [...note.children].reverse().find((el) => el.tagName === "HR");
+    if (hr) { const nav = hr.nextElementSibling; const b = backOf(note); b.appendChild(hr); if (nav && nav !== b) b.appendChild(nav); }
   });
   // Side column: "Before this" + ⊕ links next to the text they belong to
   document.querySelectorAll("section.note").forEach((note) => {

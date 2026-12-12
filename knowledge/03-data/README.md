@@ -19,10 +19,11 @@ mindmap
       Consistency
 ```
 
-**Visual tour** — use in this order
-- 🧪 [DSA Animator SQL](https://dsaanimator.com/sql) — run WHERE, JOINs and window functions step by step · free
-- 🧪 [PlanetScale: B-trees and indexes](https://planetscale.com/blog/btrees-and-database-indexes) — watch a B-tree insert and look up keys · free
-- 🧪 [Indexing visualized](https://visualizejs.com/backend/database-indexing) — full scan vs index, and why writes slow down · free
+**Visual tour** — use in this order; each line jumps to the note where the visual lives
+- 🖼 ByteByteGo database visuals — "which database to use" → [Database types](db-types.md)
+- 🧪 Paperdraw — add a cache, then kill it and watch the database → [Caching](caching.md)
+
+*Coming with future notes:* DSA Animator SQL (SQL) · PlanetScale B-trees and Indexing visualized (Indexes and B-trees)
 
 **Notes in this chapter**
 1. [Database types](db-types.md)

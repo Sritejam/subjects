@@ -86,6 +86,7 @@ Answer in 1–3 lines.
 
 Rules:
 - Bold labels (`**Traps and failure modes**`), not `##` headings, below the title, so the note reads as one block like the companion, not a form.
+- **Chapter README "Visual tour"**: each line names the tool and what to do, then `→ [Note](note.md)`; no URL in the README. The full link lives in that note's **See it** box, and the PDF line jumps straight to that box. Tools whose note doesn't exist yet go in one *Coming with future notes:* line.
 - Course references go in the italic line when known: `*… (Udemy Terraform §4–5)*`.
 - No "My notes" section: handwritten notes live in Goodnotes; typed misses live in the tracker.
 - Empty parts are left out, not marked TODO; the tracker shows what's missing.
@@ -101,18 +102,17 @@ Order of the book:
 1. **Cover**, with the edition (e.g. `2027-01`).
 2. **What changed**: new and changed notes in this edition, with page numbers, so you only re-read those.
 3. **Contents**, with page numbers. The PDF also has bookmarks (the Goodnotes outline).
-4. **Part 1 · Knowledge**: one chapter per domain. A chapter opens with a mind map, a visual tour, and its list of notes. Notes follow the order in the chapter README.
+4. **Part 1 · Knowledge**: one chapter per domain. A chapter opens with a mind map, a visual tour, and its list of notes. Notes follow the order in the chapter README. Each note is followed by its **back page**: Answers, Deeper (⊕ content), Sources, then the ←/→ links.
 5. **Part 2 · Maps**: certs, courses and paths. Each line points to the page of the note, so the book follows any course.
-6. **Answer key**: quiz answers grouped by note.
 
 Rules:
 - Lato 11 pt, ▸ bullets, A4. The text column is ~150 mm wide; a **~31 mm side column** on the right holds "Before this" and the ⊕ links. Diagrams, code and Deeper panels use the full width. Space next to the side notes is left free for pencil notes.
 - **Colour:** each chapter has an accent colour (titles, bullets, links, diagram fills). Fixed colours for blocks: **Traps** red, **See it** blue, **Try it** green, **Quiz** purple; ⊕ panels grey (prereq), amber (edge case), green (optimisation). Backgrounds are pale so pencil ink stays readable.
-- The **Deeper** panel starts on a new page after the note.
+- The **back page** starts on a new page after the note. Each quiz question has an "Answer p.N" link; each answer and ⊕ box has "↩ back p.N".
 - **Every note starts on a new page**, so pages of unchanged notes stay stable between editions.
 - Footer: `Chapter · Note` on the left, `p. N` on the right.
 - Links between notes become tappable cross-references with page numbers (`Caching p.11`); web links stay tappable; links to files outside the book become plain text.
-- Quiz questions stay in place with writing space; answers move to the answer key.
+- Quiz questions stay in place with writing space; answers are on the note's back page (on GitHub they expand under the question).
 - Diagrams are rendered from Mermaid.
 - CI builds editions into `packs/`. Import a new edition into Goodnotes as a **new document**, so the handwriting on the old one is kept; "What changed" shows what to copy over.
 - A separate per-course companion PDF is built only when asked for.

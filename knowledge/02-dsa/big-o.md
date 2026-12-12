@@ -29,6 +29,7 @@ _Bottom to top: O(1), O(log n), O(n), O(n log n), O(n²)._
 
 **See it, go deeper**
 - 🧪 [VisuAlgo: sorting](https://visualgo.dev) — run bubble sort and merge sort on the same 30 items and count the steps · free · 10 min
+- 🧪 [AlgoVision](https://www.algovision.dev) — edit the input and scrub the timeline to see why one algorithm is faster · free · 10 min
 - 📘 *Grokking Algorithms*, ch. 1 — the gentlest explanation of Big O with pictures · book
 
 **Quiz**
