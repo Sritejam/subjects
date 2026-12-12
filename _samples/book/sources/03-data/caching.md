@@ -23,5 +23,5 @@ Record for [knowledge/03-data/caching.md](../../knowledge/03-data/caching.md). N
 - [6] ⊕ thread double-call, hashable args, keyword order, maxsize=None · ✔ cache_info
 
 **Still needed**
-- ⚠ Write-behind data-loss risk: no official source read yet. Candidates: AWS "Database caching strategies using Redis" whitepaper (docs.aws.amazon.com is blocked from this session).
-- RFC 9111 (HTTP caching standard) itself: rfc-editor.org is blocked; MDN used instead.
+- ⚠ Write-behind data-loss risk: no official source read yet. Checked 2026-12-12: the AWS caching-patterns page (now redirects to ElastiCache "Caching strategies") covers lazy loading, write-through and TTL, but not write-behind. Next candidate: Redis Data Integration write-behind docs once out of preview.
+- RFC 9111 (HTTP caching standard) itself: MDN used for now; rfc-editor.org is now reachable, read it when the HTTP/CDN note is written.
