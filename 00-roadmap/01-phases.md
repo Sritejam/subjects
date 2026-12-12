@@ -1,0 +1,21 @@
+# Phases
+
+- [ ] **Phase 0 — Diagnostic (1 evening)**
+  - [ ] Ask AI for a 10-question quiz per area below
+  - [ ] Mark the phases you can skip or only skim
+- [ ] **Phase 1 — Delivery layer (1 week)** → [01-delivery-layer](../01-delivery-layer/)
+  - [ ] Output: one small repo with a pull request
+  - [ ] Output: a workflow that runs tests on every push
+  - [ ] Output: a semver-tagged release
+- [ ] **Phase 2 — DSA intuition (2 weeks)** → [02-dsa-intuition](../02-dsa-intuition/)
+  - [ ] Output: you can say what a loop costs and why a data structure fits
+- [ ] **Phase 3 — Data (1 week)** → [03-data-and-databases](../03-data-and-databases/)
+  - [ ] Output: you can explain why an index speeds reads and slows writes
+- [ ] **Phase 4 — System design (3 weeks)** → [04-system-design](../04-system-design/)
+  - [ ] Output: design 1 you can defend, with a failure you simulated
+  - [ ] Output: design 2 you can defend, with a failure you simulated
+  - [ ] Output: design 3 you can defend, with a failure you simulated
+- [ ] **Phase 5 — Language internals (3 days)** → [05-language-internals](../05-language-internals/)
+  - [ ] Output: you can explain how Go, Rust, and Python manage memory and why it matters
+- [ ] **Phase 6 — AI side (1 to 2 weeks)** → [07-ai-side](../07-ai-side/)
+  - [ ] Output: you can explain tokens, context, RAG, tool calling, and evals, and where each fails

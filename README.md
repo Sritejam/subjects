@@ -1,6 +1,8 @@
 # Subjects
 
-My topics and sub-topics as nested Markdown checklists.
+AI-era dev learning plan as nested Markdown checklists. Source: the Claude doc *AI-era dev learning plan: topics, references, preferences*.
+
+**Start here:** [How to learn](_about/how-to-learn.md) · [Roadmap](00-roadmap/) · [Books](_about/books.md) · [Verification notes](_about/verification-notes.md) · [My preferences](_about/preferences.md)
 
 ## How it works
 - One **folder per topic**, one **`.md` file per sub-topic**.
@@ -19,5 +21,13 @@ My topics and sub-topics as nested Markdown checklists.
 <!-- progress:start -->
 | Topic | Done | Progress |
 |---|---|---|
-| **Overall** | **0/0** | — |
+| [Roadmap](00-roadmap/) | 0/31 | ░░░░░░░░░░ 0% |
+| [Topic 1: Delivery layer](01-delivery-layer/) | 0/45 | ░░░░░░░░░░ 0% |
+| [Topic 2: DSA intuition](02-dsa-intuition/) | 0/22 | ░░░░░░░░░░ 0% |
+| [Topic 3: Data and databases](03-data-and-databases/) | 0/23 | ░░░░░░░░░░ 0% |
+| [Topic 4: System design](04-system-design/) | 0/47 | ░░░░░░░░░░ 0% |
+| [Topic 5: Language internals and session management](05-language-internals/) | 0/14 | ░░░░░░░░░░ 0% |
+| [Topic 6: Security and observability](06-security-observability/) | 0/19 | ░░░░░░░░░░ 0% |
+| [Topic 7: AI side](07-ai-side/) | 0/29 | ░░░░░░░░░░ 0% |
+| **Overall** | **0/230** | ░░░░░░░░░░ 0% |
 <!-- progress:end -->
