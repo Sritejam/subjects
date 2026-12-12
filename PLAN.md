@@ -27,7 +27,7 @@ It summarizes and points; it does not re-teach at course length. Visuals come fi
 | D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
 | D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
 | D9 | **Granularity:** one note per concept (~150 notes in the end). |
-| D10 | **Order of writing:** the chapter(s) for the owner's **current Udemy course** first, then the core path, then cloud and AI tracks. |
+| D10 | **Order of writing:** the owner's **current Udemy course** first (now **CCDV-F**, domain they are on first), then the core path, then cloud and AI tracks. |
 | D11 | Work happens in **Claude Code sessions** (desktop or mobile), on demand: the owner asks "add X" / "I finished §5"; the session grounds, writes, builds, publishes. |
 | D12 | Visual resources: **link** by default; embed only MIT / Apache-2.0 / CC BY with credit; vendoring as submodules is **not** done for now (links only). |
 
@@ -115,7 +115,7 @@ subjects/
 
 ### Phase 1: skeleton (1 session)
 - [ ] Create `knowledge/01…12` with a README per domain (title, italic line, mind map placeholder, empty note list), `sources/`, `tracker/`, `maps/{certs,courses,paths}/`, `resources/catalog.md`, `packs/`, `meta/`, `CHANGES.md`
-- [ ] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`
+- [ ] Move `_samples/book/knowledge/*` notes and `sources/*` into the real folders (git mv), fix links; move the sample map to `maps/paths/core-engineering.md`; keep `maps/courses/ccdv-f-udemy.md` (already in place)
 - [ ] Move `_about/*` → `meta/`; move `00-roadmap … 17-gha-workflows`, `_example-topic`, `scripts/progress.py` → `archive/`; delete `.github/workflows/progress.yml`
 - [ ] Builder: read `knowledge/` + `maps/` from repo root (maps from subfolders certs/courses/paths, in that order); skip `archive/`, `sources/`, `tracker/`; confirm a full build works
 - [ ] `.github/workflows/book.yml` (build PDF, upload artifact)
@@ -132,9 +132,15 @@ subjects/
 - [ ] Try each skill once on a small real task
 - Done when: "add topic X" in a new session follows 4a without extra instructions.
 
-### Phase 3: edition 1 (2–4 sessions)
-- [ ] Owner gives the current Udemy course (+ pasted curriculum) → `maps/courses/<id>.md`
-- [ ] Write the notes that course needs, in course order, plus its prereqs as notes or ⊕
+### Phase 3: edition 1: CCDV-F (3–5 sessions)
+Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12). Seed map: [maps/courses/ccdv-f-udemy.md](maps/courses/ccdv-f-udemy.md).
+- [x] Owner gives the current course → `maps/courses/ccdv-f-udemy.md` (topics from the course description; lecture list still to paste)
+- [ ] **Official blueprint first:** find Anthropic's official CCDV-F exam guide and write `maps/certs/ccdv-f.md` (domains, weights, objectives verbatim). Settle v1.0 vs v1.1 (see the ⚠ in the course map). If the official page's host is blocked, ask the owner to allow it.
+- [ ] **D5 Model selection and optimization** notes in `knowledge/12-ai/` (current domain, highest value now), grounded in the official Claude docs (platform.claude.com / docs.anthropic.com): tokens & context windows, sampling & non-determinism, models compared (Opus/Sonnet/Haiku), extended/adaptive thinking & effort, fast mode, prompt caching & breakpoints, token counting & cost, model versions & deprecations, SDKs over REST & streaming connections, zero/one/few-shot
+- [ ] Release a **mini edition** with D5 so the owner can revise it while finishing the domain
+- [ ] **D6 Prompt and context engineering** (next in the course)
+- [ ] Back-fill **D1–D4** (already watched: revision value), then **D7, D8** as the course reaches them
+- [ ] Ask the owner for the depth rating of each finished domain; turn light/skipped topics into gap notes
 - [ ] Redo the 3 non-caching sample notes (Big O, DB types, replication) to the grounded standard
 - [ ] Release edition 1 to Drive (4c)
 
@@ -148,6 +154,6 @@ subjects/
 
 ## 7. Open items (ask the owner when relevant)
 
-1. Current Udemy course, section reached, and its curriculum (needed for Phase 3).
+1. ~~Current course~~ (done: CCDV-F, Domain 5). Still useful: the lecture list of the course, for §-level mapping.
 2. List of finished and planned courses (for `maps/courses/`).
 3. Whether to try Obsidian on the iPad as well (optional; GitHub + Goodnotes is the default).
