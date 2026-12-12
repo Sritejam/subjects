@@ -24,3 +24,4 @@ mindmap
 4. [Thinking and effort levels](thinking-effort.md)
 5. [Fast mode](fast-mode.md)
 6. [Prompt caching and cache breakpoints](prompt-caching.md)
+7. [Token counting and cost modelling](token-counting-cost.md)

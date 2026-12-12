@@ -86,4 +86,4 @@ n=1: no cache $0.0200, cached $0.0250, no gain. n=2 onward: cached wins (n=2: $0
 1. Anthropic — [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · official
 
 ---
-← [Fast mode](fast-mode.md)
+← [Fast mode](fast-mode.md) · → [Token counting and cost](token-counting-cost.md)
