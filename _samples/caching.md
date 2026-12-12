@@ -1,22 +1,6 @@
----
-id: caching
-title: Caching
-domain: data
-status: learning
-confidence: 2
-last_reviewed: 2026-12-12
-next_review: 2026-12-15
-certs: []
-covered_by: []
-depth: unknown
-prereqs: [db-types, big-o]
-tags: [performance, system-design]
----
 # Caching
 
-> **TL;DR** — A cache keeps a copy of slow-to-get data somewhere fast (usually RAM), so repeat reads skip the slow path.
-> It trades **freshness** for **speed**: the copy can be stale.
-> The hard parts are deciding *when to update it* and *what to throw away* when it's full.
+*Keep a fast copy of slow-to-get data so repeat reads skip the slow path, and decide when that copy is allowed to be wrong.*
 
 ```mermaid
 sequenceDiagram
@@ -33,31 +17,26 @@ sequenceDiagram
         App->>Cache: set(user:42, row, TTL=60s)
     end
 ```
-_Cache-aside (lazy loading): the most common pattern. Diagram drawn for this repo._
 
-## Key points
-- [ ] Where caches live: client, CDN, web server, application (Redis/Memcached), database
-- [ ] Hit, miss, hit ratio
-- [ ] Update patterns
-  - [ ] Cache-aside (app loads on miss)
-  - [ ] Write-through (write cache + DB together)
-  - [ ] Write-behind / write-back (write cache now, DB later)
-  - [ ] Refresh-ahead (reload before expiry)
-- [ ] Expiry (TTL) and invalidation
-- [ ] Eviction policies (LRU, LFU)
-- [ ] Stampede / thundering herd on a popular key expiring
+- **A cache trades freshness for speed.** It holds a copy, usually in RAM, so a hit costs about a millisecond instead of a disk or network round trip. The copy can be out of date, so every cache needs a rule for how stale is acceptable.
+- **Caches sit at every layer**: the client (browser), a CDN at the edge, the web server or reverse proxy, the application (Redis, Memcached), and inside the database. The closer to the user, the bigger the speed-up and the harder the invalidation.
+- **Hit ratio is the number that matters.** Hits ÷ all reads. A cache with a low hit ratio adds a hop and saves little, so cache hot, read-heavy data, not everything.
+- **Cache-aside is the default pattern.** The app reads the cache; on a miss it reads the DB and writes the result into the cache with a TTL. Simple and resilient (if the cache dies, reads still work), but the first read is always slow and data can go stale until the TTL ends.
+- **Write patterns trade consistency for write speed.** Write-through writes cache and DB together: consistent, slower writes. Write-behind writes the cache now and the DB later: fast writes, data lost if the cache dies first. Refresh-ahead reloads hot keys before they expire: fewer slow reads, wasted work if it guesses wrong.
+- **Full caches evict.** LRU drops the least recently used key, LFU the least frequently used. TTL removes entries by age regardless of space. Eviction and expiry are separate tools.
 
-## See it
-- 🧪 [Paperdraw](https://paperdraw.dev) — draw `client → app → DB`, run traffic, note DB load; add a cache in front of the DB and run again; then kill the cache and watch the DB · free · ~15 min
-- 🖼 [ByteByteGo system-design-101](https://github.com/ByteByteGoHq/system-design-101) — open the caching visuals (where caches sit, eviction, top strategies) · free · ~10 min
-- 🧪 [sysdojo](https://learnsystem.design) — pick the caching lesson and its lab; answer its junior caching questions · free · ~20 min
+**Traps and failure modes**
+- **Stampede:** a hot key expires and thousands of requests hit the DB at once. Fixes: a lock so one request refills, random jitter on TTLs, refresh-ahead, or serving stale while one request refreshes.
+- **Cold start and outage:** the DB gets sized for the cached load; when the cache empties, full traffic hits a DB that can't take it. Watch hit ratio, DB queries/sec and p99 latency together.
+- **Abuse:** web cache poisoning gets a harmful response stored and served to everyone; a shared cache or CDN storing a logged-in page leaks private data.
+- **Not prompt caching:** LLM prompt caching (CCDV-F) reuses a processed prompt prefix to cut cost and latency. Same word, different mechanism.
 
-## Learn it
-- 📘 [System Design Primer: Cache](https://github.com/donnemartin/system-design-primer#cache) — clearest one-page summary of all four update patterns, with diagrams · free · ~15 min
-- 📘 [AWS ElastiCache caching strategies](http://docs.aws.amazon.com/AmazonElastiCache/latest/UserGuide/Strategies.html) — lazy loading vs write-through, with TTL advice, from a real product · free · ~10 min
+**See it, go deeper**
+- 🧪 [Paperdraw](https://paperdraw.dev) — draw client → app → DB, run traffic, add a cache, then kill it and watch the DB · free · 15 min
+- 🖼 [ByteByteGo system-design-101](https://github.com/ByteByteGoHq/system-design-101) — the caching visuals: where caches sit, eviction, top strategies · free · 10 min
+- 📘 [System Design Primer: Cache](https://github.com/donnemartin/system-design-primer#cache) — all four update patterns on one page, with diagrams · free · 15 min
 
-## Try it
-Predict the timings first, then run (Python 3, no installs):
+**Try it** — predict the timings, then run (Python 3, no installs):
 
 ```python
 from functools import lru_cache
@@ -75,44 +54,27 @@ for uid in [1, 2, 1, 3, 1, 2]:
 print(get_user.cache_info())
 ```
 
-<details><summary>Expected result</summary>
+**Quiz**
 
-`1 200 ms`, `2 200 ms`, `1 0 ms`, `3 200 ms`, `1 0 ms`, `2 200 ms` → `hits=2, misses=4`.
-The last `2` is slow because adding `3` evicted the **least recently used** key, which was `2` (`1` had just been used).
-</details>
-
-## Fails · observe · abuse
-- **Fails when:** data changes but the cache still serves the old copy (stale reads); a hot key expires and thousands of requests hit the DB at once (stampede); the cache restarts empty and the DB gets the full load (cold start).
-- **You'd notice by:** hit ratio dropping, DB queries/sec and p99 latency jumping together, eviction rate rising, users seeing old data after an update.
-- **Abused by:** web cache poisoning (an attacker gets a harmful response stored and served to others, see [PortSwigger](https://portswigger.net/web-security)); a shared cache or CDN storing a logged-in user's private page and serving it to everyone.
-
-## Exam angle
-No cert in this repo tests it directly. It's a staple of **system design interviews**: expect "where would you add a cache, what pattern, what TTL, and what happens when it fails?"
-↔ Not the same as LLM **prompt caching** (CCDV-F), which reuses a processed prompt prefix, not stored data.
-
-## Self-quiz
 <details><summary>Q1 — In cache-aside, who writes to the cache, and when?</summary>
 
-The application, after a miss: it reads the DB, then stores the result in the cache (usually with a TTL).
+The application, after a miss: it reads the DB, then stores the result in the cache with a TTL.
 </details>
 
 <details><summary>Q2 — Write-through vs write-behind: what does each trade?</summary>
 
-Write-through: always consistent, but every write is slower (cache + DB). Write-behind: fast writes, but data can be lost if the cache dies before it flushes to the DB.
+Write-through: always consistent, every write slower. Write-behind: fast writes, but data is lost if the cache dies before it flushes to the DB.
 </details>
 
-<details><summary>Q3 — Why can adding a cache make a database outage *worse*?</summary>
+<details><summary>Q3 — Why can adding a cache make a database outage worse?</summary>
 
-The DB gets sized for the cached load. When the cache empties (restart, mass expiry), the full traffic hits a DB that can't take it: stampede, then cascade.
+The DB is sized for the cached load. When the cache empties, the full traffic hits a DB that can't take it: stampede, then cascade.
 </details>
 
-<details><summary>Q4 — Name two ways to soften a stampede on a hot key.</summary>
+<details><summary>Q4 — In the "Try it" code, why is the last call slow?</summary>
 
-Any two: a lock so only one request refills the key; random jitter on TTLs; refresh-ahead before expiry; serve stale while one request refreshes.
+Adding key 3 evicted the least recently used key, which was 2 (key 1 had just been used). Result: hits=2, misses=4.
 </details>
 
-## My notes
-_TODO_
-
-## Related
-← [Database types](../db-types.md) · ← [Big O](../big-o.md) · → [Replication and consistency](../replication-consistency.md) · ↔ [CDN](../cdn.md) · ↔ [Prompt caching](../prompt-caching.md)
+---
+← [Database types](../db-types.md) · ← [Big O](../big-o.md) · → [Replication and consistency](../replication-consistency.md) · ↔ [CDN](../cdn.md)

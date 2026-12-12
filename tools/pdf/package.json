@@ -1,0 +1,11 @@
+{
+  "name": "subjects-pdf",
+  "private": true,
+  "type": "module",
+  "description": "Render notes into companion-style PDFs for iPad / Goodnotes",
+  "dependencies": {
+    "@fontsource/lato": "^5.0.0",
+    "marked": "^14.0.0",
+    "mermaid": "^11.0.0"
+  }
+}

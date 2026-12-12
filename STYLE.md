@@ -6,7 +6,7 @@ Fixed **before** migration so every note looks and reads the same. If something 
 
 1. **See it before you read it.** Every concept note opens with a visual: an embedded image, a Mermaid diagram, or a link to an interactive tool. Text explains the visual, not the other way round.
 2. **One concept, one home.** Content is written once in `knowledge/`. Everywhere else links to it. Never copy a paragraph between files.
-3. **Short.** A note's top part (TL;DR + visual) fits on one phone screen. Depth goes behind links or `<details>`.
+3. **Short and skimmable.** Title + italic line + diagram fit on one screen; every bullet starts with a bold phrase you can skim. Depth goes behind links.
 4. **Curated, not complete.** Each note gets the best 1–3 resources, not every resource. The full list lives in `resources/catalog.md`.
 5. **Honest sources.** Every external fact or outline says where it came from and whether it was checked.
 
@@ -18,74 +18,65 @@ Fixed **before** migration so every note looks and reads the same. If something 
 | Concept notes | `kebab-case.md`, no number (order lives in paths) | `caching.md` |
 | Images | `assets/<domain>/<note-id>-<what>.<png\|svg>` | `assets/data/caching-aside-flow.png` |
 | Vendored repos | `vendor/<owner>-<repo>/` (git submodule) | `vendor/bbycroft-llm-viz/` |
-| IDs | `id` in front matter = file name without `.md`, unique repo-wide | `id: caching` |
+| IDs | file name without `.md`, unique repo-wide | `caching` |
 
-Max size: ~150 lines per concept note. Bigger → split into sub-notes in a folder with a `README.md` hub.
+Max size: ~2 printed pages per concept note. Bigger → split into sub-notes in a folder with a `README.md` hub.
 
-## 3. Front matter (every concept note)
+## 3. No front matter in notes: tracking lives in `tracker/`
 
-```yaml
----
-id: caching
-title: Caching
-domain: data                 # one of the knowledge/ folders, without number
-status: not-started          # not-started | learning | review | mastered
-confidence: 0                # 0 = never quizzed, 1–5 after a quiz
-last_reviewed:               # YYYY-MM-DD
-next_review:                 # YYYY-MM-DD, set by scripts/build.py
-certs: [ace]                 # cert ids that link here
-covered_by: []               # e.g. [udemy-terraform-zeal §4] — set by course-progress
-depth: unknown               # deep | ok | light | skipped — how well your course covered it
-prereqs: [indexes-btrees]    # ids
-tags: [performance]
----
-```
+Notes are **reading material only**. GitHub shows YAML front matter as a table at the top, which pulls attention, and it means nothing on paper. So:
+- A note has no front matter. Its id is its file name (`caching.md` → `caching`).
+- Status, confidence, review dates, `covered_by`, depth, misses and tickable key points live in `tracker/` (one file per domain), updated by the AI skills.
+- Prerequisites and certs are linked inside the note's text and in the tracker, not in metadata.
 
-Status rules: `learning` = started; `review` = passed the self-quiz once; `mastered` = passed it on 3 spaced reviews in a row.
+Status rules: `learning` = started; `review` = passed the quiz once; `mastered` = passed it on 3 spaced reviews in a row.
 
-## 4. Concept note layout (sections in this order, headings exactly as written)
+## 4. Concept note layout (companion style)
+
+Modelled on the course companion PDFs: a heading, one italic line saying what it's about, then dense fact bullets. Sections in this order:
 
 ```markdown
 # <Title>
 
-> **TL;DR** — 2–5 short lines. What it is, why it matters, one trade-off.
+*One italic sentence: what this is and the single trade-off that matters.*
 
-<visual: embedded image, Mermaid diagram, or the single best interactive link in bold>
+<one Mermaid diagram (or credited image) — the visual you should remember>
 
-## Key points
-- [ ] Atomic, checkable items (one idea each, max ~8, nest max 2 levels)
+- **Bold lead-in that states the fact.** Then 1–3 sentences of detail: numbers, decision rules, when to choose what.
+- … 4–8 bullets total, in learning order. Each bullet stands alone when skimmed.
 
-## See it
-- 🧪 [Tool](url) — what to do there (e.g. "add 3 nodes, then kill one") · free · ~10 min
+**Traps and failure modes**
+- **Name:** what goes wrong, how you'd notice, the fix. Include abuse/security and exam traps here.
 
-## Learn it
-- ▶ / 📘 / 🧭 [Resource](url) — why this one · cost · length
+**See it, go deeper**
+- 🧪 [Tool](url) — what to do there · free · ~10 min   (max 3 lines, visual/interactive first)
 
-## Try it
-One "predict, then run" exercise or a tiny lab. State the expected result.
+**Try it** — optional: one "predict, then run" exercise (code or lab). Answer goes in the quiz.
 
-## Fails · observe · abuse
-- **Fails when:** …
-- **You'd notice by:** …
-- **Abused by:** …
-
-## Exam angle
-Which cert objective tests it and the common traps; if none, say so and give the interview angle instead.
-
-## Self-quiz
+**Quiz**
 <details><summary>Q1 — question?</summary>
 
 Answer in 1–3 lines.
 </details>
 
-## My notes
-Your own words. Misses from `practice/misses.md` get copied here as `- YYYY-MM-DD: missed …`.
-
-## Related
-← [prereq](../path.md) · → [next](../path.md) · ↔ [compare with](../path.md)
+---
+← [prereq](../x.md) · → [next](../y.md) · ↔ [compare](../z.md)
 ```
 
-Sections with nothing yet keep the heading plus `_TODO_` so gaps are visible and searchable.
+Rules:
+- Bold labels (`**Traps and failure modes**`), not `##` headings, below the title, so the note reads as one block like the companion, not a form.
+- Course references go in the italic line when known: `*… (Udemy Terraform §4–5)*`.
+- No "My notes" section: handwritten notes live in Goodnotes; typed misses live in the tracker.
+- Empty parts are left out, not marked TODO; the tracker shows what's missing.
+
+## 4b. Print / iPad (Goodnotes)
+
+Notes are also built into **companion-style PDF packs** (`tools/pdf/build.mjs`) for reading and annotating on iPad:
+- One pack per domain, per cert, and per course (notes in that course's order, gap notes marked).
+- Lato font, ▸ bullets, page numbers, **wide right margin (~6 cm) for Apple Pencil notes**.
+- Diagrams rendered; web links stay tappable; links between notes become plain text.
+- Quiz questions stay in place with writing space; answers move to an **answer key** at the end of the pack.
+- PDFs are rebuilt by CI into `packs/`. Import a pack into Goodnotes; when a new version comes, import it as a new document so your handwriting on the old one is kept.
 
 ## 5. Resource icons (use exactly these)
 
@@ -107,7 +98,7 @@ Resource line format: `- <icon> [Name](url) — <what to do / why> · <free|paid
 - **Own diagrams:** Mermaid only (renders on GitHub and Obsidian, diffable). Use `flowchart LR` for flows, `sequenceDiagram` for request/response, `stateDiagram-v2` for lifecycles, `mindmap` for domain overviews. Max ~12 nodes; split if bigger.
 - **Borrowed images:** only from sources whose licence allows it (MIT, Apache-2.0, CC BY). Save under `assets/`, and put a credit line right under the image: `_Source: [name](url), CC BY 4.0_`.
 - **No licence or non-commercial:** link only, never copy into the repo.
-- **Interactive tools** can't be embedded in GitHub Markdown: link them in **See it**, and say what to do there.
+- **Interactive tools** can't be embedded in GitHub Markdown or PDF: link them in **See it, go deeper**, and say what to do there.
 
 ## 7. Vendoring (bringing a repo's code in)
 
@@ -120,7 +111,8 @@ Each vendored repo gets a row in `vendor/README.md`: name, licence, pinned commi
 
 ## 8. Checkboxes
 
-- Concept notes: **Key points** only. One idea per box, written as a noun phrase ("Cache-aside vs write-through").
+- Concept notes: none (they're for reading and printing).
+- Tracker files: one box per key point, mirroring the note's bold lead-ins.
 - Cert files: no checkboxes; their progress is computed from linked notes.
 - Path files: one box per milestone/output (e.g., "Repo with PR + CI + semver release").
 
