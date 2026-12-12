@@ -5,3 +5,5 @@
 - **New:** [Caching](knowledge/03-data/caching.md) — first note grounded in official sources (Redis, MDN, Python docs), with ⊕ expandables
 - **New:** [Replication and consistency](knowledge/03-data/replication-consistency.md)
 - **New:** [Core path: Phases 2 and 3](maps/paths/core-engineering.md)
+- **New:** [Tokens and context windows](knowledge/12-ai/tokens-context-windows.md) — CCDV-F Domain 5, from the official Claude docs
+- **New:** [Sampling and non-determinism](knowledge/12-ai/sampling-determinism.md) — CCDV-F Domain 5; sampling parameters are removed on newer models

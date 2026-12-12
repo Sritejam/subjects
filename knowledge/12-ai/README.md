@@ -18,4 +18,5 @@ mindmap
 ```
 
 **Notes in this chapter**
-_No notes yet._
+1. [Tokens and context windows](tokens-context-windows.md)
+2. [Sampling and non-determinism](sampling-determinism.md)
