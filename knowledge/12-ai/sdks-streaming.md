@@ -114,4 +114,4 @@ Idle connections can be dropped or the 10-minute timeout hit; stream the respons
 5. Anthropic — [API versions](https://platform.claude.com/docs/en/api/versioning) · official
 
 ---
-← [Model versions and pinning](model-versions-pinning.md)
+← [Model versions and pinning](model-versions-pinning.md) · → [Few-shot prompting](few-shot-prompting.md)

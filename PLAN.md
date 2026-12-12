@@ -133,10 +133,12 @@ subjects/
 - Done when: "add topic X" in a new session follows 4a without extra instructions.
 
 ### Phase 3: edition 1: CCDV-F (3–5 sessions)
+**Next step:** ask the owner to allow `anthropic-partners.skilljar.com` (or paste the exam guide) → write `maps/certs/ccdv-f.md` and settle v1.0 vs v1.1; then D6 Prompt and context engineering notes.
+
 Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12). Seed map: [maps/courses/ccdv-f-udemy.md](maps/courses/ccdv-f-udemy.md).
 - [x] Owner gives the current course → `maps/courses/ccdv-f-udemy.md` (topics from the course description; lecture list still to paste)
-- [ ] **Official blueprint first:** find Anthropic's official CCDV-F exam guide and write `maps/certs/ccdv-f.md` (domains, weights, objectives verbatim). Settle v1.0 vs v1.1 (see the ⚠ in the course map). If the official page's host is blocked, ask the owner to allow it.
-- [ ] **D5 Model selection and optimization** notes in `knowledge/12-ai/` (current domain, highest value now), grounded in the official Claude docs (platform.claude.com / docs.anthropic.com): tokens & context windows, sampling & non-determinism, models compared (Opus/Sonnet/Haiku), extended/adaptive thinking & effort, fast mode, prompt caching & breakpoints, token counting & cost, model versions & deprecations, SDKs over REST & streaming connections, zero/one/few-shot
+- [ ] ⛔ **BLOCKED 2026-12-12:** the official CCDV-F guide is linked from `claude.com/partners` to `anthropic-partners.skilljar.com/page/partner-certifications`, a host this environment blocks (it may also need a partner login). Owner: allow that host, or paste the guide. **Official blueprint first:** find Anthropic's official CCDV-F exam guide and write `maps/certs/ccdv-f.md` (domains, weights, objectives verbatim). Settle v1.0 vs v1.1 (see the ⚠ in the course map). If the official page's host is blocked, ask the owner to allow it.
+- [x] **D5 Model selection and optimization** (10 notes, 2026-12-12; ⚠ items in each `sources/12-ai/*.md` “Still needed”) notes in `knowledge/12-ai/` (current domain, highest value now), grounded in the official Claude docs (platform.claude.com / docs.anthropic.com): tokens & context windows, sampling & non-determinism, models compared (Opus/Sonnet/Haiku), extended/adaptive thinking & effort, fast mode, prompt caching & breakpoints, token counting & cost, model versions & deprecations, SDKs over REST & streaming connections, zero/one/few-shot
 - [ ] Release a **mini edition** with D5 so the owner can revise it while finishing the domain
 - [ ] **D6 Prompt and context engineering** (next in the course)
 - [ ] Back-fill **D1–D4** (already watched: revision value), then **D7, D8** as the course reaches them

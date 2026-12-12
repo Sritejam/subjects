@@ -14,3 +14,4 @@
 - **New:** [Token counting and cost modelling](knowledge/12-ai/token-counting-cost.md) — CCDV-F Domain 5; count tokens, read usage, price a request
 - **New:** [Model versions, pinning and breaking changes](knowledge/12-ai/model-versions-pinning.md) — CCDV-F Domain 5; pinned IDs, retirement, what breaks between generations
 - **New:** [SDKs over REST, streaming and connections](knowledge/12-ai/sdks-streaming.md) — CCDV-F Domain 5; REST headers, SDK retries and timeouts, SSE streaming (WebSockets not found in docs)
+- **New:** [Zero-, one- and few-shot prompting](knowledge/12-ai/few-shot-prompting.md) — CCDV-F Domain 5; examples in the prompt
