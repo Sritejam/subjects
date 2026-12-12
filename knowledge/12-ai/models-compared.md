@@ -87,4 +87,4 @@ Haiku $0.0030, Sonnet $0.0600, Opus $0.1200, Fable $0.2400; Fable / Haiku = 80.0
 3. Anthropic — [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) · official
 
 ---
-← [Sampling and non-determinism](sampling-determinism.md)
+← [Sampling and non-determinism](sampling-determinism.md) · → [Thinking and effort](thinking-effort.md)

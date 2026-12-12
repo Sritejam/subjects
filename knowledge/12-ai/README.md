@@ -21,3 +21,4 @@ mindmap
 1. [Tokens and context windows](tokens-context-windows.md)
 2. [Sampling and non-determinism](sampling-determinism.md)
 3. [Models compared: Opus, Sonnet, Haiku](models-compared.md)
+4. [Thinking and effort levels](thinking-effort.md)
