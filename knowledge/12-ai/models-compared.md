@@ -1,4 +1,4 @@
-# Models compared: Opus, Sonnet, Haiku
+# Models compared: Haiku, Sonnet, Opus, Fable
 
 *Pick the cheapest, fastest model that passes your evals, then spend effort or a bigger model only where it fails: capability costs money and latency (CCDV-F Domain 5, "quality, latency, cost").*
 

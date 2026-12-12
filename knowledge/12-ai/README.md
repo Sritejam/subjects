@@ -20,7 +20,7 @@ mindmap
 **Notes in this chapter**
 1. [Tokens and context windows](tokens-context-windows.md)
 2. [Sampling and non-determinism](sampling-determinism.md)
-3. [Models compared: Opus, Sonnet, Haiku](models-compared.md)
+3. [Models compared: Haiku, Sonnet, Opus, Fable](models-compared.md)
 4. [Thinking and effort levels](thinking-effort.md)
 5. [Fast mode](fast-mode.md)
 6. [Prompt caching and cache breakpoints](prompt-caching.md)
