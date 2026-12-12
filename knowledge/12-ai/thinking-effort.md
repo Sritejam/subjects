@@ -89,4 +89,4 @@ You are billed for the full thinking tokens, not the summary.<sup>1</sup>
 3. Anthropic — [Models overview](https://platform.claude.com/docs/en/models/overview) · official
 
 ---
-← [Models compared](models-compared.md)
+← [Models compared](models-compared.md) · → [Fast mode](fast-mode.md)
