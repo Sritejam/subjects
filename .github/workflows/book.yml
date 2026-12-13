@@ -1,12 +1,22 @@
 name: Build book
 
+# On every merge to main: only the Markdown link check (fast).
+# The PDF build is manual (Actions -> Build book -> Run workflow); editions are built by release.yml.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 jobs:
-  book:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Markdown links
+        run: python3 tools/check_links.py
+
+  pdf:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +32,6 @@ jobs:
         run: |
           npm install -g playwright
           npx playwright install --with-deps chromium
-      - name: Check Markdown links
-        run: python3 tools/check_links.py
       - name: Build PDF
         working-directory: tools/pdf
         run: |

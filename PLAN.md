@@ -110,7 +110,7 @@ subjects/
 - **PDF builder** `tools/pdf/build.mjs`: Node 22, Playwright (global, via `createRequire`), marked, mermaid, pagedjs 0.4.3, Lato. Known paged.js limits: one `string-set` selector per name (we use the `.running` marker div); no `leader()`.
 - **Website** (`tools/site/`): Python 3 + `pip install mkdocs-material`; `python3 tools/site/build.py [subject …] --out site-out`. Pages source = GitHub Actions (set in repo Settings → Pages). Mermaid and the Lato font load from CDNs, so they can't be checked from a sandbox that blocks them. `site-out/` is git-ignored.
 - `packs/`: PDFs are never committed (`packs/out/` is git-ignored). Old editions live in Drive `Archive/` and in GitHub Releases (tag `edition-…`).
-- CI: replace `progress.yml` with `book.yml` that builds the PDF on push to `main` and uploads it as a workflow artifact (no auto-commit, no tokens spent).
+- CI: replace `progress.yml` with `book.yml` (since 2026-12-13: link check on push, PDF build manual only) and uploads it as a workflow artifact (no auto-commit, no tokens spent).
 - Token budget: grounded notes cost the most (reading sources). Aim for **3–6 notes per session**; finish a note fully (record + note + checks) before starting the next.
 
 ## 6. Rollout (tick as done)
