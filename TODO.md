@@ -29,3 +29,4 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 6. [ ] **System vs user placement** is ⚠ in [prompting-best-practices](knowledge/12-ai/prompting-best-practices.md); resolve it in the Messages API note. *(2026-12-13)*
 7. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 branch D is done (2026-12-13); next, branch C of `tracker/12-ai.md` (Messages API, structured outputs, grounding), then back-fill D1–D4, Phase 2 skills.
 8. [ ] **Unread detail pages:** compaction on-demand/threshold pages and the other per-model prompting guides; see "Still needed" in `sources/12-ai/long-sessions-compaction.md` and `revising-prompts-models.md`. *(2026-12-13)*
+- [ ] 2026-12-13 (Claude) 08 Google Cloud: "GKE on the exam" row left for 09; ⚠ gaps listed in each `sources/08-cloud-gcp/` "Still needed" (compute comparison page, Config Connector, log types, LB selection, Persistent Disk vs Hyperdisk).

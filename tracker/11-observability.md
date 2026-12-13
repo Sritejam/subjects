@@ -35,7 +35,7 @@ The whole subject. Built 2026-12-13 from the [Google SRE books](https://sre.goog
 |---|---|---|---|---|---|
 | Troubleshooting with signals | from symptom to cause using metrics → traces → logs | [Effective troubleshooting](https://sre.google/sre-book/effective-troubleshooting/) | — | How to read them when something breaks | [✅ written](../knowledge/11-observability/troubleshooting-with-signals.md) |
 | Incidents and blameless postmortems | roles, communication, learning | [Managing incidents](https://sre.google/sre-book/managing-incidents/) · [Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | — |  | [✅ written](../knowledge/11-observability/incidents-postmortems.md) |
-| Observability on Google Cloud | Cloud Monitoring/Logging/Trace → see [08-cloud-gcp](08-cloud-gcp.md) branch F | (in 08) | — |  | — |
+| Observability on Google Cloud | Cloud Monitoring/Logging/Trace → see [08-cloud-gcp](08-cloud-gcp.md) branch F | (in 08) | — |  | ⚠ covered by [Cloud Monitoring](../knowledge/08-cloud-gcp/cloud-monitoring.md), [Logging](../knowledge/08-cloud-gcp/cloud-logging.md) |
 
 ## Misses
 _None logged._
