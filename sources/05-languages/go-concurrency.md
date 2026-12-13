@@ -13,5 +13,7 @@ Record for [knowledge/05-languages/go-concurrency.md](../../knowledge/05-languag
 **Coverage**
 - ✔ main points of each source in the note; ✗ detail beyond the note's scope
 
+**Update 2026-12-13.** The tour pages are script-loaded, so the tour text was read as source in the golang/website repository (`_content/tour/concurrency.article`, commit 560077d, 2026-12-11). The note was rewritten from it.
+
 **Still needed**
-- ⚠ select, mutex details from tour not read.
+- ⚠ Worker-pool, fan-in/fan-out and `context` patterns not read; `sync/atomic` only named.

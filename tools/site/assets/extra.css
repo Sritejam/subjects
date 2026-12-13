@@ -1,0 +1,81 @@
+/* PDF look: Lato, navy headings, per-subject accent, coloured boxes. Accent is set per subject by extra.js. */
+:root{--accent:#2b6cb0;--accent-rgb:43,108,176;--navy:#1d2b4f;
+  --md-primary-fg-color:#1d2b4f;--md-primary-fg-color--light:#2b3a63;--md-primary-fg-color--dark:#141d38;
+  --md-accent-fg-color:var(--accent);--md-typeset-a-color:var(--accent)}
+[data-md-color-scheme=slate]{--navy:#c9d6f5;--md-hue:225;--md-primary-fg-color:#141d38;--md-default-bg-color:#161b2b}
+.md-typeset{font-size:.82rem;line-height:1.65;color:#111}
+[data-md-color-scheme=slate] .md-typeset{color:#e6e9f2}
+
+/* titles */
+.md-typeset h1{font-weight:700;font-size:1.9rem;color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:.25em;margin:0 0 .5em;letter-spacing:0}
+.md-typeset h2{color:var(--accent);font-weight:700}
+.md-typeset>p:first-of-type>em:only-child{color:#333;font-size:.95rem}
+[data-md-color-scheme=slate] .md-typeset>p:first-of-type>em:only-child{color:#b8c0d8}
+
+/* arrow bullets, bold lead-ins in navy */
+.md-typeset ul{list-style:none;margin-left:.2rem}
+.md-typeset ul>li{position:relative;margin-left:1.1rem}
+.md-typeset ul>li::before{content:"\25B8";position:absolute;left:-1rem;color:var(--accent)}
+.md-typeset li>strong:first-child{color:var(--navy)}
+.md-typeset sup{font-size:.62rem;color:#8a94a6;line-height:0}
+.md-typeset code{background:rgba(var(--accent-rgb),.08);color:inherit}
+.md-typeset a:not(.md-button){text-decoration:none;border-bottom:1px dotted var(--accent)}
+.md-typeset hr{border-top:1px solid rgba(128,128,128,.35)}
+
+/* tables */
+.md-typeset table:not([class]){border:1px solid rgba(128,128,128,.3);font-size:.78rem;box-shadow:none}
+.md-typeset table:not([class]) th{background:rgba(var(--accent-rgb),.1);color:var(--navy);border-bottom:2px solid var(--accent)}
+.md-typeset table:not([class]) td:first-child{font-weight:700;color:var(--navy)}
+
+/* coloured boxes (from the PDF): traps red, see-it blue, think-it-through green, quiz purple, visual tour = accent */
+.box{border-left:4px solid;border-radius:3px;padding:.1rem 1rem .5rem;margin:1.2rem 0}
+.box>p:first-child{margin:.5rem 0 .2rem}
+.box>p:first-child>strong:first-child{text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.box.traps{background:rgba(197,48,48,.08);border-color:#c53030}.box.traps>p:first-child>strong{color:#c53030}
+.box.see{background:rgba(43,108,176,.09);border-color:#2b6cb0}.box.see>p:first-child>strong{color:#2b6cb0}
+.box.try{background:rgba(47,133,90,.09);border-color:#2f855a}.box.try>p:first-child>strong{color:#2f855a}
+.box.quizbox{background:rgba(107,70,193,.09);border-color:#6b46c1}.box.quizbox>p:first-child>strong{color:#6b46c1}
+.box.visual{background:rgba(var(--accent-rgb),.09);border-color:var(--accent)}.box.visual>p:first-child>strong{color:var(--accent)}
+.box.src{border:0;padding:0;margin:1.4rem 0 0;font-size:.74rem;color:#555}
+[data-md-color-scheme=slate] .box.src{color:#9aa3bd}
+.box.src>p:first-child>strong{text-transform:none;letter-spacing:0;font-size:.74rem}
+.box.src ol{margin-top:.2rem}
+
+/* expandables: prereq grey, edge case amber, optimisation green (as in the PDF's Deeper panels) */
+.md-typeset details.deep,.md-typeset details.qa{border:0;border-left:4px solid;border-radius:3px;box-shadow:none;margin:.7rem 0;padding:0 .8rem .3rem}
+.md-typeset details.deep>summary,.md-typeset details.qa>summary{background:none;font-weight:700;padding:.5rem 1.6rem .5rem .3rem}
+.md-typeset details.deep>summary::before,.md-typeset details.qa>summary::before{display:none}
+.md-typeset details.deep>summary::after,.md-typeset details.qa>summary::after{color:currentColor}
+.md-typeset details.k-prereq{background:rgba(74,85,104,.10);border-color:#4a5568}
+.md-typeset details.k-edge{background:rgba(183,121,31,.11);border-color:#b7791f}
+.md-typeset details.k-opt{background:rgba(47,133,90,.10);border-color:#2f855a}
+.md-typeset details.qa{background:rgba(255,255,255,.55);border-color:#6b46c1}
+[data-md-color-scheme=slate] .md-typeset details.qa{background:rgba(255,255,255,.04)}
+.md-typeset details.qa>summary{font-weight:700;color:var(--navy)}
+
+/* side navigation + header */
+.md-header{box-shadow:none;border-bottom:3px solid var(--accent)}
+.md-nav__link--active{color:var(--accent)!important;font-weight:700}
+
+/* homepage */
+.md-typeset .home-lead{font-size:1.05rem;color:#444;max-width:46rem}
+[data-md-color-scheme=slate] .md-typeset .home-lead{color:#b8c0d8}
+.md-typeset .home-foot{margin-top:2rem;color:#777;font-size:.78rem}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem;margin:1.4rem 0}
+.md-typeset a.subj-card{--c:#2b6cb0;--r:43,108,176;display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem 1rem;border:1px solid rgba(128,128,128,.3);border-top:5px solid var(--c);border-radius:4px;background:rgba(var(--r),.06);color:inherit;transition:transform .12s,box-shadow .12s}
+.md-typeset a.subj-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.subj-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--c)}
+.subj-title{font-size:1.15rem;font-weight:700;color:var(--navy)}
+.subj-tag{font-size:.78rem;line-height:1.45;color:#444;flex:1}
+[data-md-color-scheme=slate] .subj-tag{color:#aab3cc}
+.subj-count{font-size:.72rem;font-weight:700;color:var(--c)}
+.subj-card[data-i="0"]{--c:#2b6cb0;--r:43,108,176}.subj-card[data-i="1"]{--c:#2f855a;--r:47,133,90}
+.subj-card[data-i="2"]{--c:#b7791f;--r:183,121,31}.subj-card[data-i="3"]{--c:#6b46c1;--r:107,70,193}
+.subj-card[data-i="4"]{--c:#c53030;--r:197,48,48}.subj-card[data-i="5"]{--c:#2c7a7b;--r:44,122,123}
+.subj-card[data-i="6"]{--c:#97266d;--r:151,38,109}.subj-card[data-i="7"]{--c:#4a5568;--r:74,85,104}
+.subj-card[data-i="8"]{--c:#2b6cb0;--r:43,108,176}.subj-card[data-i="9"]{--c:#2f855a;--r:47,133,90}
+.subj-card[data-i="10"]{--c:#b7791f;--r:183,121,31}.subj-card[data-i="11"]{--c:#6b46c1;--r:107,70,193}
+.note-foot{margin-top:2rem;padding-top:.6rem;border-top:1px solid rgba(128,128,128,.3);font-size:.7rem;color:#777}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
+.how>div{padding:.7rem .9rem;border-left:4px solid var(--accent);background:rgba(var(--accent-rgb),.07);border-radius:3px;font-size:.78rem;line-height:1.55}
+.how strong{color:var(--navy)}

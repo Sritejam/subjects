@@ -2,3 +2,4 @@ node_modules/
 packs/*.pdf
 !packs/latest.pdf
 packs/out/
+site-out/

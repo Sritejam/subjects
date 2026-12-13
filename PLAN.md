@@ -9,13 +9,12 @@ Status: **approved 2026-12-12**. This file is the plan every session follows. Ba
 > **The owner's reason (2026-12-12):** "We are in the AI development era. AI helps us write and debug code. But we should have all the technical knowledge to draft the plan, connect the dots and architect efficiently. These topics were chosen to cover all the key topics for that."
 > So the book teaches what's needed to **plan, connect dots and architect**; it shows **no code** (AI writes the code).
 
-The owner learns mainly through **full Udemy courses**, then forgets sub-topics, meets gaps the course skipped, or lacks prerequisites. This repo is:
+**Audience (2026-12-13, the repo is public):** developers and learners who already met a topic (a course, work, exam prep) and want to **revise** it, fill gaps, or check they haven't missed a sub-topic. Everything is written for that reader:
 
-- a **revision book**: one PDF of every subject, read and annotated on **iPad in Goodnotes** with Apple Pencil;
-- a **gap filler**: sub-topics a course skipped or went light on, and the foundations it assumed;
-- a **knowledge tracker** run by AI skills (what's covered, from which course, what's due for revision).
-
-It summarizes and points; it does not re-teach at course length. Visuals come first (hand-picked interactive tools, diagrams, visual repos).
+- **Key points, not a course.** A note holds what to remember about one concept, never the whole subject. Depth goes behind a ⊕ expandable or a link to the best official page.
+- **Revision first:** skimmable (summary line, diagram, bold lead-ins), a scenario and a quiz to test recall, a free visual tool to see it, sources to check it.
+- **Primary reader: the website** (GitHub Pages, all subjects, homepage, search, dark mode). **Secondary: one PDF per subject** for annotating on a tablet (Goodnotes). The notes in `knowledge/` are the single source for both; trackers, maps and source records stay on GitHub for maintainers and AI sessions.
+- **Honest about origin:** notes are drafted by an AI assistant from official pages that were actually read; every fact is cited, unverified points carry ⚠. Readers report mistakes through the issue link on each note.
 
 ## 2. Decisions (all approved)
 
@@ -26,7 +25,8 @@ It summarizes and points; it does not re-teach at course length. Visuals come fi
 | D3 | **Grounded, not from AI memory.** Notes are written from official pages that were actually read; every fact carries `<sup>n</sup>`; unsourced points are marked ⚠. A source record per note in `sources/`. [STYLE.md §12](STYLE.md) |
 | D4 | **⊕ expandables** for prereqs, edge cases and optimisations. Expand on GitHub; in the PDF they are tappable lines + a Deeper page with back links. |
 | D5 | **One PDF per subject ("volume")**, released as **editions** (`YYYY-MM-DD`). A volume = one knowledge domain. Cover · What changed (this volume only) · Contents · chapter · notes (each with its back page: answers, deeper, sources). **Maps are not printed** (owner, 2026-12-12): they stay on GitHub for sessions to use. Only volumes whose content changed get a new edition, so the owner re-imports only those. Links into another volume print as "Title (Volume volume)", not tappable. The full one-file book is still built by CI as a check. [STYLE.md §4b](STYLE.md) |
-| D6 | **Delivery via Google Drive**, folder **`Subjects`**: the latest file of each volume sits directly in `Subjects/` with **no date in the name** (`AI.pdf`; owner, 2026-12-12); when a volume gets a new edition its old file moves to `Subjects/Archive/<Volume>/<Volume> – <edition>.pdf`. The Drive file's description says `edition <ED>`. `Archive/Full book/` keeps the early one-file books. No `Current/` folder. The owner imports from the iPad Files picker. |
+| D5b | **Website is the primary reader (2026-12-13).** GitHub Pages, built by `.github/workflows/pages.yml` on every merge to `main` that touches `knowledge/` or `tools/site/`: `tools/site/build.py` stages a copy of `knowledge/` (the notes are never edited for the site), builds it with MkDocs Material, writes a homepage of subject cards, and applies the PDF's look (`tools/site/assets/`: per-subject accent, coloured boxes and expandables). Links between subjects work; links to maps/sources/trackers go to GitHub. Each note ends with its last-updated date (from git) and a "report a mistake" link. The repo must stay public (Pages on a private repo needs a paid plan and would still be public). |
+| D6 | **PDF delivery via Google Drive**, folder **`Subjects`**: the latest file of each volume sits directly in `Subjects/` with **no date in the name** (`AI.pdf`; owner, 2026-12-12); when a volume gets a new edition its old file moves to `Subjects/Archive/<Volume>/<Volume> – <edition>.pdf`. The Drive file's description says `edition <ED>`. `Archive/Full book/` keeps the early one-file books. No `Current/` folder. The owner imports from the iPad Files picker. |
 | D6b | **Versioning and automation:** each release is a git tag `edition-YYYY-MM-DD`. Creating the tag runs `.github/workflows/release.yml`: it builds that edition's volumes, uploads them to Drive (archiving the previous file of each) and attaches them to a GitHub Release. Setup once: [meta/release-setup.md](meta/release-setup.md). `packs/manifest.json` lists each edition's volumes and commit; `packs/changelog.md` keeps every edition's changes. PDFs are never committed. |
 | D7 | **Editions in batches** (about every 1–2 weeks, or when a chapter is done), not after every note, so the owner imports rarely. |
 | D8 | Tracking lives in `tracker/`, never in notes. Checkboxes only in tracker files. |
@@ -108,6 +108,7 @@ subjects/
 - **Use the cloud environment "Subjects study notes (official docs)".** It allows: docs.cloud.google.com, cloud.google.com, developer.hashicorp.com, docs.anthropic.com, platform.claude.com, docs.nvidia.com, docs.langchain.com, go.dev, pkg.go.dev, kubernetes.io, docs.github.com, docs.aws.amazon.com, www.rfc-editor.org, developer.mozilla.org, redis.io, docs.python.org, plus GitHub and package registries. If another official host is blocked, ask the owner before adding it.
 - Docs-as-code repos that work over GitHub: github/docs, kubernetes/website, golang/website, hashicorp/web-unified-docs, mdn/content, redis/docs, python/cpython (`Doc/`).
 - **PDF builder** `tools/pdf/build.mjs`: Node 22, Playwright (global, via `createRequire`), marked, mermaid, pagedjs 0.4.3, Lato. Known paged.js limits: one `string-set` selector per name (we use the `.running` marker div); no `leader()`.
+- **Website** (`tools/site/`): Python 3 + `pip install mkdocs-material`; `python3 tools/site/build.py [subject …] --out site-out`. Pages source = GitHub Actions (set in repo Settings → Pages). Mermaid and the Lato font load from CDNs, so they can't be checked from a sandbox that blocks them. `site-out/` is git-ignored.
 - `packs/`: PDFs are never committed (`packs/out/` is git-ignored). Old editions live in Drive `Archive/` and in GitHub Releases (tag `edition-…`).
 - CI: replace `progress.yml` with `book.yml` that builds the PDF on push to `main` and uploads it as a workflow artifact (no auto-commit, no tokens spent).
 - Token budget: grounded notes cost the most (reading sources). Aim for **3–6 notes per session**; finish a note fully (record + note + checks) before starting the next.
@@ -163,6 +164,14 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
 - [x] (2026-12-13, all 12 subjects) For each subject, check `tracker/NN-*.md` "Planned notes" (today: only the top-level items of the old checklists) against the official syllabus, exam guide or docs index for it; add missing topics and sub-topics, each with its source. Mark overlaps (one concept, one home). Start with the subject the owner is studying (AI / CCDV-F), then the core path (01–04, 11).
 - [ ] Draw each chapter README mind map from that outline (4–5 branches, children under them).
 - [ ] Notes are then written from the outline, in course order; each edition adds the ones written since the last. The PDF shows only written notes unless the owner approves showing planned ones (TODO.md).
+
+### Phase 3c: website (done 2026-12-13)
+- [x] GitHub Pages site, one subject first, then all 12 with a homepage of subject cards (D5b)
+- [x] PDF look on the web: Lato, per-subject accent, red/blue/green/purple boxes, coloured expandables, dark mode
+- [x] Last-updated date and "report a mistake" link on every note; "How to use these notes" on the homepage
+- [x] README, PLAN, CLAUDE.md rewritten for a public, revision-first audience
+- [ ] Site gaps: right-hand side notes and page numbers of the PDF have no web equivalent; check Mermaid diagrams and the Lato font live
+- [ ] Per-note "reading time" and a "key points only" mode (maybe)
 
 ### Phase 4: rolling editions (ongoing)
 - [ ] Cert maps from the official exam guides (now reachable): GCP ACE, PCSE, Terraform 004, GH-200, CCDV-F, LCAE, NCP-AAI, each objective → note or `_no note yet_`
