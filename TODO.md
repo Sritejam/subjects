@@ -12,6 +12,7 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [x] Depth ratings: not needed (owner, 2026-12-13); record them only if the owner volunteers.
 - [x] **STYLE.md edit approved 2026-12-13:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*
 - [x] Hosts allowed 2026-12-13 (**Open the three demo pages** (poloclub.github.io/transformer-explainer, tiktokenizer.vercel.app, bbycroft.net/llm) and tell me they work, or allow those hosts so a session can; the See it lines are marked ⚠ until then. *(2026-12-13)*)
+- [ ] **Turn on GitHub Pages (2026-12-13):** repo Settings → Pages → Source: **GitHub Actions**. A private repo needs a paid GitHub plan for Pages (PLAN-restructure.md); check yours. Then run Actions → Pages → Run workflow; the site is the AI chapter only (trial).
 - [ ] Optional: try Obsidian on the iPad as well. *(PLAN §7)*
 
 ## For the next session (in this order)
@@ -35,3 +36,4 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [ ] 2026-12-13 (Claude) 12 AI: still ⚠ in new notes: transformers/attention explainer, Strands and PydanticAI, LangSmith experiments/deploy mechanics, fine-tuning (no official source read), responsible-AI policy, semantic validation of output. See each source record's "Still needed".
 - [ ] **For you (2026-12-13):** merge this PR; `auto-tag.yml` then creates tag `edition-2026-12-13` and starts the release by itself (run it once by hand from the Actions tab: Auto-tag edition → Run workflow). Needs RCLONE_CONF for the Drive upload (meta/release-setup.md).
 - [ ] 2026-12-13 (Claude) Rewrite pass: older notes written before the house style (and the ⚠ thin ones: shell-essentials, two-pointers-sliding-window, searching-binary-search, Go tour notes) to be re-read against sources when hosts/pages allow; every note's "Still needed" list in `sources/` is the work list.
+- [ ] 2026-12-13 (Claude) Pages trial: after the owner has looked at the AI site, decide Pages vs PDF/Drive. If it feels better, add the other 11 subjects (one nav tab each; `tools/site/build.py` takes one subject today). Not checked here: Mermaid diagrams (the sandbox blocks the unpkg CDN the theme loads them from) and the live deploy.

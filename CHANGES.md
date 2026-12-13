@@ -1,3 +1,3 @@
 # What changed
 
-_Nothing yet since edition 2026-12-13._
+- **Website trial (GitHub Pages), subject AI:** the AI chapter can now be read as a searchable site with dark mode; the notes are unchanged (`tools/site/`, `.github/workflows/pages.yml`).
