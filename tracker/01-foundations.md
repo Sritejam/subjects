@@ -16,7 +16,7 @@ The whole subject. Built 2026-12-13 from [Pro Git](https://git-scm.com/book/en/v
 
 | Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
 |---|---|---|---|---|---|
-| Shell essentials: navigation, pipes, exit codes | how commands compose; reading scripts AI writes | [Bash manual: pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) · [Exit status](https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html) | — | Navigation; Pipes; Simple scripts | — |
+| Shell essentials: navigation, pipes, exit codes | how commands compose; reading scripts AI writes | [Bash manual: pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) · [Exit status](https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html) | — | Navigation; Pipes; Simple scripts | [✅ written](../knowledge/01-foundations/shell-essentials.md) |
 
 ### B · Git
 
@@ -32,18 +32,18 @@ The whole subject. Built 2026-12-13 from [Pro Git](https://git-scm.com/book/en/v
 
 | Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
 |---|---|---|---|---|---|
-| How the internet works: IP, TCP, TLS | packets, connections, encryption in transit | [How the Internet works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work) · [TCP](https://developer.mozilla.org/en-US/docs/Glossary/TCP) · [TLS](https://developer.mozilla.org/en-US/docs/Glossary/TLS) | — |  | — |
-| DNS | names to addresses, caching and TTLs, why DNS breaks things | [DNS](https://developer.mozilla.org/en-US/docs/Glossary/DNS) · [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) | — | DNS | — |
-| HTTP: requests, responses, versions | request/response, HTTP/1.1 vs 2 vs 3 (API design in [06](06-apis.md)) | [HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) · [Evolution of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP) | — | Requests; Servers; APIs | — |
+| How the internet works: IP, TCP, TLS | packets, connections, encryption in transit | [How the Internet works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work) · [TCP](https://developer.mozilla.org/en-US/docs/Glossary/TCP) · [TLS](https://developer.mozilla.org/en-US/docs/Glossary/TLS) | — |  | [✅ written](../knowledge/01-foundations/how-the-internet-works.md) |
+| DNS | names to addresses, caching and TTLs, why DNS breaks things | [DNS](https://developer.mozilla.org/en-US/docs/Glossary/DNS) · [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) | — | DNS | [✅ written](../knowledge/01-foundations/dns.md) |
+| HTTP: requests, responses, versions | request/response, HTTP/1.1 vs 2 vs 3 (API design in [06](06-apis.md)) | [HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) · [Evolution of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP) | — | Requests; Servers; APIs | [✅ written](../knowledge/01-foundations/http-basics.md) |
 
 ### D · Containers
 
 | Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
 |---|---|---|---|---|---|
-| Containers and images | what a container isolates; images and layers | [What is a container](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker Build overview](https://docs.docker.com/build/concepts/overview/) | — |  | — |
-| Building good images | Dockerfile, layer caching, small and secure images | [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) | — | Building an image in CI | — |
-| Container networking and storage | ports, networks, volumes | [Networking](https://docs.docker.com/engine/network/) · [Volumes](https://docs.docker.com/engine/storage/volumes/) | — |  | — |
-| Building images in CI | build in GitHub Actions, caching, pushing | [Docker Build with GitHub Actions](https://docs.docker.com/build/ci/github-actions/) | — | Building an image in CI | — |
+| Containers and images | what a container isolates; images and layers | [What is a container](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker Build overview](https://docs.docker.com/build/concepts/overview/) | — |  | [✅ written](../knowledge/01-foundations/containers-and-images.md) |
+| Building good images | Dockerfile, layer caching, small and secure images | [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) | — | Building an image in CI | [✅ written](../knowledge/01-foundations/building-good-images.md) |
+| Container networking and storage | ports, networks, volumes | [Networking](https://docs.docker.com/engine/network/) · [Volumes](https://docs.docker.com/engine/storage/volumes/) | — |  | [✅ written](../knowledge/01-foundations/container-networking-storage.md) |
+| Building images in CI | build in GitHub Actions, caching, pushing | [Docker Build with GitHub Actions](https://docs.docker.com/build/ci/github-actions/) | — | Building an image in CI | [✅ written](../knowledge/01-foundations/building-images-in-ci.md) |
 
 ## Misses
 _None logged._
