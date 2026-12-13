@@ -1,3 +1,3 @@
 # What changed
 
-- **Website trial (GitHub Pages), subject AI:** the AI chapter can now be read as a searchable site with dark mode; the notes are unchanged (`tools/site/`, `.github/workflows/pages.yml`).
+- **Website (GitHub Pages):** all 12 subjects as a searchable site with a homepage of subject cards, dark mode and the PDF's look (coloured boxes, per-subject accent); the notes are unchanged (`tools/site/`, `.github/workflows/pages.yml`).

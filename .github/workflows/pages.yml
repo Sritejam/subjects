@@ -1,10 +1,10 @@
 name: Pages
 
-# One subject as a website (trial). Change SUBJECT to try another; the notes stay in knowledge/.
+# All subjects as a website (homepage + one section per subject); the notes stay in knowledge/.
 on:
   push:
     branches: [main]
-    paths: ["knowledge/12-ai/**", "tools/site/**", ".github/workflows/pages.yml"]
+    paths: ["knowledge/**", "tools/site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -16,9 +16,6 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
-env:
-  SUBJECT: 12-ai
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -28,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install mkdocs-material
-      - run: python3 tools/site/build.py "$SUBJECT" --out site-out
+      - run: python3 tools/site/build.py --out site-out
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
