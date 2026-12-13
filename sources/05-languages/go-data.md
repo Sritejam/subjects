@@ -12,5 +12,7 @@ Record for [knowledge/05-languages/go-data.md](../../knowledge/05-languages/go-d
 **Coverage**
 - ✔ main points of each source in the note; ✗ detail beyond the note's scope
 
+**Update 2026-12-13.** The tour pages are script-loaded, so the tour text was read as source in the golang/website repository (`_content/tour/moretypes.article`, commit 560077d, 2026-12-11). The note was rewritten from it.
+
 **Still needed**
-- ⚠ Tour: more types.
+- ⚠ Go blog "Slices: usage and internals" (growth rule) not read.
