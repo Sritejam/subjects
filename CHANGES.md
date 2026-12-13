@@ -1,5 +1,6 @@
 # What changed
 
+- **README:** a Featured section pointing to the website and the Agent Skills notes ([Agent Skills](knowledge/12-ai/agent-skills.md), [MCP](knowledge/12-ai/mcp.md), [choosing the mechanism](knowledge/12-ai/choosing-mechanism.md)).
 - **Website design:** calmer look (paper page, serif titles, quiet cards), diagrams redrawn with thin per-branch colours and a dark-mode theme, homepage cards in each subject's own colour, reading-time chips on notes, and the back-to-top button moved to the corner (`tools/site/`).
 - **New:** [Open-source licenses: what they allow and how to get one](knowledge/01-foundations/open-source-licenses.md)
 - **Website (GitHub Pages):** all 12 subjects as a searchable site with a homepage of subject cards, dark mode and the PDF's look (coloured boxes, per-subject accent); the notes are unchanged (`tools/site/`, `.github/workflows/pages.yml`).
