@@ -50,4 +50,4 @@ The server only speaks TLS 1.0/1.1, which modern browsers removed; enable TLS 1.
 3. MDN — [TLS (glossary)](https://developer.mozilla.org/en-US/docs/Glossary/TLS) · reference
 
 ---
-← [Shell essentials: navigation, pipes, exit codes](shell-essentials.md)
+← [Shell essentials: navigation, pipes, exit codes](shell-essentials.md) · → [DNS](dns.md)

@@ -51,4 +51,4 @@ Everyone and CI run the same immutable image, so the Node version and dependenci
 2. Docker — [Volumes](https://docs.docker.com/engine/storage/volumes/) · vendor
 
 ---
-← [HTTP: requests, responses, versions](http-basics.md)
+← [Pull requests and code review](github-pull-requests.md) · → [Building good images](building-good-images.md)

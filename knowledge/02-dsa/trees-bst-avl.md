@@ -51,4 +51,4 @@ Sorted insertion makes a skewed tree of height ~N (O(N) lookups). Use a self-bal
 1. VisuAlgo (NUS) — [BST and AVL tree](https://visualgo.net/en/bst) · official
 
 ---
-← [Hash maps and sets](hash-maps-sets.md)
+← [Hash maps and sets](hash-maps-sets.md) · → [Heaps and priority queues](heaps-priority-queues.md)

@@ -50,4 +50,4 @@ List: sparse (15,000 ≪ 25 million), so O(V+E) memory beats a 25-million-cell m
 1. VisuAlgo (NUS) — [Graph data structures](https://visualgo.net/en/graphds) · official
 
 ---
-← [Heaps and priority queues](heaps-priority-queues.md)
+← [Heaps and priority queues](heaps-priority-queues.md) · → [Bits and bitmasks](bitmasks.md)

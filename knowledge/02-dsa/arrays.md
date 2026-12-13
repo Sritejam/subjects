@@ -50,4 +50,4 @@ Each removal at index 0 shifts every other item (O(n)). A queue (linked list or 
 2. VisuAlgo (NUS) — [Linked list, stack, queue, deque](https://visualgo.net/en/list) · official
 
 ---
-← [Big O](big-o.md)
+← [Big O](big-o.md) · → [Linked lists, stacks, queues and deques](linked-lists-stacks-queues.md)

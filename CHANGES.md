@@ -1,5 +1,18 @@
 # What changed
 
+- **New:** [Redis beyond caching: persistence, pub/sub, streams](knowledge/03-data/redis-beyond-caching.md)
+- **New:** [Backups and recovery](knowledge/03-data/backups-recovery.md)
+- **New:** [Partitioning and sharding](knowledge/03-data/partitioning-sharding.md)
+- **New:** [Replication and consistency](knowledge/03-data/replication-consistency.md)
+- **New:** [Locks and deadlocks](knowledge/03-data/locks-deadlocks.md)
+- **New:** [Isolation levels and anomalies](knowledge/03-data/isolation-levels.md)
+- **New:** [Transactions and ACID](knowledge/03-data/transactions-acid.md)
+- **New:** [JSON in a relational database](knowledge/03-data/json-in-relational.md)
+- **New:** [Reading a query plan](knowledge/03-data/reading-query-plans.md)
+- **New:** [Indexes and B-trees](knowledge/03-data/indexes-btrees.md)
+- **New:** [Joins and query shape](knowledge/03-data/joins-query-shape.md)
+- **New:** [Schemas, keys and constraints](knowledge/03-data/schemas-keys-constraints.md)
+- **New:** [Database types: relational, document, key-value, wide-column, graph, search](knowledge/03-data/db-types.md)
 - **New:** [Building images in CI](knowledge/01-foundations/building-images-in-ci.md)
 - **New:** [Container networking and storage](knowledge/01-foundations/container-networking-storage.md)
 - **New:** [Building good images](knowledge/01-foundations/building-good-images.md)

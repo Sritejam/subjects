@@ -52,4 +52,4 @@ Memoisation or a bottom-up DP table so each subproblem is solved once.
 1. VisuAlgo (NUS) — [Recursion tree and DAG](https://visualgo.net/en/recursion) · official
 
 ---
-← [Shortest paths and spanning trees](shortest-paths-mst.md)
+← [Shortest paths and spanning trees](shortest-paths-mst.md) · → [Patterns: two pointers and sliding window](two-pointers-sliding-window.md)

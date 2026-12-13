@@ -60,4 +60,4 @@ Pulling merges the rewritten commits with your old ones, so the same work appear
 1. Pro Git — [Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) · official
 
 ---
-→ [Branches, merges and conflicts](git-branches-merges.md) · → [Undoing things](git-undo.md)
+← [Branches, merges and conflicts](git-branches-merges.md) · → [Undoing things: reset, stash and the reflog](git-undo.md)

@@ -51,4 +51,4 @@ A volume holding the data directory, so the data outlives the container.
 2. Docker — [Volumes](https://docs.docker.com/engine/storage/volumes/) · vendor
 
 ---
-← [Building good images](building-good-images.md)
+← [Building good images](building-good-images.md) · → [Building images in CI](building-images-in-ci.md)

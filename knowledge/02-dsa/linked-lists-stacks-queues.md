@@ -50,4 +50,4 @@ Undo: a stack (last in, first out). Print spooler: a queue (first in, first out)
 2. VisuAlgo (NUS) — [Array](https://visualgo.net/en/array) · official
 
 ---
-← [Arrays and dynamic arrays](arrays.md)
+← [Arrays and dynamic arrays](arrays.md) · → [Hash maps and sets](hash-maps-sets.md)

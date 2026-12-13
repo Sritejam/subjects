@@ -59,4 +59,4 @@ Fork and pull: you push to your own fork and open a pull request to the original
 1. GitHub Docs — [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) · official
 
 ---
-→ [Undoing things](git-undo.md) · → [Foundations](README.md)
+← [Undoing things: reset, stash and the reflog](git-undo.md) · → [Containers and images](containers-and-images.md)

@@ -48,4 +48,4 @@ A sorted list or scan costs O(N) for one operation; a heap does both in O(log N)
 1. VisuAlgo (NUS) — [Binary heap](https://visualgo.net/en/heap) · official
 
 ---
-← [Trees and balanced search trees](trees-bst-avl.md)
+← [Trees and balanced search trees](trees-bst-avl.md) · → [Graphs: how to represent them](graphs-representation.md)

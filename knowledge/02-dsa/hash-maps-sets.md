@@ -52,4 +52,4 @@ Use a hash set: each check is O(1) on average. Watch the load factor (memory) an
 1. VisuAlgo (NUS) — [Hash table](https://visualgo.net/en/hashtable) · official
 
 ---
-← [Linked lists, stacks, queues and deques](linked-lists-stacks-queues.md)
+← [Linked lists, stacks, queues and deques](linked-lists-stacks-queues.md) · → [Trees and balanced search trees](trees-bst-avl.md)

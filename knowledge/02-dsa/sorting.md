@@ -52,4 +52,4 @@ O(N²). Use the language or database built-in, an O(N log N) sort; or let an ind
 2. VisuAlgo (NUS) — [Array](https://visualgo.net/en/array) · official
 
 ---
-← [Bits and bitmasks](bitmasks.md)
+← [Bits and bitmasks](bitmasks.md) · → [Searching and binary search](searching-binary-search.md)

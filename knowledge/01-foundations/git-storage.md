@@ -75,4 +75,4 @@ The second commit stores one new blob (the changed file), new trees for the fold
 2. Pro Git — [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) · official
 
 ---
-→ [Branches, merges and conflicts](git-branches-merges.md)
+← [HTTP: requests, responses, versions](http-basics.md) · → [Branches, merges and conflicts](git-branches-merges.md)

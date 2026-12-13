@@ -52,4 +52,4 @@ O(n²) (50,000 × 50,000 checks). Put the customers in a hash table keyed by id:
 3. VisuAlgo (NUS) — [Hash table](https://visualgo.net/en/hashtable) · official
 
 ---
-← [chapter](README.md)
+→ [Arrays and dynamic arrays](arrays.md)

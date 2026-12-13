@@ -49,4 +49,4 @@ A small set of booleans in one integer.<sup>1</sup>
 1. VisuAlgo (NUS) — [Bitmask](https://visualgo.net/en/bitmask) · official
 
 ---
-← [Graphs: how to represent them](graphs-representation.md)
+← [Graphs: how to represent them](graphs-representation.md) · → [Sorting](sorting.md)

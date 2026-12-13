@@ -53,4 +53,4 @@ Cable: minimum spanning tree. Traffic: shortest paths from the hub (Dijkstra if 
 2. VisuAlgo (NUS) — [Minimum spanning tree](https://visualgo.net/en/mst) · official
 
 ---
-← [Graph traversal: BFS and DFS](graph-traversal-bfs-dfs.md)
+← [Graph traversal: BFS and DFS](graph-traversal-bfs-dfs.md) · → [Recursion and dynamic programming](recursion-dynamic-programming.md)

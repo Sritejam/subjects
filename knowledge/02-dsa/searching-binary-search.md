@@ -47,4 +47,4 @@ About 20 (log₂ of 1,000,000) instead of up to 1,000,000. ⚠ numeric example i
 1. VisuAlgo (NUS) — [Array: sorted array applications](https://visualgo.net/en/array) · official
 
 ---
-← [Sorting](sorting.md)
+← [Sorting](sorting.md) · → [Graph traversal: BFS and DFS](graph-traversal-bfs-dfs.md)

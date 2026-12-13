@@ -49,4 +49,4 @@ A topological sort gives the order; a cycle means the dependencies are contradic
 1. VisuAlgo (NUS) — [Graph traversal](https://visualgo.net/en/dfsbfs) · official
 
 ---
-← [Searching and binary search](searching-binary-search.md)
+← [Searching and binary search](searching-binary-search.md) · → [Shortest paths and spanning trees](shortest-paths-mst.md)
