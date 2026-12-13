@@ -64,4 +64,4 @@ Standard $0.40, fast $0.80: fast mode adds $0.40, exactly 2.0 times the price.
 2. Anthropic — [Choosing the right model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) · official
 
 ---
-← [Thinking and effort levels](thinking-effort.md) · → [Prompt caching](prompt-caching.md)
+← [Thinking and effort levels](thinking-effort.md) · → [Model versions, pinning and breaking changes](model-versions-pinning.md)

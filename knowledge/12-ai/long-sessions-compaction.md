@@ -70,4 +70,4 @@ Both can fit: clear old file reads (already processed) with a minimum so the cac
 2. Anthropic — [Context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) · official
 
 ---
-← [Prompting best practices](prompting-best-practices.md)
+← [Revising prompts and per-model differences](revising-prompts-models.md) · → [Reducing hallucinations and keeping output consistent](reducing-hallucinations.md)

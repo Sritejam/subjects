@@ -78,4 +78,4 @@ All four are rejected: the thinking settings, the forced tool choice, the sampli
 6. Anthropic — [Models overview](https://platform.claude.com/docs/en/models/overview) · official
 
 ---
-← [Token counting and cost](token-counting-cost.md) · → [SDKs and streaming](sdks-streaming.md)
+← [Fast mode](fast-mode.md) · → [Token counting and cost modelling](token-counting-cost.md)

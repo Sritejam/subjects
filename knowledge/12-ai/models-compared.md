@@ -79,4 +79,4 @@ Haiku $0.0030, Sonnet $0.0600, Opus $0.1200, Fable $0.2400. Haiku is cheapest; F
 3. Anthropic — [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) · official
 
 ---
-← [Sampling and non-determinism](sampling-determinism.md) · → [Thinking and effort](thinking-effort.md)
+← [Sampling and non-determinism](sampling-determinism.md) · → [Thinking and effort levels](thinking-effort.md)

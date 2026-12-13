@@ -67,4 +67,4 @@ Standard $0.0200 ($0.001 input + $0.004 cache read + $0.015 output); Batch $0.01
 5. Anthropic — [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · official
 
 ---
-← [Prompt caching](prompt-caching.md) · → [Model versions and pinning](model-versions-pinning.md)
+← [Model versions, pinning and breaking changes](model-versions-pinning.md) · → [Prompt caching and cache breakpoints](prompt-caching.md)

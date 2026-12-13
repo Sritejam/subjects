@@ -76,4 +76,4 @@ Request 1: uncached $0.0200, cached $0.0250, so no gain. From request 2 caching 
 1. Anthropic — [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) · official
 
 ---
-← [Fast mode](fast-mode.md) · → [Token counting and cost](token-counting-cost.md)
+← [Token counting and cost modelling](token-counting-cost.md) · → [Batch processing](batch-processing.md)

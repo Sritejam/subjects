@@ -87,4 +87,4 @@ Input uses 470,000 tokens (all three counts add up), so 530,000 are left. Adding
 2. Anthropic — [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · official
 
 ---
-→ [Sampling and non-determinism](sampling-determinism.md)
+→ [Next-token prediction, transformers and attention](next-token-prediction.md)

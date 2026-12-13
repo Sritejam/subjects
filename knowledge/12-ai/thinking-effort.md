@@ -75,4 +75,4 @@ It returns a 400, because Opus 5.5 always thinks adaptively; lower `effort` inst
 3. Anthropic — [Models overview](https://platform.claude.com/docs/en/models/overview) · official
 
 ---
-← [Models compared](models-compared.md) · → [Fast mode](fast-mode.md)
+← [Models compared: Haiku, Sonnet, Opus, Fable](models-compared.md) · → [Fast mode](fast-mode.md)
