@@ -6,6 +6,11 @@
 
 AI now writes and debugs a lot of the code. What it can't do for you is know *what to build, how the parts connect, and what breaks at scale*. This site collects that knowledge as short notes you can skim, revise and quiz yourself on.
 
+## Featured
+
+- **[The website](https://sritejam.github.io/subjects/):** a calm, searchable reading site with a card per subject, diagrams that follow dark mode, and reading time on every note.
+- **Agent Skills:** [what a Skill is](knowledge/12-ai/agent-skills.md), how it differs from [MCP](knowledge/12-ai/mcp.md), and [how to choose the lightest mechanism](knowledge/12-ai/choosing-mechanism.md) (built-in tool, custom tool, Skill or MCP). Start here if you build with AI agents.
+
 ## What this is (and isn't)
 
 - **Revision, not a course.** Each note is the *key points* of one concept: what it is, how it behaves, the limits and numbers worth remembering, the traps. If a topic needs hours, the note tells you what to keep from them and where the best official page is.
