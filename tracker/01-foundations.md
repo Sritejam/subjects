@@ -22,7 +22,7 @@ The whole subject. Built 2026-12-13 from [Pro Git](https://git-scm.com/book/en/v
 
 | Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
 |---|---|---|---|---|---|
-| How Git stores history: snapshots, commits, objects | why Git is fast and safe; what a commit is | [What is Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) · [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) | — | Commits | — |
+| How Git stores history: snapshots, commits, objects | why Git is fast and safe; what a commit is | [What is Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) · [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) | — | Commits | [✅ written](../knowledge/01-foundations/git-storage.md) |
 | Branches, merges and conflicts | branches as pointers; fast-forward vs merge commits | [Branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) · [Branching and merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) | — | Branches; Merge; Merge conflicts | — |
 | Rebase vs merge | rewriting history; the golden rule | [Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) | — | Rebase | — |
 | Undoing things: reset, reflog, stash, cherry-pick | recovering work; which command for which mistake | [Reset demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified) · [Stashing](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning) · [Revision selection (reflog)](https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection) · [cherry-pick](https://git-scm.com/docs/git-cherry-pick) | — | Reset; Reflog; Stash; Cherry-pick | — |
