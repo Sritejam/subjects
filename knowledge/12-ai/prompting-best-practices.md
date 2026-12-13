@@ -20,7 +20,7 @@ flowchart TB
 - **Set a role in the system prompt.** Even one sentence focuses behaviour and tone.<sup>1</sup>
 - **Long data first, question last.** Put documents of 20k+ tokens above the query and instructions; a query at the end can improve quality by up to 30 % in tests. Tag each document with its source, and ask Claude to quote the relevant parts before answering.<sup>1</sup>
 - **Steer format by saying what to do.** "Write in flowing prose paragraphs" beats "do not use markdown". The style of your prompt also leaks into the answer: a prompt without markdown tends to get less markdown back.<sup>1</sup>
-- **System vs user: what goes where.** ⚠ not yet sourced: the page only places the role in the system prompt and long documents above the query.
+- **System vs user: the docs give specific placements, not a general rule.** Role, output format and behaviour blocks go in the system prompt; reminders for very long conversations go in the user turn. See [The Messages API](messages-api.md) for the full picture and what the docs leave unsaid.<sup>1</sup>
 - **Examples steer shape.** See [Zero-, one- and few-shot prompting](few-shot-prompting.md) for how many and how to pick them.<sup>1</sup>
 
 **Traps and failure modes**
