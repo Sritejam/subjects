@@ -12,6 +12,7 @@ the nav from each chapter README ("Notes in this chapter" list):
 The look (PDF-style boxes, per-subject accent colour) is in assets/extra.css + extra.js.
 """
 import html, re, shutil, subprocess, sys
+from urllib.parse import quote
 from pathlib import Path
 
 REPO = "Sritejam/subjects"
@@ -64,11 +65,22 @@ def blank_before_lists(text):
         prev = line
     return "\n".join(out_)
 
+def last_updated(real):
+    r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(real)], cwd=root, capture_output=True, text=True)
+    return r.stdout.strip()
+
 for md in docs.rglob("*.md"):
     t = md.read_text(encoding="utf-8")
     t = t.replace("<details>", '<details markdown="1">')
     t = blank_before_lists(t)
     t = link.sub(lambda m: fix_link(m, md), t)
+    rel = md.relative_to(docs)
+    if len(rel.parts) == 2 and rel.name != "README.md":
+        title = (t.splitlines() or ["# note"])[0].lstrip("# ").strip()
+        when = last_updated(kdir / rel)
+        issue = f"https://github.com/{REPO}/issues/new?title=" + quote(f"[{rel.parts[0]}] {title}: ")
+        edit = f"https://github.com/{REPO}/blob/main/knowledge/{rel.as_posix()}"
+        t += f'\n\n<p class="note-foot">{"Last updated " + when + " · " if when else ""}<a href="{edit}">View source</a> · <a href="{issue}">Report a mistake or gap</a></p>\n'
     md.write_text(t, encoding="utf-8")
 
 nav, cards, total = [], [], 0
@@ -108,7 +120,16 @@ hide:
 {chr(10).join(cards)}
 </div>
 
-<p class="home-foot">Pick a subject, or use search (top right) to find a topic across all of them. The same notes are also built as PDFs for iPad.</p>
+## How to use these notes
+
+<div class="how">
+<div><strong>Key points, not a course.</strong> Each note keeps what you need to remember about one concept. Use it to revise, to fill a gap, or to check you haven't missed a sub-topic. When a topic needs more, the note links the best official page.</div>
+<div><strong>Skim in 5 minutes.</strong> One-line summary, a diagram, bold lead-ins. Open a <strong>⊕</strong> section only for prerequisites, edge cases or optimisations.</div>
+<div><strong>Test yourself.</strong> Try the <em>Think it through</em> scenario and the quiz before you open the answers. Use the free <em>See it</em> tool to watch the idea in action.</div>
+<div><strong>Trust, but check.</strong> Every fact cites an official source. A <strong>⚠</strong> marks something not yet verified.</div>
+</div>
+
+<p class="home-foot">Use search (top right) to find a topic across all subjects. Each subject is also built as a PDF for annotating on a tablet. Found a mistake or a gap? Every note has a report link.</p>
 """, encoding="utf-8")
 
 def yaml_nav(items, ind=0):
