@@ -171,7 +171,8 @@
         "10-security",
         "11-observability",
         "12-ai"
-      ]
+      ],
+      "commit": "11467a745a24903f426997daa3d981afdec1ba2e"
     },
     {
       "edition": "2026-12-12.2",
