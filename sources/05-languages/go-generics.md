@@ -12,5 +12,7 @@ Record for [knowledge/05-languages/go-generics.md](../../knowledge/05-languages/
 **Coverage**
 - ✔ main points of each source in the note; ✗ detail beyond the note's scope
 
+**Update 2026-12-13.** The tour pages are script-loaded, so the tour text was read as source in the golang/website repository (`_content/tour/generics.article`, commit 560077d, 2026-12-11). The note was rewritten from it.
+
 **Still needed**
-- ⚠ read Go generics sources (tutorial/blog).
+- ⚠ Custom constraints, type sets and inference: read the Go spec or the generics blog posts.
