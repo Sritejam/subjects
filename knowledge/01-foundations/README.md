@@ -12,6 +12,8 @@ mindmap
       Branches, rebase
       Undo
       Pull requests
+    Licenses
+      Permissive vs copyleft
     Network
       IP, TCP, TLS
       DNS
@@ -37,7 +39,8 @@ mindmap
 7. [Rebase vs merge](git-rebase-vs-merge.md)
 8. [Undoing things: reset, stash and the reflog](git-undo.md)
 9. [Pull requests and code review](github-pull-requests.md)
-10. [Containers and images](containers-and-images.md)
-11. [Building good images](building-good-images.md)
-12. [Container networking and storage](container-networking-storage.md)
-13. [Building images in CI](building-images-in-ci.md)
+10. [Open-source licenses: what they allow and how to get one](open-source-licenses.md)
+11. [Containers and images](containers-and-images.md)
+12. [Building good images](building-good-images.md)
+13. [Container networking and storage](container-networking-storage.md)
+14. [Building images in CI](building-images-in-ci.md)

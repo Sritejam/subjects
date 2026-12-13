@@ -1,3 +1,3 @@
 # What changed
 
-_Nothing yet since edition 2026-12-13._
+- **New:** [Open-source licenses: what they allow and how to get one](knowledge/01-foundations/open-source-licenses.md)

@@ -122,3 +122,4 @@ Built in Phase 1 from the old checklist folders (`archive/`, reference and exam-
 | [DNSimple comics](https://dnsimple.com/comics) | 🖼 | — | link only | — (⚠ seen in search, not opened) | Web / TLS | — |
 | [How HTTPS works (animated)](https://www.kunalganglani.com/demos/how-https-works) | 🧪 | — | link only | — (⚠ seen in search, not opened) | Web / TLS | — |
 | [MDN How the web works](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works) | 📘 | — | link only | — (⚠ seen in search, not opened) | Web / TLS | — |
+| [choosealicense.com](https://choosealicense.com/about/) | 📘 | free | MIT (site source `github/choosealicense.com`; licence texts are the licences' own) | 2026-12-13 (source repo read; site blocked here) | 01-foundations | GitHub's chooser: permissions, conditions and limitations for each licence. |
