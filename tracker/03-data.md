@@ -10,28 +10,48 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 | [Database types](../knowledge/03-data/db-types.md) | — | — | — | — | — | — |
 | [Replication and consistency](../knowledge/03-data/replication-consistency.md) | — | — | — | — | — | — |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject. Built 2026-12-13 from the [PostgreSQL documentation](https://www.postgresql.org/docs/current/) (as the reference relational database) and the [Redis docs](https://redis.io/docs/latest/); Google Cloud's managed databases are in [08-cloud-gcp](08-cloud-gcp.md) branch C. Every source opened 2026-12-13.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Relational | `archive/03-data-and-databases/01-database-types.md` | [Database types](../knowledge/03-data/db-types.md) |
-| Key-value | `archive/03-data-and-databases/01-database-types.md` | [Database types](../knowledge/03-data/db-types.md) |
-| Document | `archive/03-data-and-databases/01-database-types.md` | [Database types](../knowledge/03-data/db-types.md) |
-| Wide-column | `archive/03-data-and-databases/01-database-types.md` | [Database types](../knowledge/03-data/db-types.md) |
-| Graph | `archive/03-data-and-databases/01-database-types.md` | [Database types](../knowledge/03-data/db-types.md) |
-| WHERE | `archive/03-data-and-databases/02-sql.md` | — |
-| JOINs | `archive/03-data-and-databases/02-sql.md` | — |
-| GROUP BY | `archive/03-data-and-databases/02-sql.md` | — |
-| Window functions | `archive/03-data-and-databases/02-sql.md` | — |
-| Why an index turns a full scan into a few page reads | `archive/03-data-and-databases/03-indexes-btrees.md` | — |
-| How composite indexes match query order | `archive/03-data-and-databases/03-indexes-btrees.md` | — |
-| Why every extra index slows writes | `archive/03-data-and-databases/03-indexes-btrees.md` | — |
-| What to cache | `archive/03-data-and-databases/04-caches.md` | [Caching](../knowledge/03-data/caching.md) |
-| When entries go stale | `archive/03-data-and-databases/04-caches.md` | [Caching](../knowledge/03-data/caching.md) |
-| Replication | `archive/03-data-and-databases/05-replication-consistency.md` | [Replication and consistency](../knowledge/03-data/replication-consistency.md) |
-| Consistency | `archive/03-data-and-databases/05-replication-consistency.md` | [Replication and consistency](../knowledge/03-data/replication-consistency.md) |
+### A · Choosing a database
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Database types: relational, document, key-value, wide-column, graph, search | what each is good and bad at | [Queries overview](https://www.postgresql.org/docs/current/queries-overview.html) · [Redis data types](https://redis.io/docs/latest/develop/data-types/) · GCP options in [08](08-cloud-gcp.md) | — | (existing note) | ✅ [written](../knowledge/03-data/db-types.md) |
+
+### B · Relational fundamentals
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Schemas, keys and constraints | primary/foreign keys, unique, check; normalisation in plain words | [Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) | — | — | — |
+| Joins and query shape | how joins work; N+1 queries | [Joins](https://www.postgresql.org/docs/current/tutorial-join.html) | — | — | — |
+| Indexes and B-trees | what an index speeds up and slows down; index types | [Indexes](https://www.postgresql.org/docs/current/indexes.html) · [Index types](https://www.postgresql.org/docs/current/indexes-types.html) | — | — | — |
+| Reading a query plan | EXPLAIN: seq scan vs index scan, cost | [Using EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html) | — | — | — |
+| JSON in a relational database | when JSON columns help or hurt | [JSON types](https://www.postgresql.org/docs/current/datatype-json.html) | — | — | — |
+
+### C · Transactions and concurrency
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Transactions and ACID | atomicity, durability via the write-ahead log | [WAL intro](https://www.postgresql.org/docs/current/wal-intro.html) | — | — | — |
+| Isolation levels and anomalies | read committed, repeatable read, serializable; MVCC | [MVCC](https://www.postgresql.org/docs/current/mvcc.html) · [Isolation](https://www.postgresql.org/docs/current/transaction-iso.html) | — | — | — |
+| Locks and deadlocks | row and table locks, how deadlocks happen | [Explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) | — | — | — |
+
+### D · Scale and availability
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Replication and consistency | leader/follower, sync vs async, read-your-writes | [High availability](https://www.postgresql.org/docs/current/high-availability.html) | — | — | ✅ [written](../knowledge/03-data/replication-consistency.md) |
+| Partitioning and sharding | splitting tables and data across nodes | [Partitioning](https://www.postgresql.org/docs/current/ddl-partitioning.html) | — | — | — |
+| Backups and recovery | RPO/RTO, point-in-time recovery | [Backup and restore](https://www.postgresql.org/docs/current/backup.html) | — | — | — |
+
+### E · Caching and in-memory data
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Caching | cache-aside, write-through, invalidation, stampedes | [Redis eviction](https://redis.io/docs/latest/develop/reference/eviction/) | — | — | ✅ [written](../knowledge/03-data/caching.md) |
+| Redis beyond caching: persistence, pub/sub, streams | when Redis is a datastore | [Persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Pub/sub](https://redis.io/docs/latest/develop/pubsub/) · [Streams](https://redis.io/docs/latest/develop/data-types/streams/) | — | — | — |
 
 ## Key points: Caching
 - [ ] Expiry and eviction are different

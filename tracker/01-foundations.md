@@ -8,30 +8,42 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 |---|---|---|---|---|---|---|
 | _no notes yet_ | | | | | | |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject. Built 2026-12-13 from [Pro Git](https://git-scm.com/book/en/v2), the [Bash manual](https://www.gnu.org/software/bash/manual/), MDN and the [Docker docs](https://docs.docker.com/), merged with the old checklists. Every source opened 2026-12-13.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Navigation | `archive/01-delivery-layer/01-shell.md` | — |
-| Pipes | `archive/01-delivery-layer/01-shell.md` | — |
-| Simple scripts | `archive/01-delivery-layer/01-shell.md` | — |
-| Commits | `archive/01-delivery-layer/02-git.md` | — |
-| Branches | `archive/01-delivery-layer/02-git.md` | — |
-| Merge | `archive/01-delivery-layer/02-git.md` | — |
-| Rebase | `archive/01-delivery-layer/02-git.md` | — |
-| Merge conflicts | `archive/01-delivery-layer/02-git.md` | — |
-| Reset | `archive/01-delivery-layer/02-git.md` | — |
-| Reflog | `archive/01-delivery-layer/02-git.md` | — |
-| Stash | `archive/01-delivery-layer/02-git.md` | — |
-| Cherry-pick | `archive/01-delivery-layer/02-git.md` | — |
-| Pull request workflow on GitHub | `archive/01-delivery-layer/03-pull-requests.md` | — |
-| Building an image in CI | `archive/01-delivery-layer/06-containers.md` | — |
-| Requests | `archive/04-system-design/01-how-the-web-works.md` | — |
-| Servers | `archive/04-system-design/01-how-the-web-works.md` | — |
-| DNS | `archive/04-system-design/01-how-the-web-works.md` | — |
-| APIs | `archive/04-system-design/01-how-the-web-works.md` | — |
+### A · Shell
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Shell essentials: navigation, pipes, exit codes | how commands compose; reading scripts AI writes | [Bash manual: pipelines](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) · [Exit status](https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html) | — | Navigation; Pipes; Simple scripts | — |
+
+### B · Git
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| How Git stores history: snapshots, commits, objects | why Git is fast and safe; what a commit is | [What is Git](https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F) · [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) | — | Commits | — |
+| Branches, merges and conflicts | branches as pointers; fast-forward vs merge commits | [Branches in a nutshell](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell) · [Branching and merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) | — | Branches; Merge; Merge conflicts | — |
+| Rebase vs merge | rewriting history; the golden rule | [Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing) | — | Rebase | — |
+| Undoing things: reset, reflog, stash, cherry-pick | recovering work; which command for which mistake | [Reset demystified](https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified) · [Stashing](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning) · [Revision selection (reflog)](https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection) · [cherry-pick](https://git-scm.com/docs/git-cherry-pick) | — | Reset; Reflog; Stash; Cherry-pick | — |
+| Pull requests and code review | the team workflow on GitHub | [About pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) | — | Pull request workflow on GitHub | — |
+
+### C · Networks and the web
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| How the internet works: IP, TCP, TLS | packets, connections, encryption in transit | [How the Internet works](https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work) · [TCP](https://developer.mozilla.org/en-US/docs/Glossary/TCP) · [TLS](https://developer.mozilla.org/en-US/docs/Glossary/TLS) | — |  | — |
+| DNS | names to addresses, caching and TTLs, why DNS breaks things | [DNS](https://developer.mozilla.org/en-US/docs/Glossary/DNS) · [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) | — | DNS | — |
+| HTTP: requests, responses, versions | request/response, HTTP/1.1 vs 2 vs 3 (API design in [06](06-apis.md)) | [HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview) · [Evolution of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP) | — | Requests; Servers; APIs | — |
+
+### D · Containers
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Containers and images | what a container isolates; images and layers | [What is a container](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker Build overview](https://docs.docker.com/build/concepts/overview/) | — |  | — |
+| Building good images | Dockerfile, layer caching, small and secure images | [Building best practices](https://docs.docker.com/build/building/best-practices/) · [Dockerfile reference](https://docs.docker.com/reference/dockerfile/) | — | Building an image in CI | — |
+| Container networking and storage | ports, networks, volumes | [Networking](https://docs.docker.com/engine/network/) · [Volumes](https://docs.docker.com/engine/storage/volumes/) | — |  | — |
+| Building images in CI | build in GitHub Actions, caching, pushing | [Docker Build with GitHub Actions](https://docs.docker.com/build/ci/github-actions/) | — | Building an image in CI | — |
 
 ## Misses
 _None logged._

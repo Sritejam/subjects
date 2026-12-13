@@ -8,47 +8,30 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 |---|---|---|---|---|---|---|
 | _no notes yet_ | | | | | | |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject. Built 2026-12-13 from the official [Tour of Go](https://go.dev/tour/), [Effective Go](https://go.dev/doc/effective_go), the [Go memory model](https://go.dev/ref/mem) and [GC guide](https://go.dev/doc/gc-guide), and the Python docs. Go is learned to **read and review** AI-written code and to reason about runtime behaviour, not to type it (owner's principle). Every source opened 2026-12-13. ⚠ = host not allowed yet.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Go: the garbage collector is concurrent | `archive/05-language-internals/01-memory-management.md` | — |
-| Rust: no garbage collector; memory is managed through ownership | `archive/05-language-internals/01-memory-management.md` | — |
-| Python: reference counting plus a cycle collector | `archive/05-language-internals/01-memory-management.md` | — |
-| Why each of these shows up as stalls, leaks, or scaling limits | `archive/05-language-internals/01-memory-management.md` | — |
-| Packages, imports, exported names | `archive/16-golang/01-basics.md` | — |
-| Functions and multiple results | `archive/16-golang/01-basics.md` | — |
-| Variables, basic types, type conversions | `archive/16-golang/01-basics.md` | — |
-| Constants | `archive/16-golang/01-basics.md` | — |
-| for | `archive/16-golang/02-flow-control.md` | — |
-| if / else | `archive/16-golang/02-flow-control.md` | — |
-| switch | `archive/16-golang/02-flow-control.md` | — |
-| defer | `archive/16-golang/02-flow-control.md` | — |
-| Pointers | `archive/16-golang/03-more-types.md` | — |
-| Structs | `archive/16-golang/03-more-types.md` | — |
-| Arrays and slices | `archive/16-golang/03-more-types.md` | — |
-| Maps | `archive/16-golang/03-more-types.md` | — |
-| Function values and closures | `archive/16-golang/03-more-types.md` | — |
-| Methods and pointer receivers | `archive/16-golang/04-methods-interfaces.md` | — |
-| Interfaces | `archive/16-golang/04-methods-interfaces.md` | — |
-| Type assertions and type switches | `archive/16-golang/04-methods-interfaces.md` | — |
-| Errors | `archive/16-golang/04-methods-interfaces.md` | — |
-| Readers | `archive/16-golang/04-methods-interfaces.md` | — |
-| Type parameters | `archive/16-golang/05-generics.md` | — |
-| Generic types | `archive/16-golang/05-generics.md` | — |
-| Goroutines | `archive/16-golang/06-concurrency.md` | — |
-| Channels | `archive/16-golang/06-concurrency.md` | — |
-| Buffered channels | `archive/16-golang/06-concurrency.md` | — |
-| Range and close | `archive/16-golang/06-concurrency.md` | — |
-| Select | `archive/16-golang/06-concurrency.md` | — |
-| sync.Mutex | `archive/16-golang/06-concurrency.md` | — |
-| Exercise: equivalent binary trees | `archive/16-golang/06-concurrency.md` | — |
-| Go modules | `archive/16-golang/07-tooling.md` | — |
-| Testing (`go test`) | `archive/16-golang/07-tooling.md` | — |
-| `go vet` and formatting | `archive/16-golang/07-tooling.md` | — |
-| Build a small HTTP service | `archive/16-golang/07-tooling.md` | — |
+### A · How languages run and manage memory
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Memory management compared: GC, reference counting, ownership | stack vs heap; Go's concurrent GC, Python refcount + cycle collector, Rust ownership | [Go GC guide](https://go.dev/doc/gc-guide) · [Python gc module](https://docs.python.org/3/library/gc.html) · ⚠ Rust book (doc.rust-lang.org not allowed) | — | Go: the garbage collector is concurrent; Rust: ownership; Python: reference counting plus a cycle collector | — |
+| Why memory shows up as stalls, leaks and scaling limits | GC pauses, retained references, the GIL | [Go GC guide](https://go.dev/doc/gc-guide) · [Python GIL (glossary)](https://docs.python.org/3/glossary.html#term-global-interpreter-lock) · [Go diagnostics](https://go.dev/doc/diagnostics) | — | Why each of these shows up as stalls, leaks, or scaling limits | — |
+| Concurrency models: threads, goroutines, async | what a scheduler does; shared memory vs messages | [Go memory model](https://go.dev/ref/mem) · [Tour: concurrency](https://go.dev/tour/concurrency/1) | — |  | — |
+
+### B · Go: reading it fluently
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Go basics: packages, functions, types, control flow | enough to read AI-written Go: packages, exported names, multiple results, for/if/switch, defer | [Tour: basics](https://go.dev/tour/basics/1) · [Tour: flow control](https://go.dev/tour/flowcontrol/1) | — | Packages, imports, exported names; Functions and multiple results; Variables, basic types, type conversions; Constants; for; if / else; switch; defer | — |
+| Go data: pointers, structs, slices, maps | value vs pointer, slice aliasing traps | [Tour: more types](https://go.dev/tour/moretypes/1) | — | Pointers; Structs; Arrays and slices; Maps; Function values and closures | — |
+| Go methods and interfaces | implicit interfaces, pointer receivers, type switches | [Tour: methods and interfaces](https://go.dev/tour/methods/1) · [Effective Go](https://go.dev/doc/effective_go) | — | Methods and pointer receivers; Interfaces; Type assertions and type switches; Readers | — |
+| Go errors | errors as values, wrapping, when to panic | [Error handling and Go](https://go.dev/blog/error-handling-and-go) | — | Errors | — |
+| Go generics | type parameters, constraints, when generics help | [Tour: generics](https://go.dev/tour/generics/1) | — | Type parameters; Generic types | — |
+| Go concurrency: goroutines, channels, select, mutexes | patterns and pitfalls: leaks, races, deadlocks | [Tour: concurrency](https://go.dev/tour/concurrency/1) · [Pipelines and cancellation](https://go.dev/blog/pipelines) · [Memory model](https://go.dev/ref/mem) | — | Goroutines; Channels; Buffered channels; Range and close; Select; sync.Mutex; Exercise: equivalent binary trees | — |
+| Go tooling: modules, testing, vet, fmt | dependencies, tests, static checks | [Managing dependencies](https://go.dev/doc/modules/managing-dependencies) · [Add a test](https://go.dev/doc/tutorial/add-a-test) · [go vet](https://pkg.go.dev/cmd/vet) | — | Go modules; Testing (go test); go vet and formatting | — |
+| A small Go HTTP service, end to end | how the pieces fit in a real service | [Tutorial: web service](https://go.dev/doc/tutorial/web-service-gin) | — | Build a small HTTP service | — |
 
 ## Misses
 _None logged._
