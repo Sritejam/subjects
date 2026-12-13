@@ -63,4 +63,4 @@ Three examples is within the 3–5 guidance. Put the breakpoint after the static
 3. Anthropic — [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) · official
 
 ---
-← [SDKs and streaming](sdks-streaming.md)
+← [Prompting best practices](prompting-best-practices.md) · → [Revising prompts and per-model differences](revising-prompts-models.md)

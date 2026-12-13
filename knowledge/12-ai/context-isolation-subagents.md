@@ -64,4 +64,4 @@ Split by slice; each task prompt names its files, the pattern and the output sha
 2. Anthropic — [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) · official
 
 ---
-← [Revising prompts and per-model differences](revising-prompts-models.md)
+← [Reducing hallucinations and keeping output consistent](reducing-hallucinations.md) · → [How tool use works: client and server tools](how-tool-use-works.md)

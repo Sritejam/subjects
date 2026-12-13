@@ -66,4 +66,4 @@ Tag each contract with its source, put the contracts above the question, ask Cla
 1. Anthropic — [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) · official
 
 ---
-← [Zero-, one- and few-shot prompting](few-shot-prompting.md)
+← [Configuration management: CLAUDE.md, settings, prompt and model versions](config-management-claude.md) · → [Zero-, one- and few-shot prompting](few-shot-prompting.md)

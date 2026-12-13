@@ -83,4 +83,4 @@ The text is "Hello" (ping events are ignored) and the output count is 12, becaus
 5. Anthropic — [API versions](https://platform.claude.com/docs/en/api/versioning) · official
 
 ---
-← [Model versions and pinning](model-versions-pinning.md) · → [Few-shot prompting](few-shot-prompting.md)
+← [The Messages API: roles, turns and stop reasons](messages-api.md) · → [Structured outputs](structured-outputs.md)

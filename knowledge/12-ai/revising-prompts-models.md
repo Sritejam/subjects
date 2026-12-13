@@ -64,4 +64,4 @@ Longer replies: effort and verbosity sections of the model's guide. Early stop: 
 2. Anthropic — [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) · official
 
 ---
-← [Reducing hallucinations and keeping output consistent](reducing-hallucinations.md)
+← [Zero-, one- and few-shot prompting](few-shot-prompting.md) · → [Long sessions: compaction and context editing](long-sessions-compaction.md)

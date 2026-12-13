@@ -64,4 +64,4 @@ Cheap: allow "I don't know" and restrict to the policy. Medium: quote the releva
 2. Anthropic — [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) · official
 
 ---
-← [Long sessions: compaction and context editing](long-sessions-compaction.md)
+← [Long sessions: compaction and context editing](long-sessions-compaction.md) · → [Context isolation with subagents](context-isolation-subagents.md)
