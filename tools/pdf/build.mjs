@@ -243,19 +243,6 @@ await page.evaluate(async () => {
     d.textContent = c.textContent;
     c.parentElement.replaceWith(d);
   });
-  // No code in the book (owner's principle, STYLE.md §1): drop "Try it" code exercises and quiz questions about them.
-  // Notes are being rewritten to "Think it through" scenarios in plain words; this keeps old notes clean meanwhile.
-  document.querySelectorAll("section.note > p > strong:first-child").forEach((b) => {
-    if (!b.textContent.startsWith("Try it")) return;
-    const p = b.parentElement;
-    let n = p.nextElementSibling;
-    while (n && n.tagName === "PRE") { const x = n.nextElementSibling; n.remove(); n = x; }
-    p.remove();
-  });
-  document.querySelectorAll("section.note details").forEach((d) => {
-    if (/Try it/i.test(d.querySelector("summary")?.textContent ?? "")) d.remove();
-  });
-  document.querySelectorAll("section.note > pre").forEach((pre) => pre.remove());
   // Expandables: <details> whose summary starts with ⊕ (prereq, edge case, optimisation).
   // In place: a tappable line with a page number. Content: a "Deeper" panel at the end of the note, with a back link.
   let dn = 0;
@@ -317,7 +304,7 @@ await page.evaluate(async () => {
     });
   });
   // Coloured boxes: a bold label paragraph and what follows it, up to the next label / hr / ⊕ link
-  const LABELS = [["Traps", "traps"], ["See it", "see"], ["Try it", "try"], ["Quiz", "quizbox"], ["Visual tour", "visual"], ["Sources", "src"]];
+  const LABELS = [["Traps", "traps"], ["See it", "see"], ["Think it through", "try"], ["Quiz", "quizbox"], ["Visual tour", "visual"], ["Sources", "src"]];
   const labelOf = (el) => {
     if (el?.tagName !== "P") return null;
     const b = el.firstElementChild;

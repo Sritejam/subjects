@@ -45,23 +45,7 @@ stateDiagram-v2
 - 📘 [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) — lifecycle terms and the live history · free · ~10 min
 - 📘 [Claude Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) — the checklist and before/after code · free · ~20 min
 
-**Try it** — predict, then run: which of these Opus 5.5 request settings would be rejected?
-
-```python
-def opus55_errors(req):
-    bad = []
-    if req.get("thinking", {}).get("type") in ("disabled", "enabled"): bad.append("thinking")
-    if req.get("tool_choice", {}).get("type") in ("any", "tool"):      bad.append("forced tool_choice")
-    if any(k in req for k in ("temperature", "top_p", "top_k")):       bad.append("sampling params")
-    if req["messages"][-1]["role"] == "assistant":                     bad.append("prefill")
-    return bad
-
-old = {"model": "claude-opus-4-6", "temperature": 0, "thinking": {"type": "enabled", "budget_tokens": 8000},
-       "tool_choice": {"type": "tool", "name": "get_weather"}, "messages": [{"role": "user", "content": "hi"}, {"role": "assistant", "content": "{"}]}
-print(opus55_errors(old))
-new = {"model": "claude-opus-5-5", "output_config": {"effort": "medium"}, "messages": [{"role": "user", "content": "hi"}]}
-print(opus55_errors(new))
-```
+**Think it through** — an old request to Opus 4.6 sets `temperature` to 0, enables thinking with a token budget, forces a specific tool, and ends with a prefilled assistant turn. You change only the model to Opus 5.5. Which settings are now rejected? And what about a clean request that sets only `effort` to medium?
 
 **Quiz**
 
@@ -80,9 +64,9 @@ A 404 `not_found_error` from the Messages API.<sup>2</sup>
 Any three of: `thinking: disabled` / manual `budget_tokens`, forced `tool_choice`, `temperature` / `top_p` / `top_k`, a prefilled final assistant turn.<sup>4</sup>
 </details>
 
-<details><summary>Q4 — What do the two "Try it" lines print?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario conclude?</summary>
 
-`['thinking', 'forced tool_choice', 'sampling params', 'prefill']` then `[]`.
+All four are rejected: the thinking settings, the forced tool choice, the sampling parameter and the prefill. The clean request that sets only `effort` is accepted.
 </details>
 
 **Sources** · checked 2026-12-12

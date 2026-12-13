@@ -45,21 +45,7 @@ flowchart LR
 - 📘 [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) — the levels table and per-model advice · free · ~10 min
 - 📘 [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) — the per-model table of what each `thinking` value does · free · ~15 min
 
-**Try it** — predict, then run: what does each model do with each `thinking` value?
-
-```python
-# Rows copied from the docs' "Configuring thinking" table (adaptive / enabled+budget / between_tools / disabled)
-table = {
- "claude-opus-5-5":   ("adaptive", "400", "400", "400"),
- "claude-sonnet-5-5": ("adaptive", "400", "up-front thinking off (effort <= high)", "400"),
- "claude-haiku-5-5":  ("adaptive", "400", "400", "thinking off (effort <= high)"),
- "claude-opus-4-6":   ("adaptive", "extended (deprecated)", "400", "thinking off"),
-}
-cols = ["adaptive", "enabled+budget_tokens", "between_tools", "disabled"]
-for m, row in table.items():
-    print(m); [print("   ", c, "->", r) for c, r in zip(cols, row)]
-print("Opus 5.5 with thinking disabled ->", table["claude-opus-5-5"][3])
-```
+**Think it through** — you send each of four `thinking` settings (adaptive, enabled with a budget, between tools, disabled) to Opus 5.5, Sonnet 5.5, Haiku 5.5 and Opus 4.6. Using the docs' "Configuring thinking" table, which combination do you expect to fail on Opus 5.5 when you try to turn thinking off?
 
 **Quiz**
 
@@ -78,9 +64,9 @@ No. It is a behavioural signal that affects all output tokens; use `max_tokens` 
 You are billed for the full thinking tokens, not the summary.<sup>1</sup>
 </details>
 
-<details><summary>Q4 — What does the last "Try it" line print?</summary>
+<details><summary>Q4 — What does Opus 5.5 do when you set thinking to disabled?</summary>
 
-`Opus 5.5 with thinking disabled -> 400`.
+It returns a 400, because Opus 5.5 always thinks adaptively; lower `effort` instead.
 </details>
 
 **Sources** · checked 2026-12-12

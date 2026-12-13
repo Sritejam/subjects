@@ -33,15 +33,7 @@ flowchart LR
 **See it, go deeper**
 - 📘 [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) — the "Use examples effectively" section · free · ~10 min
 
-**Try it** — predict, then run: build a few-shot prompt from tagged examples and count how many examples fit the 3–5 guidance. Then reason about caching: which part would you put the cache breakpoint after?
-
-```python
-examples = [("great battery", "positive"), ("screen cracked in a week", "negative"), ("it is a phone", "neutral")]
-shots = "\n".join(f"<example>\n<input>{i}</input>\n<output>{o}</output>\n</example>" for i, o in examples)
-prompt = f"Classify the review as positive, negative or neutral.\n<examples>\n{shots}\n</examples>\n<input>arrived late but works fine</input>"
-print(prompt)
-print("examples:", len(examples), "-> within 3-5:", 3 <= len(examples) <= 5)
-```
+**Think it through** — you build a review classifier with three tagged examples (a positive, a negative and a neutral one), each wrapped in example tags inside an examples block, followed by the new review. Is three examples within the guidance? And where would you put the cache breakpoint so the prompt is reused across reviews?
 
 **Quiz**
 
@@ -60,9 +52,9 @@ Use about 3–5 relevant and diverse examples (and cache the static prompt prefi
 Breakpoint after the static instructions and examples; the new input after it, so the prefix stays identical.<sup>2</sup>
 </details>
 
-<details><summary>Q4 — What does "Try it" print last?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario conclude?</summary>
 
-`examples: 3 -> within 3-5: True`.
+Three examples is within the 3–5 guidance. Put the breakpoint after the static instructions and examples; the new review goes after it so the prefix never changes.
 </details>
 
 **Sources** · checked 2026-12-12

@@ -78,23 +78,7 @@ sequenceDiagram
 - 🖼 [MDN request collapse diagram](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#request_collapse) — many clients, one origin request · free · 2 min
 - 📘 [System Design Primer: Cache](https://github.com/donnemartin/system-design-primer#cache) — all four update patterns on one page, with diagrams · free · 15 min
 
-**Try it** — predict the timings, then run (Python 3, no installs):
-
-```python
-from functools import lru_cache
-import time
-
-@lru_cache(maxsize=2)
-def get_user(uid):
-    time.sleep(0.2)          # pretend this is a slow DB call
-    return f"user-{uid}"
-
-for uid in [1, 2, 1, 3, 1, 2]:
-    t = time.perf_counter()
-    get_user(uid)
-    print(uid, f"{(time.perf_counter()-t)*1000:.0f} ms")
-print(get_user.cache_info())
-```
+**Think it through** — a cache holds only 2 entries and evicts the least recently used. Each lookup takes 200 ms on a miss and almost nothing on a hit. The app asks for users 1, 2, 1, 3, 1, 2 in that order. Which asks are slow, and how many hits and misses is that in total?
 
 **Quiz**
 
@@ -113,9 +97,9 @@ Cache-aside misses on the first read of each key and after each expiry. Prefetch
 No (or too few) keys have a TTL, so nothing can be evicted and Redis acts like noeviction.
 </details>
 
-<details><summary>Q4 — In the "Try it" code, why is the last call slow?</summary>
+<details><summary>Q4 — In the "Think it through" scenario, why is the last ask slow?</summary>
 
-Adding key 3 evicted the least recently used key, which was 2 (key 1 had just been used). Result: hits=2, misses=4.
+Adding user 3 evicted the least recently used entry, which was user 2 (user 1 had just been used). Slow asks: 1st, 2nd, 4th and 6th. Total: 2 hits, 4 misses.
 </details>
 
 **Sources** · checked 2026-12-12

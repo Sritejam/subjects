@@ -51,38 +51,7 @@ sequenceDiagram
 - 📘 [Streaming Messages](https://platform.claude.com/docs/en/build-with-claude/streaming) — the full event list and examples · free · ~15 min
 - 📘 [SDKs, CLI and libraries](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) — which SDKs exist · free · ~3 min
 
-**Try it** — predict, then run: assemble text from an SSE stream and read the final cumulative output count. (The sample is hand-written from the documented event names, not captured from the API.)
-
-```python
-import json
-raw = """event: message_start
-data: {"type": "message_start", "message": {"content": []}}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "Hel"}}
-
-event: ping
-data: {"type": "ping"}
-
-event: content_block_delta
-data: {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": "lo"}}
-
-event: message_delta
-data: {"type": "message_delta", "usage": {"output_tokens": 7}}
-
-event: message_delta
-data: {"type": "message_delta", "usage": {"output_tokens": 12}}
-
-event: message_stop
-data: {"type": "message_stop"}
-"""
-text, out = "", 0
-for block in raw.strip().split("\n\n"):
-    ev = json.loads(block.split("data: ", 1)[1])
-    if ev["type"] == "content_block_delta" and ev["delta"]["type"] == "text_delta": text += ev["delta"]["text"]
-    elif ev["type"] == "message_delta": out = ev["usage"]["output_tokens"]   # cumulative: keep the latest, never add
-print(text, out)
-```
+**Think it through** — a streamed reply arrives as these events: message start; a text chunk "Hel"; a ping; a text chunk "lo"; a message delta saying 7 output tokens; another message delta saying 12; message stop. What text do you show, and how many output tokens do you report? (The sequence is hand-written from the documented event names, not captured from the API.)
 
 **Quiz**
 
@@ -101,9 +70,9 @@ Idle connections can be dropped or the 10-minute timeout hit; stream the respons
 12. The counts are cumulative.<sup>4</sup>
 </details>
 
-<details><summary>Q4 — What does "Try it" print?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario give?</summary>
 
-`Hello 12`.
+The text is "Hello" (ping events are ignored) and the output count is 12, because counts are cumulative: keep the latest, never add.
 </details>
 
 **Sources** · checked 2026-12-12

@@ -49,15 +49,7 @@ _Left to right: more capability, higher price._
 - 📘 [Models overview](https://platform.claude.com/docs/en/models/overview) — the live comparison table · free · ~5 min
 - 📘 [Optimizing for cost and intelligence](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) — executor/advisor and orchestrator patterns (not read in full ⚠) · free · ~20 min
 
-**Try it** — predict, then run: one request with 20,000 input and 2,000 output tokens. Which model is cheapest, and how many times dearer is Fable 5.2 than Haiku 5.5?
-
-```python
-price = {"haiku-5-5": (0.10, 0.50), "sonnet-5-5": (2, 10), "opus-5-5": (4, 20), "fable-5-2": (8, 40)}  # $ per MTok in / out
-tin, tout = 20_000, 2_000
-cost = {m: (tin * i + tout * o) / 1_000_000 for m, (i, o) in price.items()}
-for m, c in cost.items(): print(f"{m:11s} ${c:.4f}")
-print("fable / haiku =", round(cost["fable-5-2"] / cost["haiku-5-5"], 1))
-```
+**Think it through** — one request has 20,000 input and 2,000 output tokens. Price it on Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2 using the per-million-token prices in the table above. Which is cheapest, and how many times dearer is Fable 5.2 than Haiku 5.5?
 
 **Quiz**
 
@@ -76,9 +68,9 @@ Lower the effort level (and optimise the prompt); effort is often a better lever
 Batch API (50% off) and prompt cache reads (10% of base input price; 5% on Opus 5.5 and Sonnet 5.5).<sup>1</sup>
 </details>
 
-<details><summary>Q4 — What do the "Try it" numbers show?</summary>
+<details><summary>Q4 — What do the "Think it through" numbers show?</summary>
 
-Haiku $0.0030, Sonnet $0.0600, Opus $0.1200, Fable $0.2400; Fable / Haiku = 80.0.
+Haiku $0.0030, Sonnet $0.0600, Opus $0.1200, Fable $0.2400. Haiku is cheapest; Fable costs 80 times as much.
 </details>
 
 **Sources** · checked 2026-12-12
