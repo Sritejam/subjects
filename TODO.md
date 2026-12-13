@@ -24,4 +24,5 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 3. [ ] **PLAN Phase 3 review fixes** (done 2026-12-13: visual tools, README mind map and tour, no code; left: the "Still needed" re-read, then rebuild and release an edition) (visual tools for D5, AI README mind map + Visual tour, Fable title, "Think it through" rewrites so no note has code, "Still needed" items). Then release an edition.
 4. [ ] **Verify links not opened yet:** the ByteByteGo guide pages in Caching and Database types (taken from ByteByteGo's own GitHub README; `bytebytego.com` is not an allowed host) and The Secret Lives of Data Raft page (marked ⚠). Ask before adding hosts. *(2026-12-12)*
 5. [x] **CLAUDE.md "Handy commands"** updated to volumes and `release.mjs`. *(2026-12-12)*
-6. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 Prompt and context engineering, back-fill D1–D4, Phase 2 skills.
+6. [ ] **System vs user placement** is ⚠ in [prompting-best-practices](knowledge/12-ai/prompting-best-practices.md); resolve it in the Messages API note. *(2026-12-13)*
+7. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 Prompt and context engineering, back-fill D1–D4, Phase 2 skills.

@@ -36,3 +36,4 @@ mindmap
 8. [Model versions, pinning and breaking changes](model-versions-pinning.md)
 9. [SDKs over REST, streaming and connections](sdks-streaming.md)
 10. [Zero-, one- and few-shot prompting](few-shot-prompting.md)
+11. [Prompting best practices](prompting-best-practices.md)

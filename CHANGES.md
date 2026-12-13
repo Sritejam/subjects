@@ -1,6 +1,6 @@
 # What changed
 
-_Nothing yet since edition 2026-12-12.2._
+- **New:** [Prompting best practices](knowledge/12-ai/prompting-best-practices.md) (AI, Domain 6).
 - Foundations: four new Git notes: [Branches, merges and conflicts](knowledge/01-foundations/git-branches-merges.md), [Rebase vs merge](knowledge/01-foundations/git-rebase-vs-merge.md), [Undoing things](knowledge/01-foundations/git-undo.md), [Pull requests and code review](knowledge/01-foundations/github-pull-requests.md).
 - [How Git stores history](knowledge/01-foundations/git-storage.md): new note, first one in Foundations.
 - [AI chapter](knowledge/12-ai/README.md): mind map regrouped into 4 branches and a Visual tour added; [Sampling](knowledge/12-ai/sampling-determinism.md) and [Tokens](knowledge/12-ai/tokens-context-windows.md) gain interactive tools in their See it boxes.
