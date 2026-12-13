@@ -1,6 +1,6 @@
 # What changed
-- **Website:** clicking "Subjects" in the top bar now goes to the home page from any note (`tools/site/`).
 
+- **Website:** clicking "Subjects" in the top bar now goes to the home page from any note (`tools/site/`).
 - **Website design:** calmer look (paper page, serif titles, quiet cards), diagrams redrawn with thin per-branch colours and a dark-mode theme, homepage cards in each subject's own colour, reading-time chips on notes, and the back-to-top button moved to the corner (`tools/site/`).
 - **New:** [Open-source licenses: what they allow and how to get one](knowledge/01-foundations/open-source-licenses.md)
 - **Website (GitHub Pages):** all 12 subjects as a searchable site with a homepage of subject cards, dark mode and the PDF's look (coloured boxes, per-subject accent); the notes are unchanged (`tools/site/`, `.github/workflows/pages.yml`).
