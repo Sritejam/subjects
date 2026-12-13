@@ -6,8 +6,8 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 
 ## For you (the owner)
 
-- [ ] **Turn on automatic releases** (once, ~10 min on a computer): rclone setup + GitHub secret `RCLONE_CONF`. Steps: [meta/release-setup.md](meta/release-setup.md). Until then a session uploads to Drive by hand when you ask. *(raised 2026-12-12)*
-- [ ] **Test the release workflow:** GitHub → Releases → Draft a new release → tag `edition-2026-12-12.2` on commit `8aff8b5` → Publish. It should skip Drive (files already there) and create the GitHub Release. Cloud sessions can't create tags. *(2026-12-12)*
+- [x] **Turn on automatic releases:** done 2026-12-13 (rclone remote `gdrive` + secret `RCLONE_CONF`).
+- [x] **Test the release workflow:** done 2026-12-13; run for `edition-2026-12-12.2` passed (build and Drive upload, 57 s).
 - [x] **CCDV-F official exam guide:** host allowed 2026-12-13; cert map written from guide v1.0.
 - [ ] **Depth rating for Domain 5** once you finish it: per note, light / ok / deep, so light ones get gap notes. *(PLAN Phase 3)*
 - [ ] **Approve a STYLE.md edit:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*

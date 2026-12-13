@@ -9,7 +9,7 @@ To reach your Drive, GitHub needs one secret, made with [rclone](https://rclone.
 2. Run `rclone config` and answer:
    - `n` (new remote), name: **`gdrive`**
    - storage: **`drive`** (Google Drive)
-   - client_id / client_secret: leave empty
+   - client_id / client_secret: **create your own** (Google Cloud Console → APIs & Services → Credentials → OAuth client ID, Desktop app, with the Drive API enabled) and paste them. rclone's shared default client is rate-limited and fails on larger uploads. *(learned 2026-12-13)*
    - scope: **`1`** (full access; needed to move old editions into Archive)
    - service_account_file: leave empty
    - edit advanced config: **`y`**, then press Enter for everything except **`root_folder_id`**: paste the id of the Subjects folder, `1aM8JtEJ8VIfZ9CmgmSBCXLz5EIuS7Mdo` (the part after `/folders/` in its Drive URL)
@@ -23,7 +23,7 @@ Repo **Settings → Secrets and variables → Actions → New repository secret*
 
 ## 3. Release
 After a session has run `release.mjs` and pushed (PLAN.md workflow 4c), create the tag on that commit:
-- **github.com → Releases → Draft a new release → Choose a tag → type `edition-YYYY-MM-DD` → Create new tag on `main` → Publish.** The workflow builds, uploads to Drive and attaches the PDFs to that release.
+- **github.com → Releases → Draft a new release → Choose a tag → type `edition-YYYY-MM-DD` → Create new tag on `main` → Publish.** If you target a specific commit, give its **full 40-character SHA**; the short one is not accepted. *(learned 2026-12-13)* The workflow builds, uploads to Drive and attaches the PDFs to that release.
 - Or from a computer: `git tag edition-YYYY-MM-DD <commit> && git push origin edition-YYYY-MM-DD`.
 - To re-run: **Actions → Release edition → Run workflow** with the tag.
 
