@@ -43,3 +43,4 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [x] 2026-12-13 (Claude) Pages site: decided by the owner on 2026-12-13: **Pages is the primary reader, PDFs stay as the secondary format** (PLAN D5b). If it feels better, (done 2026-12-13: all subjects are in the site). Not checked here: Mermaid diagrams (the sandbox blocks the unpkg CDN the theme loads them from) and the live deploy.
 - [ ] 2026-12-13 (Claude) Site look not yet checked live: Lato font, Mermaid diagrams (CDNs blocked in the sandbox). PDF side-notes (right column) and page numbers have no web equivalent yet.
 - [ ] **For you (2026-12-13):** LICENSE is Apache-2.0 (same as google/skills), copyright line "Copyright 2026 Sritejam" in the README. Change the holder name if you prefer your real name or an organisation, and say if you want the notes' text under a content license such as CC BY 4.0 instead.
+- [x] 2026-12-13 Site design: owner approved direction A; shipped.
