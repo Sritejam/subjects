@@ -1,5 +1,16 @@
 # What changed
 
+- **New:** [HCP Terraform: workspaces, projects, governance](knowledge/07-delivery/hcp-terraform.md)
+- **New:** [Inspecting state and debugging](knowledge/07-delivery/terraform-state-debugging.md)
+- **New:** [Drift, refactoring and import](knowledge/07-delivery/terraform-drift-import.md)
+- **New:** [State: purpose, backends and locking](knowledge/07-delivery/terraform-state-backends.md)
+- **New:** [Modules](knowledge/07-delivery/terraform-modules.md)
+- **New:** [Validation and sensitive data](knowledge/07-delivery/terraform-validation-sensitive.md)
+- **New:** [Variables, outputs, types, expressions and functions](knowledge/07-delivery/terraform-variables-outputs.md)
+- **New:** [Configuration: resources, data sources, references, dependencies](knowledge/07-delivery/terraform-configuration.md)
+- **New:** [The core workflow: init, validate, plan, apply, destroy, fmt](knowledge/07-delivery/terraform-core-workflow.md)
+- **New:** [Providers and the dependency lock file](knowledge/07-delivery/terraform-providers-lock.md)
+- **New:** [Infrastructure as code and why Terraform](knowledge/07-delivery/terraform-iac.md)
 - **New:** [Artifact attestations and provenance](knowledge/07-delivery/artifact-attestations.md)
 - **New:** [Script injection and pinning actions](knowledge/07-delivery/script-injection-pinning.md)
 - **New:** [OIDC to cloud providers](knowledge/07-delivery/oidc-cloud.md)

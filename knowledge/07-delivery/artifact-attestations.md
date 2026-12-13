@@ -36,4 +36,4 @@ An attestation proving it came from your repository's workflow, which they can v
 1. GitHub Docs — [Artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations) · official (read from github/docs source, commit 9fb6558)
 
 ---
-← [Script injection and pinning actions](script-injection-pinning.md)
+← [Script injection and pinning actions](script-injection-pinning.md) · → [Infrastructure as code and why Terraform](terraform-iac.md)
