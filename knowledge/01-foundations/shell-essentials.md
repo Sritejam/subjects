@@ -46,4 +46,4 @@ Feeds one command's output into the next (⚠ not sourced).
 1. GNU — [Bash reference manual: pipelines and exit status](https://www.gnu.org/software/bash/manual/) · official, not readable here
 
 ---
-← [Pull requests and code review](github-pull-requests.md)
+→ [How the internet works: IP, TCP, TLS](how-the-internet-works.md)

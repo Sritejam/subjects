@@ -63,4 +63,4 @@ Soft (or mixed) reset undoes the commit and keeps edits; hard would wipe the hal
 3. Pro Git — [Revision selection (reflog)](https://git-scm.com/book/en/v2/Git-Tools-Revision-Selection) · official
 
 ---
-→ [Rebase vs merge](git-rebase-vs-merge.md) · → [Pull requests and code review](github-pull-requests.md)
+← [Rebase vs merge](git-rebase-vs-merge.md) · → [Pull requests and code review](github-pull-requests.md)

@@ -52,4 +52,4 @@ Resolvers cached the old answer. Lower the record's cache lifetime before the mo
 2. IETF — [RFC 1034: Domain names, concepts and facilities](https://www.rfc-editor.org/rfc/rfc1034) · official standard
 
 ---
-← [How the internet works: IP, TCP, TLS](how-the-internet-works.md)
+← [How the internet works: IP, TCP, TLS](how-the-internet-works.md) · → [HTTP: requests, responses, versions](http-basics.md)

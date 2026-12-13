@@ -51,4 +51,4 @@ Multiplexing sends many requests over one connection, avoiding the six-connectio
 2. MDN — [Evolution of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Evolution_of_HTTP) · reference
 
 ---
-← [DNS](dns.md)
+← [DNS](dns.md) · → [How Git stores history: snapshots, commits, objects](git-storage.md)

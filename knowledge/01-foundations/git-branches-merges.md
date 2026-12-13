@@ -65,4 +65,4 @@ Switch to the main branch, create a hotfix branch, fix and test it, and merge it
 2. Pro Git — [Basic branching and merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging) · official
 
 ---
-→ [How Git stores history](git-storage.md) · → [Rebase vs merge](git-rebase-vs-merge.md)
+← [How Git stores history: snapshots, commits, objects](git-storage.md) · → [Rebase vs merge](git-rebase-vs-merge.md)

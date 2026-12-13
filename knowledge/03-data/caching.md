@@ -111,4 +111,4 @@ Adding user 3 evicted the least recently used entry, which was user 2 (user 1 ha
 6. Python docs — [functools.lru_cache](https://docs.python.org/3/library/functools.html#functools.lru_cache) · official
 
 ---
-← [Database types](db-types.md) · ← [Big O](../02-dsa/big-o.md) · → [Replication and consistency](replication-consistency.md) · ↔ CDN (note not written yet)
+← [Backups and recovery](backups-recovery.md) · → [Redis beyond caching: persistence, pub/sub, streams](redis-beyond-caching.md)

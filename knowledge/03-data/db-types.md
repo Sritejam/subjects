@@ -1,43 +1,59 @@
-# Database types
+# Database types: relational, document, key-value, wide-column, graph, search
 
-*Pick the database by how you'll read the data, not by what's popular.*
+*Pick the store by how you read and write the data, not by fashion; this note grounds only the relational and key-value ends from product docs and marks the rest.*
 
 ```mermaid
-flowchart LR
-    Q{How will you<br/>read it?} -->|joins, transactions,<br/>ad-hoc queries| R[Relational<br/>Postgres, Cloud SQL]
-    Q -->|get/put by one key,<br/>very fast| K[Key-value<br/>Redis, Memorystore]
-    Q -->|whole object,<br/>flexible fields| D[Document<br/>Firestore, MongoDB]
-    Q -->|huge write volume,<br/>by row key + time| W[Wide-column<br/>Bigtable, Cassandra]
-    Q -->|relationships<br/>are the query| G[Graph<br/>Neo4j]
+flowchart TB
+  Q{"Main access pattern?"}
+  Q -->|"joins, constraints, transactions"| R["Relational"]
+  Q -->|"lookup by key, very fast"| K["Key-value / in-memory"]
+  Q -->|"nested documents"| DOC["Document ⚠"]
+  Q -->|"huge write volume by row key"| W["Wide-column ⚠"]
+  Q -->|"relationships"| G["Graph ⚠"]
+  Q -->|"text relevance"| S["Search ⚠"]
 ```
 
-- **Relational is the default.** Tables, SQL, joins and ACID transactions. Choose it unless you have a clear reason not to: most apps fit, and the tooling is the best.
-- **Key-value is for speed on one key.** Get and put by key, usually in memory. Ideal for caches, sessions and counters; useless for "find all users in Paris".
-- **Document stores keep an object together.** Each record is JSON-like with flexible fields. Good when you read the whole object at once; joins across documents are awkward.
-- **Wide-column is for massive, predictable writes.** Rows by a designed row key, scaled across many machines. Time-series, IoT, analytics events. The row key design decides everything.
-- **Graph is for "who is connected to whom".** Friends-of-friends, fraud rings, recommendations: queries that would be many self-joins in SQL.
-- **Analytics is a separate world.** Warehouses like BigQuery scan columns across billions of rows for reports; they are not for app reads and writes.
+- **Relational stores data in tables queried with SQL.** The query command is SELECT; joins combine tables.<sup>1</sup>
+- **A relational database can also hold JSON** (json and jsonb types), blurring the line with document stores.<sup>2</sup>
+- **Redis is a key-value / in-memory store with rich data types:** strings, hashes, lists, sets, sorted sets, streams, JSON, geospatial, time series, vector sets and more.<sup>3</sup>
+- **Document, wide-column, graph and search stores:** ⚠ not yet sourced here; cloud-specific options are in the GCP chapter (Firestore, Bigtable, and others).
+- **Rule of thumb:** start relational when you need constraints, joins and transactions; add a key-value store for speed; add the others only for a measured need. ⚠ our guidance.
 
 **Traps and failure modes**
-- **Picking NoSQL "for scale" too early:** you lose joins and transactions and rebuild them badly in code.
-- **Key-value as a primary store:** in-memory stores can lose data on restart unless persistence is configured.
-- **ACE trap:** match the Google product to the access pattern: Cloud SQL (relational), Spanner (relational, global scale), Firestore (document), Bigtable (wide-column), BigQuery (analytics).
+- **One database for everything,** or **a different database for each feature:** both create pain; decide per access pattern. ⚠ our guidance.
 
 **See it, go deeper**
-- 🖼 [ByteByteGo: which type of database to use](https://bytebytego.com/guides/how-do-you-decide-which-type-of-database-to-use) — the one-picture decision chart; then [Understanding database types](https://bytebytego.com/guides/understanding-database-types) · free · 10 min
-- 📘 *Designing Data-Intensive Applications*, ch. 2 — data models compared, when a quiz miss points here · book
+- 📘 [PostgreSQL: queries overview](https://www.postgresql.org/docs/current/queries-overview.html) — what a query is · free · ~5 min
+- 📘 [Redis data types](https://redis.io/docs/latest/develop/data-types/) — the type list · free · ~10 min
+
+**Think it through** — a team stores shopping carts in a relational table and loads them on every page view. Cart reads are 95% of traffic and carts vanish after a week. What would you consider adding, and what do you keep relational?
 
 **Quiz**
 
-<details><summary>Q1 — An app needs orders, customers and payments with transactions. Which type?</summary>
+<details><summary>Q1 — Which language queries relational data?</summary>
 
-Relational: joins plus ACID transactions.
+SQL; SELECT retrieves.<sup>1</sup>
 </details>
 
-<details><summary>Q2 — Millions of sensor readings per second, read by device and time range. Which type?</summary>
+<details><summary>Q2 — Name three Redis data types.</summary>
 
-Wide-column (e.g. Bigtable), with a row key like device#timestamp.
+Strings, hashes, lists, sets, sorted sets, streams (any).<sup>3</sup>
 </details>
+
+<details><summary>Q3 — Can a relational database store JSON?</summary>
+
+Yes: json and jsonb in PostgreSQL.<sup>2</sup>
+</details>
+
+<details><summary>Q4 — What does the "Think it through" scenario conclude?</summary>
+
+A key-value store (for example Redis) for fast cart reads with expiry; keep orders and payments in the relational database for transactions and constraints.
+</details>
+
+**Sources** · checked 2026-12-13
+1. PostgreSQL — [Queries overview](https://www.postgresql.org/docs/current/queries-overview.html) · vendor docs (one product; concept applies widely)
+2. PostgreSQL — [JSON types](https://www.postgresql.org/docs/current/datatype-json.html) · vendor docs (one product; concept applies widely)
+3. Redis — [Redis data types](https://redis.io/docs/latest/develop/data-types/) · vendor docs
 
 ---
-→ [Caching](caching.md) · → [Replication and consistency](replication-consistency.md)
+→ [Schemas, keys and constraints](schemas-keys-constraints.md)
