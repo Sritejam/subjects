@@ -34,6 +34,7 @@ flowchart LR
 </details>
 
 **See it, go deeper**
+- 🧪 [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) — type a sentence, move the temperature and top-k/top-p controls, watch the next-token probabilities change (a small GPT-2 running in your browser, not Claude) · free · ~10 min · ⚠ demo page not opened yet (host not reachable from the writing session); repo and MIT licence checked
 - 📘 [Glossary](https://platform.claude.com/docs/en/about-claude/glossary) — the temperature entry · free · ~2 min
 
 **Think it through** — four requests arrive. Which ones return a 400 under the rules above? (a) Opus 5.5 on API version 2026-10-21 with `temperature` 1.0. (b) Opus 5.5 on an older API version with no sampling values. (c) Haiku 5.5 on an older version with `top_p` set to 1. (d) Sonnet 5.5 on an older version with `temperature` 1.0 and `top_p` 0.99 together.

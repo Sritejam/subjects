@@ -5,16 +5,19 @@
 ```mermaid
 mindmap
   root((AI))
-    LLM fundamentals
-    Prompting and context
-    Structured output
-    RAG
-    Tools and MCP
-    Agents
-    Evals
-    Safety
-    LLMOps
-    Platforms
+    Fundamentals
+      LLM basics
+      Models
+    Building
+      API
+      Prompts
+    Agents and tools
+      Tools, MCP
+      Agents
+      Claude Code
+    Quality and safety
+      Evals
+      Safety
 ```
 
 **Notes in this chapter**

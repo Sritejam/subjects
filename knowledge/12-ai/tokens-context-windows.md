@@ -53,6 +53,8 @@ flowchart LR
 </details>
 
 **See it, go deeper**
+- 🧪 [Tiktokenizer](https://tiktokenizer.vercel.app/) — paste text and see where token boundaries fall; it shows OpenAI-style tokenizers, so Claude's counts will differ · free · ~5 min · ⚠ demo page not opened yet; repo and MIT licence checked
+- 🧪 [LLM Visualization](https://bbycroft.net/llm) — a 3D walk through a small GPT, from tokens to next-token prediction · free · ~15 min · ⚠ demo page not opened yet; MIT licence checked
 - 📘 [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) — the diagrams of turns filling the window · free · ~10 min
 - 📘 [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — why long contexts degrade (linked from the docs, not read yet ⚠ unverified) · free · ~15 min
 

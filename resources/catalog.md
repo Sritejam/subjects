@@ -72,7 +72,9 @@ Built in Phase 1 from the old checklist folders (`archive/`, reference and exam-
 | [DeepLearning.AI short courses](https://www.deeplearning.ai/short-courses/) | — | free | — | — | 12-ai | free, focused. |
 | [How LLMs Work: a comic explainer](https://howllmwork.com) | 🧪 | — | — | — | 12-ai | 7 episodes with interactive demos (tokenizer, embedding space, attention heatmap). |
 | [Jay Alammar, The Illustrated Transformer / GPT-2](https://jalammar.github.io) | 🖼 | — | link only | — | 12-ai | illustrated posts (URL is the site root; exact pages not opened) |
-| [poloclub/transformer-explainer](https://github.com/poloclub/transformer-explainer) | 📦 | — | MIT → vendor candidate | 2026-12-12 (repo exists, licence read) | 12-ai | . |
+| [poloclub/transformer-explainer](https://github.com/poloclub/transformer-explainer) | 📦 | — | MIT → vendor candidate | 2026-12-13 (cloned; LICENSE read; has temperature and top-k/top-p controls) | 12-ai | linked from Sampling note |
+| [dqbd/tiktokenizer](https://github.com/dqbd/tiktokenizer) | 📦 | — | MIT | 2026-12-13 (cloned; LICENSE read; its provider list includes "anthropic" but no Claude tokenizer found) | 12-ai | token boundaries; linked from Tokens note |
+| [Tiktokenizer](https://tiktokenizer.vercel.app/) | 🧪 | — | MIT (code) | — (⚠ demo URL not given in the repo README, not opened) | 12-ai | OpenAI tokenizers; Claude's differ |
 | [The Anatomy of an LLM](https://www.royvanrijn.com/anatomy-of-an-llm/) | 🧪 | — | — | — | 12-ai | interactive explainer from tokenization to attention, training, KV cache, and quantization. |
 | [Transformer Explainer](https://poloclub.github.io/transformer-explainer) | 🧪 | — | — | — | 12-ai | runs a live GPT-2 model in your browser; try your own text and watch next-token prediction. Code: poloclub/transformer-explainer. |
 | [aicertguides CCDV-F](https://aicertguides.com/blog/claude-certified-developer-foundations-exam-guide) | — | — | — | — | 12-ai (CCDV-F) | · DEV: domains and weights · preporato guide · timolabs guide |
