@@ -99,7 +99,7 @@
         ".edge{stroke-width:2.5px !important;stroke-linecap:round}.section-root .node-bkg,.section-root circle{fill:#1d2b4f !important;stroke:#1d2b4f !important}" +
         ".section-root .nodeLabel,.section-root text{color:#fff !important;fill:#fff !important;font-weight:700}" + css };
   }
-  let mmLib, mmN = 0;
+  let mmLib, mmN = 0, queue = Promise.resolve();
   async function diagrams() {
     const art = document.querySelector(".md-content__inner");
     if (!art) return;
@@ -111,16 +111,25 @@
     });
     const figs = art.querySelectorAll(".mermaid-fig");
     if (!figs.length) return;
-    mmLib = mmLib || import(MM).then((m) => m.default);
-    const mermaid = await mmLib;
-    const dark = document.body.getAttribute("data-md-color-scheme") === "slate";
-    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2b6cb0";
-    mermaid.initialize(mmConfig(accent, dark));
-    for (const f of figs) {
-      try { const { svg } = await mermaid.render("mm" + ++mmN, f.dataset.src); f.innerHTML = svg; }
-      catch (e) { f.textContent = f.dataset.src; }
-    }
-    document.body.dataset.mmDone = "1";
+    // load Mermaid only when a diagram is about to be seen, and render each one as it comes into view
+    const dark = () => document.body.getAttribute("data-md-color-scheme") === "slate";
+    const draw = (f) => (queue = queue.then(() => drawOne(f)));
+    const drawOne = async (f) => {
+      if (f.innerHTML) return;
+      mmLib = mmLib || import(MM).then((m) => m.default);
+      try {
+        const mermaid = await mmLib;
+        const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2b6cb0";
+        mermaid.initialize(mmConfig(accent, dark()));
+        const { svg } = await mermaid.render("mm" + ++mmN, f.dataset.src);
+        f.innerHTML = svg;
+      } catch (e) { f.textContent = f.dataset.src; }
+      document.body.dataset.mmDone = "1";
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } }), { rootMargin: "200px" });
+      figs.forEach((f) => io.observe(f));
+    } else figs.forEach(draw);
   }
   new MutationObserver(() => { document.querySelectorAll(".mermaid-fig").forEach((f) => (f.innerHTML = "")); diagrams(); })
     .observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
