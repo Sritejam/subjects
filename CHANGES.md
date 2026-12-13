@@ -1,5 +1,6 @@
 # What changed
 
+- **Website (mobile):** fixed the big oval back-to-top button (Material sets an inline `top` that stretched it; it is now a fixed small circle), homepage subject cards no longer overflow narrow phones, slightly wider reading column and taller tap targets on phones (`tools/site/`).
 - **Website:** clicking "Subjects" in the top bar now goes to the home page from any note (`tools/site/`).
 - **Website design:** calmer look (paper page, serif titles, quiet cards), diagrams redrawn with thin per-branch colours and a dark-mode theme, homepage cards in each subject's own colour, reading-time chips on notes, and the back-to-top button moved to the corner (`tools/site/`).
 - **New:** [Open-source licenses: what they allow and how to get one](knowledge/01-foundations/open-source-licenses.md)

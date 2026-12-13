@@ -44,3 +44,4 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [ ] 2026-12-13 (Claude) Site look not yet checked live: Lato font, Mermaid diagrams (CDNs blocked in the sandbox). PDF side-notes (right column) and page numbers have no web equivalent yet.
 - [ ] **For you (2026-12-13):** LICENSE is Apache-2.0 (same as google/skills), copyright line "Copyright 2026 Sritejam" in the README. Change the holder name if you prefer your real name or an organisation, and say if you want the notes' text under a content license such as CC BY 4.0 instead.
 - [x] 2026-12-13 Site design: owner approved direction A; shipped.
+- [ ] 2026-12-13 (Claude) Mobile: checked on iPhone SE/13 emulation (no horizontal overflow on 298 pages, tables scroll). Not checkable here: Mermaid diagrams on a real phone (CDN blocked in the sandbox), iOS Safari quirks; owner to confirm the back-to-top fix on the real device.
