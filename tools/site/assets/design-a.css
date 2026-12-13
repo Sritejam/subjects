@@ -50,3 +50,8 @@
 .how>div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
 .note-foot{border-top:1px solid var(--line)}
 .md-content__inner:has(.subj-grid){max-width:68rem}
+
+/* Back-to-top: small corner button instead of a pill over the title */
+.md-top{top:auto;bottom:1.2rem;left:auto;right:1.2rem;transform:none;padding:.5rem;border-radius:50%;font-size:0}
+.md-top[hidden]{transform:translateY(.8rem)}
+.md-top svg{margin:0}
