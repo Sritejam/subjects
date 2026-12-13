@@ -110,7 +110,7 @@ Order of the book:
 
 Rules:
 - Lato 11 pt, ▸ bullets, A4. The text column is ~150 mm wide; a **~31 mm side column** on the right holds "Before this" and the ⊕ links. Diagrams, code and Deeper panels use the full width. Space next to the side notes is left free for pencil notes.
-- **Colour:** each chapter has an accent colour (titles, bullets, links, diagram fills). Fixed colours for blocks: **Traps** red, **See it** blue, **Try it** green, **Quiz** purple; ⊕ panels grey (prereq), amber (edge case), green (optimisation). Backgrounds are pale so pencil ink stays readable.
+- **Colour:** each chapter has an accent colour (titles, bullets, links, diagram fills). Fixed colours for blocks: **Traps** red, **See it** blue, **Think it through** green, **Quiz** purple; ⊕ panels grey (prereq), amber (edge case), green (optimisation). Backgrounds are pale so pencil ink stays readable.
 - The **back page** starts on a new page after the note. Each quiz question has an "Answer p.N" link; each answer and ⊕ box has "↩ back p.N".
 - **Every note starts on a new page**, so pages of unchanged notes stay stable between editions.
 - Footer: `Chapter · Note` on the left, `p. N` on the right.
