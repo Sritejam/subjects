@@ -32,7 +32,7 @@ flowchart LR
 
 **Traps and failure modes**
 - **Staging is a step people skip in their head.** `git commit` records what is *staged*, not everything you changed, so a changed file that was never staged is missing from the commit. Check the staged list before committing.<sup>1</sup>
-- **"Lost" work is usually still stored.** If a commit seems gone, its snapshot is normally still in the database; the risk is changes that were never committed.<sup>1</sup> The recovery tools are in the undoing note (not written yet).
+- **"Lost" work is usually still stored.** If a commit seems gone, its snapshot is normally still in the database; the risk is changes that were never committed.<sup>1</sup> The recovery tools are in [Undoing things](git-undo.md).
 - **A hash names content, not a place.** Two identical files share one blob, and a changed file gets a new blob, which is why history never silently changes.<sup>2</sup>
 
 <details><summary>⊕ Edge case: how one object is stored on disk</summary>
@@ -75,4 +75,4 @@ The second commit stores one new blob (the changed file), new trees for the fold
 2. Pro Git — [Git objects](https://git-scm.com/book/en/v2/Git-Internals-Git-Objects) · official
 
 ---
-→ [Foundations](README.md)
+→ [Branches, merges and conflicts](git-branches-merges.md)
