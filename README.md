@@ -1,28 +1,70 @@
 # Subjects
 
-My revision book and knowledge tracker. I learn through full Udemy courses; this repo fills the gaps, revises what I forget and tracks what I know.
+**Key points for the technical topics you need to plan, decide and architect with AI, built to revise from, not to learn from scratch.**
 
-- **Read:** one PDF per subject (a *volume*: DSA, Data, AI, …). The latest of each sits in the Google Drive folder **Subjects** as `<Volume>.pdf` (e.g. `AI.pdf`); older editions move to `Subjects/Archive/<Volume>/<Volume> – YYYY-MM-DD.pdf`. Maps (certs, courses, paths) are not in the PDFs; they stay here. On the iPad: Files → Drive → Subjects → open in Goodnotes as a **new document** (so handwriting on older editions is kept; the "What changed" page shows what is new).
-- **Release:** creating a git tag `edition-YYYY-MM-DD` (GitHub → Releases → Draft a new release) runs [the release workflow](.github/workflows/release.yml): it builds the volumes, puts them in Drive and makes a GitHub Release. One-time setup: [meta/release-setup.md](meta/release-setup.md). History: [packs/changelog.md](packs/changelog.md), [packs/manifest.json](packs/manifest.json).
-- **Write:** notes are written by Claude sessions from official sources only, with every fact cited. Ask a session "add X" or "I finished §5".
+### 👉 Read it: **[sritejam.github.io/subjects](https://sritejam.github.io/subjects/)**
 
-## Where things are
+AI now writes and debugs a lot of the code. What it can't do for you is know *what to build, how the parts connect, and what breaks at scale*. This site collects that knowledge as short notes you can skim, revise and quiz yourself on.
 
-| Folder | What |
+## What this is (and isn't)
+
+- **Revision, not a course.** Each note is the *key points* of one concept: what it is, how it behaves, the limits and numbers worth remembering, the traps. If a topic needs hours, the note tells you what to keep from them and where the best official page is.
+- **For people who already met the topic**, in a course, at work or in an exam prep, and want to refresh it, fill a gap, or check they haven't missed a sub-topic.
+- **No code.** You learn the decisions and trade-offs; your AI tool writes the code.
+- **Visual first.** Every concept opens with a diagram or a link to a free interactive tool.
+- **Sourced.** Every fact points to the official docs or spec it came from (numbered sources at the foot of each note). Anything not yet verified carries a ⚠ so you know not to trust it blindly.
+
+## What's inside
+
+12 subjects, 280+ notes, in a suggested order (the left-hand menu follows it):
+
+| | Subject | The question it answers |
+|---|---|---|
+| 01 | [Foundations](knowledge/01-foundations/README.md) | What do shell, git, HTTP, DNS and containers do under everything else? |
+| 02 | [DSA intuition](knowledge/02-dsa/README.md) | What does this loop cost, and why does that data structure fit? |
+| 03 | [Data and databases](knowledge/03-data/README.md) | When will a query, index or schema be slow or wrong at scale? |
+| 04 | [System design](knowledge/04-system-design/README.md) | How do building blocks combine so a system scales and stays up? |
+| 05 | [Languages](knowledge/05-languages/README.md) | How do languages manage memory and run code (Go in depth)? |
+| 06 | [APIs](knowledge/06-apis/README.md) | How do I design, describe and protect an API? |
+| 07 | [Delivery](knowledge/07-delivery/README.md) | How does a commit reach production (CI/CD, GitHub Actions, Terraform)? |
+| 08 | [Cloud: GCP](knowledge/08-cloud-gcp/README.md) | How is Google Cloud organised and secured? |
+| 09 | [Kubernetes and GKE](knowledge/09-kubernetes-gke/README.md) | How do Kubernetes objects fit together and run on GKE? |
+| 10 | [Security](knowledge/10-security/README.md) | Who may do what, and how do I stop untrusted input doing harm? |
+| 11 | [Observability](knowledge/11-observability/README.md) | How do I see what a running system is doing? |
+| 12 | [AI](knowledge/12-ai/README.md) | How do LLMs work and how do I build with them safely? |
+
+Each note follows the same shape: a one-line summary, a diagram, the key points, the traps, a free tool to *see* it, a short "think it through" scenario, a quiz, and the sources. Expandable **⊕** sections hold prerequisites, edge cases and optimisations, so the main text stays short.
+
+## Read it your way
+
+- **On the web:** the [site](https://sritejam.github.io/subjects/) has search across every subject, dark mode and a mobile layout.
+- **On a tablet, with a pen:** each subject is also built as a PDF for annotating (Goodnotes and similar). See [Release](#for-maintainers) below.
+- **On GitHub or in Obsidian:** the notes are plain Markdown in [knowledge/](knowledge/).
+
+## Spot a mistake or a gap?
+
+Please [open an issue](https://github.com/Sritejam/subjects/issues/new) (every note on the site has a "report" link that pre-fills the note's name). These notes are drafted by an AI assistant from official sources and then curated; a wrong or outdated line is exactly what the ⚠ marks and your reports are for.
+
+## For maintainers
+
+The notes are the single source (`knowledge/`); the site and the PDFs are built from them.
+
+| | |
 |---|---|
-| [knowledge/](knowledge/) | The notes, one folder per domain: [Foundations](knowledge/01-foundations/README.md) · [DSA](knowledge/02-dsa/README.md) · [Data](knowledge/03-data/README.md) · [System design](knowledge/04-system-design/README.md) · [Languages](knowledge/05-languages/README.md) · [APIs](knowledge/06-apis/README.md) · [Delivery](knowledge/07-delivery/README.md) · [Cloud: GCP](knowledge/08-cloud-gcp/README.md) · [Kubernetes and GKE](knowledge/09-kubernetes-gke/README.md) · [Security](knowledge/10-security/README.md) · [Observability](knowledge/11-observability/README.md) · [AI](knowledge/12-ai/README.md) |
-| [maps/](maps/) | Certs, courses and paths. They link to notes; they hold no content. Now: [CCDV-F course](maps/courses/ccdv-f-udemy.md), [core engineering path](maps/paths/core-engineering.md) |
-| [tracker/](tracker/) | Per-domain status, planned notes, key points, misses |
-| [sources/](sources/) | What each note was written from (not printed) |
-| [resources/catalog.md](resources/catalog.md) | Every link once, with type, cost, licence |
-| [meta/](meta/) | [How to learn](meta/how-to-learn.md) · [Books](meta/books.md) · [Verification notes](meta/verification-notes.md) · [Preferences](meta/preferences.md) |
-| [archive/](archive/) | The old checklist folders (read-only, kept for reference) |
+| [PLAN.md](PLAN.md) · [STYLE.md](STYLE.md) · [CLAUDE.md](CLAUDE.md) | the plan, the house style and sourcing rules, the rules for AI sessions |
+| [TODO.md](TODO.md) · [CHANGES.md](CHANGES.md) | everything still open · what changed since the last edition |
+| [tracker/](tracker/) · [sources/](sources/) | per-subject outline and status · the official pages each note was written from |
+| [maps/](maps/) · [resources/catalog.md](resources/catalog.md) | exam and course maps (they link to notes) · every external link once |
+| [meta/](meta/) | how-to-learn, books, release setup |
 
-## The rules
+**Website** (GitHub Pages, rebuilt on every merge to `main`):
 
-[TODO.md](TODO.md) is everything still open, for you and for the next session · [PLAN.md](PLAN.md) is the plan · [STYLE.md](STYLE.md) is how notes look and how they are sourced · [CLAUDE.md](CLAUDE.md) is what every Claude session reads first · [CHANGES.md](CHANGES.md) is what the next edition will say is new.
+```bash
+pip install mkdocs-material
+python3 tools/site/build.py --out site-out      # all subjects; name subjects to build only those
+```
 
-## Build the book yourself
+**PDFs** (one per subject; a git tag `edition-YYYY-MM-DD` runs the [release workflow](.github/workflows/release.yml), which builds them, uploads them to Drive and attaches them to a GitHub Release; setup in [meta/release-setup.md](meta/release-setup.md); history in [packs/changelog.md](packs/changelog.md)):
 
 ```bash
 cd tools/pdf && npm ci

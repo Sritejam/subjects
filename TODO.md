@@ -12,7 +12,7 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [x] Depth ratings: not needed (owner, 2026-12-13); record them only if the owner volunteers.
 - [x] **STYLE.md edit approved 2026-12-13:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*
 - [x] Hosts allowed 2026-12-13 (**Open the three demo pages** (poloclub.github.io/transformer-explainer, tiktokenizer.vercel.app, bbycroft.net/llm) and tell me they work, or allow those hosts so a session can; the See it lines are marked ⚠ until then. *(2026-12-13)*)
-- [ ] **Turn on GitHub Pages (2026-12-13):** repo Settings → Pages → Source: **GitHub Actions**. A private repo needs a paid GitHub plan for Pages (PLAN-restructure.md); check yours. Then run Actions → Pages → Run workflow; the site is the AI chapter only (trial).
+- [x] **Turn on GitHub Pages (done 2026-12-13, repo made public):** repo Settings → Pages → Source: **GitHub Actions**. A private repo needs a paid GitHub plan for Pages (PLAN-restructure.md); check yours. Then run Actions → Pages → Run workflow; the site is the AI chapter only (trial).
 - [ ] Optional: try Obsidian on the iPad as well. *(PLAN §7)*
 
 ## For the next session (in this order)
