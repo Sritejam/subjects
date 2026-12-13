@@ -8,24 +8,38 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 |---|---|---|---|---|---|---|
 | [Big O](../knowledge/02-dsa/big-o.md) | — | — | — | — | — | — |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject, for intuition (what a structure costs and when it fits), not implementation. There is no official syllabus; built 2026-12-13 from the module list of [VisuAlgo](https://visualgo.net/en) (NUS) and [AlgoVision](https://www.algovision.dev), which are also the visuals, merged with the old checklist. Every source opened 2026-12-13.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Arrays | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Hash maps | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Trees | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Graphs | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Queues | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Stacks | `archive/02-dsa-intuition/01-core-structures.md` | — |
-| Time complexity | `archive/02-dsa-intuition/02-big-o.md` | [Big O](../knowledge/02-dsa/big-o.md) |
-| Space complexity | `archive/02-dsa-intuition/02-big-o.md` | [Big O](../knowledge/02-dsa/big-o.md) |
-| Sorting | `archive/02-dsa-intuition/03-sorting-searching.md` | — |
-| Searching | `archive/02-dsa-intuition/03-sorting-searching.md` | — |
-| Recursion | `archive/02-dsa-intuition/04-recursion.md` | — |
-| Solve a few problems by hand | `archive/02-dsa-intuition/05-practice.md` | — |
+### A · Cost
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Big O | growth not speed; the five common classes; hidden loops | [VisuAlgo: sorting](https://visualgo.net/en/sorting) · [AlgoVision: merge sort](https://www.algovision.dev/m/merge-sort) | — | Time complexity; Space complexity | ✅ [written](../knowledge/02-dsa/big-o.md) |
+
+### B · Data structures: what each is good at
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Arrays and dynamic arrays | index O(1), insert in the middle O(n), resizing | [VisuAlgo: array](https://visualgo.net/en/array) | — | Arrays | — |
+| Linked lists, stacks, queues, deques | order and access patterns; LIFO vs FIFO | [VisuAlgo: list, stack, queue](https://visualgo.net/en/list) | — | Stacks; Queues | — |
+| Hash maps and sets | average O(1) lookup, collisions, when hashing goes wrong | [VisuAlgo: hash table](https://visualgo.net/en/hashtable) | — | Hash maps | — |
+| Trees and balanced search trees | BST, AVL; why databases use B-trees (→ [03 Indexes](03-data.md)) | [VisuAlgo: BST and AVL](https://visualgo.net/en/bst) | — | Trees | — |
+| Heaps and priority queues | top-k, scheduling | [VisuAlgo: binary heap](https://visualgo.net/en/heap) | — | — | — |
+| Graphs: how to represent them | adjacency list vs matrix; graphs everywhere (networks, dependencies) | [VisuAlgo: graph structures](https://visualgo.net/en/graphds) | — | Graphs | — |
+| Bits and bitmasks | flags and sets in one number | [VisuAlgo: bitmask](https://visualgo.net/en/bitmask) | — | — | — |
+
+### C · Algorithms: the ideas
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Sorting | comparison sorts, stability, O(n log n) limit, when sorting is the hidden cost | [VisuAlgo: sorting](https://visualgo.net/en/sorting) | — | Sorting | — |
+| Searching and binary search | sorted data halves the work | [AlgoVision: binary search](https://www.algovision.dev/m/binary-search) | — | Searching | — |
+| Graph traversal: BFS and DFS | levels vs depth; reachability, cycles | [VisuAlgo: DFS/BFS](https://visualgo.net/en/dfsbfs) · [AlgoVision: topological sort](https://www.algovision.dev/m/topological-sort) | — | — | — |
+| Shortest paths and spanning trees | Dijkstra, MST: routing and network design intuition | [VisuAlgo: shortest paths](https://visualgo.net/en/sssp) · [VisuAlgo: MST](https://visualgo.net/en/mst) · [AlgoVision: Dijkstra](https://www.algovision.dev/m/dijkstra) | — | — | — |
+| Recursion and dynamic programming | recursion trees, overlapping subproblems, memoisation | [VisuAlgo: recursion and DP](https://visualgo.net/en/recursion) · [AlgoVision: coin change](https://www.algovision.dev/m/coin-change) | — | Recursion | — |
+| Patterns: two pointers and sliding window | common interview patterns in plain words | [AlgoVision: two pointers](https://www.algovision.dev/m/two-pointers) · [AlgoVision: sliding window](https://www.algovision.dev/m/sliding-window) | — | Solve a few problems by hand | — |
 
 ## Key points: Big O
 - [ ] Big O describes growth, not speed
