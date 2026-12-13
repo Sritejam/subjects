@@ -9,19 +9,23 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [x] **Turn on automatic releases:** done 2026-12-13 (rclone remote `gdrive` + secret `RCLONE_CONF`).
 - [x] **Test the release workflow:** done 2026-12-13; run for `edition-2026-12-12.2` passed (build and Drive upload, 57 s).
 - [x] **CCDV-F official exam guide:** host allowed 2026-12-13; cert map written from guide v1.0.
-- [ ] **Depth rating for Domain 5** once you finish it: per note, light / ok / deep, so light ones get gap notes. *(PLAN Phase 3)*
-- [ ] **Approve a STYLE.md edit:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*
-- [ ] **Open the three demo pages** (poloclub.github.io/transformer-explainer, tiktokenizer.vercel.app, bbycroft.net/llm) and tell me they work, or allow those hosts so a session can; the See it lines are marked ⚠ until then. *(2026-12-13)*
+- [x] Depth ratings: not needed (owner, 2026-12-13); record them only if the owner volunteers.
+- [x] **STYLE.md edit approved 2026-12-13:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*
+- [x] Hosts allowed 2026-12-13 (**Open the three demo pages** (poloclub.github.io/transformer-explainer, tiktokenizer.vercel.app, bbycroft.net/llm) and tell me they work, or allow those hosts so a session can; the See it lines are marked ⚠ until then. *(2026-12-13)*)
 - [ ] Optional: try Obsidian on the iPad as well. *(PLAN §7)*
 
 ## For the next session (in this order)
 
+**Owner's order (2026-12-13): complete the knowledge build for ALL subjects, rewrite to the preferred style, then build the PDFs.** Per subject: write every outline note, build the volume, merge via PR.
+
 **Main track:** write every topic of every subject (PLAN.md §6, "Main track"). The items below are side tasks fitted in between.
 
-0. [ ] **Allow `cc.sj-cdn.net`?** The certifications page also links a CCDV-F guide "Updated Dec 7" there; ask the owner, then compare it with v1.0 in [maps/certs/ccdv-f.md](maps/certs/ccdv-f.md). *(2026-12-13)*
+0. [ ] **`cc.sj-cdn.net` allowed 2026-12-13 but returns 403 to the proxy fetch:** The certifications page also links a CCDV-F guide "Updated Dec 7" there; ask the owner, then compare it with v1.0 in [maps/certs/ccdv-f.md](maps/certs/ccdv-f.md). *(2026-12-13)*
 1. [x] **Tracker bookkeeping:** done inside the outlines ("Written" column). in `tracker/12-ai.md` fill "Covered by" for the planned rows the 10 D5 notes already cover (e.g. *Temperature and sampling* → Sampling note, *Context limits* → Tokens note); same check in `tracker/03-data.md`, `tracker/02-dsa.md`. *(found 2026-12-12)*
 2. [x] **Full topic outline per subject** — done 2026-12-13: every `tracker/NN-*.md` has an "Outline (planned notes)" (286 notes, official source per row). Remaining ⚠ sources: helm.sh, semver.org, conventionalcommits.org, grpc.io, graphql.org, doc.rust-lang.org, top10.owasp.org, cc.sj-cdn.net; event-sourcing and estimation pages; securing AI workloads (PCSE 3.3); compute-choice page (GCP). Ask the owner before adding hosts. (see PLAN Phase 3b): today `tracker/*` "Planned notes" lists only the top-level items of the old checklists (~318 rows). Check each subject against its official syllabus / exam guide / docs index, add missing topics and sub-topics, and draw the chapter README mind map from it. *(2026-12-12)*
 3. [ ] **PLAN Phase 3 review fixes** (done 2026-12-13: visual tools, README mind map and tour, no code; left: the "Still needed" re-read, then rebuild and release an edition) (visual tools for D5, AI README mind map + Visual tour, Fable title, "Think it through" rewrites so no note has code, "Still needed" items). Then release an edition.
 4. [ ] **Verify links not opened yet:** the ByteByteGo guide pages in Caching and Database types (taken from ByteByteGo's own GitHub README; `bytebytego.com` is not an allowed host) and The Secret Lives of Data Raft page (marked ⚠). Ask before adding hosts. *(2026-12-12)*
 5. [x] **CLAUDE.md "Handy commands"** updated to volumes and `release.mjs`. *(2026-12-12)*
-6. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 Prompt and context engineering, back-fill D1–D4, Phase 2 skills.
+6. [ ] **System vs user placement** is ⚠ in [prompting-best-practices](knowledge/12-ai/prompting-best-practices.md); resolve it in the Messages API note. *(2026-12-13)*
+7. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 branch D is done (2026-12-13); next, branch C of `tracker/12-ai.md` (Messages API, structured outputs, grounding), then back-fill D1–D4, Phase 2 skills.
+8. [ ] **Unread detail pages:** compaction on-demand/threshold pages and the other per-model prompting guides; see "Still needed" in `sources/12-ai/long-sessions-compaction.md` and `revising-prompts-models.md`. *(2026-12-13)*
