@@ -8,18 +8,34 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 |---|---|---|---|---|---|---|
 | _no notes yet_ | | | | | | |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject. Built 2026-12-13 from the [Google SRE books](https://sre.google/books/) and the [OpenTelemetry concepts](https://opentelemetry.io/docs/concepts/), merged with the old checklist. GCP's tools are in [08-cloud-gcp](08-cloud-gcp.md). Every source opened 2026-12-13.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Logs | `archive/06-security-observability/03-observability.md` | — |
-| Metrics | `archive/06-security-observability/03-observability.md` | — |
-| Traces | `archive/06-security-observability/03-observability.md` | — |
-| How to read them when something breaks | `archive/06-security-observability/03-observability.md` | — |
-| SLOs | `archive/06-security-observability/04-slos-alerting.md` | — |
-| Alerting | `archive/06-security-observability/04-slos-alerting.md` | — |
+### A · Signals
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| What observability is: the three signals | logs, metrics, traces; what each answers | [Observability primer](https://opentelemetry.io/docs/concepts/observability-primer/) · [Monitoring distributed systems (SRE)](https://sre.google/sre-book/monitoring-distributed-systems/) | — | Logs; Metrics; Traces | — |
+| Logs: structure, levels, what not to log | structured logs, correlation IDs, PII | [OTel logs](https://opentelemetry.io/docs/concepts/signals/logs/) · [OWASP logging cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | — | Logs | — |
+| Metrics: the four golden signals | latency, traffic, errors, saturation; counters vs gauges vs histograms | [OTel metrics](https://opentelemetry.io/docs/concepts/signals/metrics/) · [Monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/) | — | Metrics | — |
+| Traces and context propagation | spans, trace IDs across services, sampling | [OTel traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Context propagation](https://opentelemetry.io/docs/concepts/context-propagation/) · [Sampling](https://opentelemetry.io/docs/concepts/sampling/) | — | Traces | — |
+| OpenTelemetry and the Collector | one standard for instrumentation; vendor-neutral pipeline | [Collector](https://opentelemetry.io/docs/collector/) | — |  | — |
+
+### B · Reliability targets
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| SLIs, SLOs and error budgets | choosing indicators, setting targets, spending the budget | [Service level objectives](https://sre.google/sre-book/service-level-objectives/) · [Embracing risk](https://sre.google/sre-book/embracing-risk/) | — | SLOs | — |
+| Alerting on SLOs | burn-rate alerts; alert on symptoms, not causes | [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) | — | Alerting | — |
+
+### C · When something breaks
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Troubleshooting with signals | from symptom to cause using metrics → traces → logs | [Effective troubleshooting](https://sre.google/sre-book/effective-troubleshooting/) | — | How to read them when something breaks | — |
+| Incidents and blameless postmortems | roles, communication, learning | [Managing incidents](https://sre.google/sre-book/managing-incidents/) · [Postmortem culture](https://sre.google/sre-book/postmortem-culture/) | — |  | — |
+| Observability on Google Cloud | Cloud Monitoring/Logging/Trace → see [08-cloud-gcp](08-cloud-gcp.md) branch F | (in 08) | — |  | — |
 
 ## Misses
 _None logged._

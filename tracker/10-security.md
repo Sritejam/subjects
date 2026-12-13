@@ -8,26 +8,55 @@ Tracking lives here, not in the notes. The AI skills (`quiz`, `revise`, `course-
 |---|---|---|---|---|---|---|
 | _no notes yet_ | | | | | | |
 
-## Planned notes
+## Outline (planned notes)
 
-Carried over from the old checklists in `archive/` (one row per top-level item). Each becomes a note, is merged into one, or is dropped when it overlaps ([one concept, one home](../PLAN.md)). `Covered by` is filled when a note exists.
+The whole subject: general principles. Built 2026-12-13 from the [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/), merged with the old checklists. Google Cloud's security services (PCSE) are in [08-cloud-gcp](08-cloud-gcp.md) branch E; pipeline specifics in [07-delivery](07-delivery.md). Every source opened 2026-12-13.
 
-| Planned note | Old checklist | Covered by |
-|---|---|---|
-| Authentication versus authorization | `archive/06-security-observability/01-security-fundamentals.md` | — |
-| Tokens | `archive/06-security-observability/01-security-fundamentals.md` | — |
-| Handling secrets | `archive/06-security-observability/01-security-fundamentals.md` | — |
-| Input validation and injection | `archive/06-security-observability/01-security-fundamentals.md` | — |
-| Least privilege | `archive/06-security-observability/01-security-fundamentals.md` | — |
-| Pin actions | `archive/06-security-observability/02-pipeline-security.md` | — |
-| Avoid script injection | `archive/06-security-observability/02-pipeline-security.md` | — |
-| Give tokens least-privilege permissions | `archive/06-security-observability/02-pipeline-security.md` | — |
-| Sensitive data discovery and protection | `archive/10-gcp-security-engineer/03-data-protection.md` | — |
-| Encryption and key management (Cloud KMS, Cloud External Key Manager) | `archive/10-gcp-security-engineer/03-data-protection.md` | — |
-| Cloud Audit Logs | `archive/10-gcp-security-engineer/04-managing-operations.md` | — |
-| Log sinks | `archive/10-gcp-security-engineer/04-managing-operations.md` | — |
-| Security Command Center configuration and monitoring | `archive/10-gcp-security-engineer/04-managing-operations.md` | — |
-| Mapping compliance requirements to Google Cloud services and controls | `archive/10-gcp-security-engineer/05-compliance.md` | — |
+### A · Principles
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Threat modelling | what can go wrong, for whom; STRIDE-style thinking | [Threat modeling cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) | — |  | — |
+| Least privilege and defence in depth | small blast radius, layered controls | [Authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | — | Least privilege | — |
+| The OWASP Top 10 as a map | the common web risks and where each is covered | [OWASP Top 10 project](https://owasp.org/www-project-top-ten/) | — |  | — |
+
+### B · Identity
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Authentication versus authorization | who you are vs what you may do | [Authentication cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) · [Authorization cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | — | Authentication versus authorization | — |
+| Passwords, MFA and sessions | hashing, MFA, session lifetime | [Password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) · [MFA](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html) · [Session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) | — |  | — |
+| Tokens: JWT, OAuth access tokens, refresh tokens | what a token proves, expiry, revocation; sessions vs tokens | [RFC 7519 JWT](https://www.rfc-editor.org/rfc/rfc7519) · [OAuth 2.0 cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html) | — | Tokens | — |
+
+### C · Untrusted input
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Input validation and injection | SQL/command injection, allow-lists, parameterisation | [Input validation](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) · [Injection prevention](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html) | — | Input validation and injection | — |
+| Browser attacks: XSS and CSRF | output encoding, same-site cookies, tokens | [XSS prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html) · [CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) | — |  | — |
+| SSRF | servers tricked into calling internal addresses | [SSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) | — |  | — |
+| LLM application risks | prompt injection, data leakage, excessive agency → links to [AI](12-ai.md) branch I | [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | — |  | — |
+
+### D · Data protection
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Secrets management | no secrets in code; vaults, rotation, short-lived credentials | [Secrets management](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html) | — | Handling secrets | — |
+| Encryption at rest and in transit | TLS, key management, what encryption does not protect; GCP specifics in [08](08-cloud-gcp.md) | [Cryptographic storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html) · [TLS](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html) | — | Encryption and key management (Cloud KMS, Cloud External Key Manager) → 08; Sensitive data discovery and protection → 08 | — |
+
+### E · Pipelines and supply chain
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| CI/CD security | pipeline as attack surface; tokens, pinning, injection (GitHub specifics in [07](07-delivery.md) branch D) | [CI/CD security](https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html) | — | Pin actions; Avoid script injection; Give tokens least-privilege permissions | — |
+| Software supply chain | dependencies, SBOMs, provenance | [Software supply chain security](https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html) | — |  | — |
+
+### F · Detect and respond
+
+| Planned note | Covers | Official source | Cert | Old checklist item(s) | Written |
+|---|---|---|---|---|---|
+| Security logging and audit trails | what to log for security; protecting logs (GCP: Audit Logs, sinks, SCC in [08](08-cloud-gcp.md)) | [Logging cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) | — | Cloud Audit Logs → 08; Log sinks → 08; Security Command Center → 08 | — |
+| Compliance basics | shared responsibility, mapping requirements to controls (GCP in [08](08-cloud-gcp.md)) | [Shared responsibility (Google Cloud)](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate) | — | Mapping compliance requirements → 08 | — |
 
 ## Misses
 _None logged._
