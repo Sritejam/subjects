@@ -153,9 +153,7 @@ docs_dir: docs
 site_dir: site
 theme:
   name: material
-  font:
-    text: Lato
-    code: Roboto Mono
+  font: false
   features: [navigation.top, navigation.indexes, navigation.footer, search.suggest, search.highlight, toc.follow]
   palette:
     - scheme: default

@@ -1,5 +1,6 @@
 # What changed
 
+- **Website (speed):** no more web fonts (system fonts only, so the first paint is no longer blocked), and the diagram library now loads only when a diagram is about to scroll into view, one diagram at a time (`tools/site/`).
 - **Website (mobile):** fixed the big oval back-to-top button (Material sets an inline `top` that stretched it; it is now a fixed small circle), homepage subject cards no longer overflow narrow phones, slightly wider reading column and taller tap targets on phones (`tools/site/`).
 - **Website:** clicking "Subjects" in the top bar now goes to the home page from any note (`tools/site/`).
 - **Website design:** calmer look (paper page, serif titles, quiet cards), diagrams redrawn with thin per-branch colours and a dark-mode theme, homepage cards in each subject's own colour, reading-time chips on notes, and the back-to-top button moved to the corner (`tools/site/`).
