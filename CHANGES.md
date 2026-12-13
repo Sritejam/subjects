@@ -1,5 +1,14 @@
 # What changed
 
+- **New:** [Incidents and blameless postmortems](knowledge/11-observability/incidents-postmortems.md)
+- **New:** [Troubleshooting with signals](knowledge/11-observability/troubleshooting-with-signals.md)
+- **New:** [Alerting on SLOs](knowledge/11-observability/alerting-on-slos.md)
+- **New:** [SLIs, SLOs and error budgets](knowledge/11-observability/slis-slos-error-budgets.md)
+- **New:** [OpenTelemetry and the Collector](knowledge/11-observability/opentelemetry-collector.md)
+- **New:** [Traces and context propagation](knowledge/11-observability/traces-context.md)
+- **New:** [Metrics: the four golden signals](knowledge/11-observability/metrics-golden-signals.md)
+- **New:** [Logs: structure, levels, what not to log](knowledge/11-observability/logs.md)
+- **New:** [What observability is: the three signals](knowledge/11-observability/three-signals.md)
 - **New:** [Designing a distributed scheduler (cron)](knowledge/04-system-design/design-distributed-scheduler.md)
 - **New:** [Designing a key-value store](knowledge/04-system-design/design-key-value-store.md)
 - **New:** [Designing a notification system](knowledge/04-system-design/design-notification-system.md)
