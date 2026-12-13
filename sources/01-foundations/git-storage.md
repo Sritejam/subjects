@@ -16,4 +16,3 @@ Record for [knowledge/01-foundations/git-storage.md](../../knowledge/01-foundati
 
 **Still needed**
 - The book text describes SHA-1 names. ⚠ Whether current Git can use a longer hash was not checked; the note says only what the book page says. Check the Git hash-function documentation (`gitformat-hash-function-transition`) before stating it.
-- The recovery commands are covered by the undoing note (not written yet).
