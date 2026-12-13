@@ -39,3 +39,5 @@ mindmap
 11. [Prompting best practices](prompting-best-practices.md)
 12. [Long sessions: compaction and context editing](long-sessions-compaction.md)
 13. [Reducing hallucinations and keeping output consistent](reducing-hallucinations.md)
+14. [Revising prompts and per-model differences](revising-prompts-models.md)
+15. [Context isolation with subagents](context-isolation-subagents.md)

@@ -25,4 +25,5 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 4. [ ] **Verify links not opened yet:** the ByteByteGo guide pages in Caching and Database types (taken from ByteByteGo's own GitHub README; `bytebytego.com` is not an allowed host) and The Secret Lives of Data Raft page (marked ⚠). Ask before adding hosts. *(2026-12-12)*
 5. [x] **CLAUDE.md "Handy commands"** updated to volumes and `release.mjs`. *(2026-12-12)*
 6. [ ] **System vs user placement** is ⚠ in [prompting-best-practices](knowledge/12-ai/prompting-best-practices.md); resolve it in the Messages API note. *(2026-12-13)*
-7. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 Prompt and context engineering, back-fill D1–D4, Phase 2 skills.
+7. [ ] Then the next unticked item in [PLAN.md §6](PLAN.md): D6 branch D is done (2026-12-13); next, branch C of `tracker/12-ai.md` (Messages API, structured outputs, grounding), then back-fill D1–D4, Phase 2 skills.
+8. [ ] **Unread detail pages:** compaction on-demand/threshold pages and the other per-model prompting guides; see "Still needed" in `sources/12-ai/long-sessions-compaction.md` and `revising-prompts-models.md`. *(2026-12-13)*

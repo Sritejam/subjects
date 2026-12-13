@@ -139,7 +139,7 @@ subjects/
 - Done when: "add topic X" in a new session follows 4a without extra instructions.
 
 ### Phase 3: edition 1: CCDV-F (3–5 sessions)
-**Main track (owner, 2026-12-13): write every topic of every subject.** Per subject: outline first (Phase 3b, in `tracker/NN-*.md` → "Outline"), then notes in outline order, each in STYLE with sources and exact-page links. Order: AI (D6 → D1–D4 → D7 → D8, following the course) → core path 01–04, 11 → 06 → 07–10 → 05. Everything else (review fixes, skills, layout) is fitted in between. **Outlines done for all 12 subjects (2026-12-13): 286 planned notes, 14 written**, each row with its official source pages (all opened) and exam objective. Next: write notes in the order above, starting with AI D6 (Prompt and context engineering) from [tracker/12-ai.md](tracker/12-ai.md) branch D.
+**Main track (owner, 2026-12-13): write every topic of every subject.** Per subject: outline first (Phase 3b, in `tracker/NN-*.md` → "Outline"), then notes in outline order, each in STYLE with sources and exact-page links. Order: AI (D6 → D1–D4 → D7 → D8, following the course) → core path 01–04, 11 → 06 → 07–10 → 05. Everything else (review fixes, skills, layout) is fitted in between. **Outlines done for all 12 subjects (2026-12-13): 286 planned notes, 20 written**, each row with its official source pages (all opened) and exam objective. Next: write notes in the order above, starting with AI D6 (Prompt and context engineering) from [tracker/12-ai.md](tracker/12-ai.md) branch D.
 
 Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12). Seed map: [maps/courses/ccdv-f-udemy.md](maps/courses/ccdv-f-udemy.md).
 - [x] Owner gives the current course → `maps/courses/ccdv-f-udemy.md` (topics from the course description; lecture list still to paste)
@@ -153,7 +153,7 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
   - [x] **No code (owner's rule, 2026-12-12), done 2026-12-13:** in all 11 notes with a "Try it" code block (caching + 10 AI notes), replace it with a **"Think it through"** scenario in plain words (STYLE §4), and rewrite the quiz question that referred to the code. The build.mjs filter is removed.
   - [ ] Re-read each `sources/12-ai/*.md` "Still needed" list; resolve what the docs can answer, keep the rest as ⚠.
   - [ ] Rebuild, check the book visually (contents, a tour link, an "Answer p.N" link and its ↩ back), release a new edition to Drive.
-- [ ] **D6 Prompt and context engineering** (next in the course)
+- [x] **D6 Prompt and context engineering** (branch D of `tracker/12-ai.md`, 6 notes, 2026-12-13; the structured-output, grounding and RAG notes of branch C are still to write)
 - [ ] Back-fill **D1–D4** (already watched: revision value), then **D7, D8** as the course reaches them
 - [ ] Ask the owner for the depth rating of each finished domain; turn light/skipped topics into gap notes
 - [ ] Redo the 3 non-caching sample notes (Big O, DB types, replication) to the grounded standard
