@@ -1,5 +1,13 @@
 # What changed
 
+- **New:** [Building images in CI](knowledge/01-foundations/building-images-in-ci.md)
+- **New:** [Container networking and storage](knowledge/01-foundations/container-networking-storage.md)
+- **New:** [Building good images](knowledge/01-foundations/building-good-images.md)
+- **New:** [Containers and images](knowledge/01-foundations/containers-and-images.md)
+- **New:** [HTTP: requests, responses, versions](knowledge/01-foundations/http-basics.md)
+- **New:** [DNS](knowledge/01-foundations/dns.md)
+- **New:** [How the internet works: IP, TCP, TLS](knowledge/01-foundations/how-the-internet-works.md)
+- **New:** [Shell essentials: navigation, pipes, exit codes](knowledge/01-foundations/shell-essentials.md)
 - **New:** [Prompting best practices](knowledge/12-ai/prompting-best-practices.md) (AI, Domain 6).
 - **New:** [Long sessions: compaction and context editing](knowledge/12-ai/long-sessions-compaction.md) and [Reducing hallucinations and keeping output consistent](knowledge/12-ai/reducing-hallucinations.md), [Revising prompts and per-model differences](knowledge/12-ai/revising-prompts-models.md), [Context isolation with subagents](knowledge/12-ai/context-isolation-subagents.md). (Domain 6 branch D complete.)
 - Foundations: four new Git notes: [Branches, merges and conflicts](knowledge/01-foundations/git-branches-merges.md), [Rebase vs merge](knowledge/01-foundations/git-rebase-vs-merge.md), [Undoing things](knowledge/01-foundations/git-undo.md), [Pull requests and code review](knowledge/01-foundations/github-pull-requests.md).
