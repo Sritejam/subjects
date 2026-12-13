@@ -1,53 +1,55 @@
 # Big O
 
-*How the work grows as the input grows, so you can tell "fine at 10 items" from "dies at a million".*
+*How the work grows as the input grows, so you can tell "fine at 10 items" from "dies at a million". The trade-off: you give up exact timings to get a rule that holds on any machine.*
 
 ```mermaid
-xychart-beta
-    title "Steps needed as n grows"
-    x-axis "n" [1, 2, 4, 8, 16, 32]
-    y-axis "steps" 0 --> 1100
-    line [1, 1, 1, 1, 1, 1]
-    line [0, 1, 2, 3, 4, 5]
-    line [1, 2, 4, 8, 16, 32]
-    line [0, 2, 8, 24, 64, 160]
-    line [1, 4, 16, 64, 256, 1024]
+flowchart LR
+  A["O(1)<br/>constant"] --> B["O(log n)"] --> C["O(n)"] --> D["O(n log n)"] --> E["O(n²)"] --> F["O(2ⁿ)<br/>explodes"]
 ```
-_Bottom to top: O(1), O(log n), O(n), O(n log n), O(n²)._
 
-- **Big O describes growth, not speed.** It ignores constants and keeps the fastest-growing term: 3n² + 5n + 100 is O(n²). Two O(n) loops can differ 10× in real time; an O(n) loop always beats an O(n²) one once n is large enough.
-- **Five classes cover almost everything.** O(1) hash lookup · O(log n) binary search (halve each step) · O(n) one pass · O(n log n) good sorting · O(n²) nested loops over the same data.
-- **Nested loops multiply, sequential loops add.** A loop inside a loop over n items is n × n = O(n²). Two separate loops are n + n = O(n).
-- **The hidden loop is the usual culprit.** `if x in my_list` inside a loop is O(n) per check, so the whole thing is O(n²). Switching the list to a set makes each check O(1): a one-line fix with a huge effect.
-- **Space counts too.** Building a copy, a set or a cache costs O(n) memory. Trading memory for time (a set, a cache, an index) is the most common optimization.
-- **Worst, average, best differ.** Hash lookups are O(1) on average but O(n) in the worst case; quicksort is O(n log n) on average, O(n²) worst. Ask which case matters for your data.
+- **Big O is an upper bound on growth.** An algorithm is O(f(n)) if, past some input size, it never needs more than a constant times f(n) steps.<sup>1</sup>
+- **Common classes, fastest to slowest:** O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) quasilinear, O(n²) quadratic, O(n³) cubic, O(2ⁿ) exponential, then O(n!).<sup>1</sup>
+- **Constants and small terms drop out.** Only the fastest-growing term decides the class, so two O(n) loops can still differ in real time. ⚠ not yet sourced: the "3n²+5n+100 is O(n²)" style of example.
+- **Nested loops multiply, sequential loops add.** A loop inside a loop over the same n items is n × n; a simple scan of a list for one value is O(n) in the worst case.<sup>2</sup>
+- **Best, average and worst case differ.** Searching an array is O(1) if the value is first and O(n) if it is absent; hash tables are O(1) on average only.<sup>2,3</sup>
+- **Space counts too.** Trading memory for time (a hash table, a cache, an index) is the most common optimisation. ⚠ not yet sourced: space complexity wording.
 
 **Traps and failure modes**
-- **"It's fast on my laptop":** n was 100. At 1,000,000, O(n²) is 10¹² steps; O(n log n) is about 2 × 10⁷.
-- **AI-written code:** check for `in list` inside loops, repeated sorting inside loops, and queries inside loops (the N+1 query problem).
-- **Interview trap:** O(n + m) is not O(n) when m can be large; keep both inputs.
+- **"Fast on my laptop".** At n=100 anything works; compare classes at n=1,000,000. ⚠ not yet sourced numbers.
+- **AI-written code with a hidden loop.** A membership test on a list inside a loop is O(n) per check, so the whole is O(n²); a hash set makes each check O(1).<sup>2,3</sup>
 
 **See it, go deeper**
-- 🧪 [VisuAlgo: sorting](https://visualgo.net/en/sorting) — run bubble sort and merge sort on the same 30 items and count the steps · free · 10 min
-- 🧪 [AlgoVision: merge sort](https://www.algovision.dev/m/merge-sort) — edit the input array and scrub the timeline to watch the halving and merging that make it O(n log n) · free · 10 min
-- 📘 *Grokking Algorithms*, ch. 1 — the gentlest explanation of Big O with pictures · book
+- 🧪 [VisuAlgo: sorting](https://visualgo.net/en/sorting) — run bubble sort and merge sort on the same input and count operations · free · ~10 min
+- 🧪 [AlgoVision: merge sort](https://www.algovision.dev/m/merge-sort) — scrub the timeline (page loads by script; ⚠ not opened in a text fetch) · free · ~10 min
+
+**Think it through** — a report page loops over 50,000 orders and, for each, searches a list of 50,000 customers. What class is it, and what one change fixes it?
 
 **Quiz**
 
-<details><summary>Q1 — What is the Big O of checking each of n items against a list of n items with `in`?</summary>
+<details><summary>Q1 — Which grows faster, O(n log n) or O(n²)?</summary>
 
-O(n²): n checks, each O(n). With a set instead of a list it becomes O(n).
+O(n²).<sup>1</sup>
 </details>
 
-<details><summary>Q2 — Why is binary search O(log n)?</summary>
+<details><summary>Q2 — Why does an array search have two answers?</summary>
 
-Each step halves what's left, so n items take about log₂ n steps: 1,000,000 items need only ~20.
+Best case O(1) (first item), worst case O(n) (absent); Big O talks about a case.<sup>2</sup>
 </details>
 
-<details><summary>Q3 — Two sequential loops over n, then one loop over m. Big O?</summary>
+<details><summary>Q3 — Two sequential loops over n items: class?</summary>
 
-O(n + m). Constants (the 2) drop; different inputs stay.
+O(n): they add, not multiply.
 </details>
+
+<details><summary>Q4 — What does the "Think it through" scenario conclude?</summary>
+
+O(n²) (50,000 × 50,000 checks). Put the customers in a hash table keyed by id: each lookup is O(1) on average, so the whole is O(n).
+</details>
+
+**Sources** · checked 2026-12-13
+1. VisuAlgo (NUS) — [Sorting: e-Lecture on asymptotic analysis](https://visualgo.net/en/sorting) · official
+2. VisuAlgo (NUS) — [Array](https://visualgo.net/en/array) · official
+3. VisuAlgo (NUS) — [Hash table](https://visualgo.net/en/hashtable) · official
 
 ---
-→ [Caching](../03-data/caching.md)
+← [chapter](README.md)
