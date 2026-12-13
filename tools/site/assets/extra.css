@@ -61,7 +61,7 @@
 .md-typeset .home-lead{font-size:1.05rem;color:#444;max-width:46rem}
 [data-md-color-scheme=slate] .md-typeset .home-lead{color:#b8c0d8}
 .md-typeset .home-foot{margin-top:2rem;color:#777;font-size:.78rem}
-.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem;margin:1.4rem 0}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15.5rem,100%),1fr));gap:1rem;margin:1.4rem 0}
 .md-typeset a.subj-card{--c:#2b6cb0;--r:43,108,176;display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem 1rem;border:1px solid rgba(128,128,128,.3);border-top:5px solid var(--c);border-radius:4px;background:rgba(var(--r),.06);color:inherit;transition:transform .12s,box-shadow .12s}
 .md-typeset a.subj-card:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
 .subj-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--c)}
@@ -79,3 +79,10 @@
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin:1rem 0}
 .how>div{padding:.7rem .9rem;border-left:4px solid var(--accent);background:rgba(var(--accent-rgb),.07);border-radius:3px;font-size:.78rem;line-height:1.55}
 .how strong{color:var(--navy)}
+
+/* phones: use more of the width, keep tap targets comfortable */
+@media (max-width:44.9375em){
+  .md-content__inner{margin-left:.6rem;margin-right:.6rem}
+  .md-typeset summary{min-height:2.4rem}
+  .md-typeset a.subj-card{padding:.8rem .9rem}
+}
