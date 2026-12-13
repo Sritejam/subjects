@@ -12,6 +12,21 @@
   function decorate() {
     const m = location.pathname.match(/\/(\d\d)-[^/]+\//);
     setAccent(m ? parseInt(m[1], 10) - 1 : 0);
+
+    // the site name in the top bar links to the home page
+    const t = document.querySelector(".md-header__title");
+    if (t && !t.querySelector("a.site-home")) {
+      const first = t.querySelector(".md-ellipsis");
+      if (first) {
+        const a = document.createElement("a");
+        a.className = "site-home";
+        a.href = typeof __md_scope !== "undefined" ? __md_scope.href : "/";
+        a.title = "Home";
+        a.style.cssText = "color:inherit;text-decoration:none";
+        a.append(...first.childNodes);
+        first.append(a);
+      }
+    }
     const art = document.querySelector(".md-content__inner");
     if (!art || art.dataset.done) return;
     art.dataset.done = "1";
