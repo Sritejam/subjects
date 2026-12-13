@@ -3,7 +3,7 @@
 *Complete CCDV-F certification prep: all 8 domains. The owner's current course: on **Domain 5** as of 2026-12-12.*
 
 - **Link:** [Udemy (TCS business account)](https://tcsglobal.udemy.com/course/ccdv-f-exam-prep/) · platform: Udemy Business
-- **Exam:** Anthropic Claude Certified Developer — Foundations (CCDV-F). Cert map: `maps/certs/ccdv-f.md` (Phase 4)
+- **Exam:** Anthropic Claude Certified Developer — Foundations (CCDV-F). Cert map: [maps/certs/ccdv-f.md](../certs/ccdv-f.md) (official guide v1.0, July 2026: the course follows it)
 - **Topics below:** copied as topic names from the course description (2026-12-12), not from the official blueprint. Lecture-level sections are still to be pasted by the owner.
 
 ⚠ **Blueprint version:** the course's weights (D2 33%, D5 16%, D1 14%, D6 11%, D8 10%, D7 8%, D3 3%, D4 2%) match the **v1.0** exam guide as reported by third-party sites. Those sites say a **v1.1** guide took effect on 2026-12-07 with different weights (D2 20%, D1 17%, D6 15%, D5 12%, D4 10%, D8 10%, D3 8%, D7 8%). Check the official Anthropic exam guide before relying on either; see `archive/08-claude-developer-foundations/README.md` (currently `08-claude-developer-foundations/README.md`) for the third-party sources.

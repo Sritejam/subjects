@@ -8,7 +8,7 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 
 - [ ] **Turn on automatic releases** (once, ~10 min on a computer): rclone setup + GitHub secret `RCLONE_CONF`. Steps: [meta/release-setup.md](meta/release-setup.md). Until then a session uploads to Drive by hand when you ask. *(raised 2026-12-12)*
 - [ ] **Test the release workflow:** GitHub → Releases → Draft a new release → tag `edition-2026-12-12.2` on commit `8aff8b5` → Publish. It should skip Drive (files already there) and create the GitHub Release. Cloud sessions can't create tags. *(2026-12-12)*
-- [ ] **CCDV-F official exam guide:** allow the host `anthropic-partners.skilljar.com` for the Subjects environment, or paste the guide into a chat. This blocks the CCDV-F cert map and the v1.0 vs v1.1 question. *(2026-12-12)*
+- [x] **CCDV-F official exam guide:** host allowed 2026-12-13; cert map written from guide v1.0.
 - [ ] **CCDV-F Udemy lecture list:** paste it (section titles are enough) so notes map to lectures. *(PLAN §7)*
 - [ ] **Your courses:** list finished and planned courses, for `maps/courses/`. *(PLAN §7)*
 - [ ] **Depth rating for Domain 5** once you finish it: per note, light / ok / deep, so light ones get gap notes. *(PLAN Phase 3)*
@@ -18,6 +18,9 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 
 ## For the next session (in this order)
 
+**Main track:** write every topic of every subject (PLAN.md §6, "Main track"). The items below are side tasks fitted in between.
+
+0. [ ] **Allow `cc.sj-cdn.net`?** The certifications page also links a CCDV-F guide "Updated Dec 7" there; ask the owner, then compare it with v1.0 in [maps/certs/ccdv-f.md](maps/certs/ccdv-f.md). *(2026-12-13)*
 1. [ ] **Tracker bookkeeping:** in `tracker/12-ai.md` fill "Covered by" for the planned rows the 10 D5 notes already cover (e.g. *Temperature and sampling* → Sampling note, *Context limits* → Tokens note); same check in `tracker/03-data.md`, `tracker/02-dsa.md`. *(found 2026-12-12)*
 2. [ ] **Full topic outline per subject** (see PLAN Phase 3b): today `tracker/*` "Planned notes" lists only the top-level items of the old checklists (~318 rows). Check each subject against its official syllabus / exam guide / docs index, add missing topics and sub-topics, and draw the chapter README mind map from it. *(2026-12-12)*
 3. [ ] **PLAN Phase 3 review fixes** (visual tools for D5, AI README mind map + Visual tour, Fable title, "Think it through" rewrites so no note has code, "Still needed" items). Then release an edition.
