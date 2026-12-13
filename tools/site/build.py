@@ -20,7 +20,8 @@ root = Path(__file__).resolve().parents[2]
 here = Path(__file__).resolve().parent
 argv = sys.argv[1:]
 out = Path(argv[argv.index("--out") + 1]) if "--out" in argv else root / "site-out"
-names = [a for a in argv if not a.startswith("--") and a != str(out)]
+design = argv[argv.index("--design") + 1] if "--design" in argv else "a"
+names = [a for a in argv if not a.startswith("--") and a not in (str(out), design)]
 kdir = root / "knowledge"
 subjects = sorted(d.name for d in kdir.iterdir() if d.is_dir() and (d / "README.md").exists() and any(d.glob("*.md")))
 if names:
@@ -35,6 +36,7 @@ docs.mkdir(parents=True)
 for s in subjects:
     shutil.copytree(kdir / s, docs / s)
 shutil.copytree(here / "assets", docs / "assets")
+(docs / "assets" / "design.css").write_text((here / "assets" / f"design-{design}.css").read_text(encoding="utf-8"), encoding="utf-8")
 
 link = re.compile(r"\]\((?!https?:|#|mailto:)([^)\s#]+)(#[^)\s]*)?\)")
 item = re.compile(r"^\s*([-*+]|\d+\.)\s")
@@ -164,7 +166,7 @@ theme:
       primary: custom
       accent: custom
       toggle: {{icon: material/weather-sunny, name: Light mode}}
-extra_css: [assets/extra.css]
+extra_css: [assets/extra.css, assets/design.css]
 extra_javascript: [assets/extra.js]
 markdown_extensions:
   - md_in_html
@@ -173,7 +175,7 @@ markdown_extensions:
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
-          class: mermaid
+          class: mermaid-src
           format: !!python/name:pymdownx.superfences.fence_code_format
 plugins: [search]
 nav:
