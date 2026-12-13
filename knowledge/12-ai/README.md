@@ -20,6 +20,11 @@ mindmap
       Safety
 ```
 
+**Visual tour** — use in this order; each line jumps to the note where the visual lives
+- 🧪 LLM Visualization — a 3D walk through a small GPT → [Tokens and context windows](tokens-context-windows.md)
+- 🧪 Tiktokenizer — see where token boundaries fall → [Tokens and context windows](tokens-context-windows.md)
+- 🧪 Transformer Explainer — move temperature and top-k/top-p, watch the probabilities → [Sampling and non-determinism](sampling-determinism.md)
+
 **Notes in this chapter**
 1. [Tokens and context windows](tokens-context-windows.md)
 2. [Sampling and non-determinism](sampling-determinism.md)
