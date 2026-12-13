@@ -45,6 +45,10 @@ Each note follows the same shape: a one-line summary, a diagram, the key points,
 
 Please [open an issue](https://github.com/Sritejam/subjects/issues/new) (every note on the site has a "report" link that pre-fills the note's name). These notes are drafted by an AI assistant from official sources and then curated; a wrong or outdated line is exactly what the ⚠ marks and your reports are for.
 
+## License
+
+Copyright 2026 Sritejam. The notes, site tooling and everything else in this repository are licensed under the [Apache License 2.0](LICENSE): you may use, copy, modify and share them, including commercially, as long as you keep the license and copyright notice. The notes summarise and link to third-party official documentation, whose text and trademarks stay with their owners. For what each open-source license allows, see the [licenses note](knowledge/01-foundations/open-source-licenses.md).
+
 ## For maintainers
 
 The notes are the single source (`knowledge/`); the site and the PDFs are built from them.
