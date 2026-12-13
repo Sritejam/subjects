@@ -48,17 +48,7 @@ flowchart LR
 **See it, go deeper**
 - 📘 [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — the lookback examples and the invalidation table · free · ~25 min
 
-**Try it** — predict, then run: a 10,000-token static prefix on Sonnet 5.5 is sent n times within 5 minutes. After how many requests does caching start to win?
-
-```python
-base, write, read = 2.0, 2.5, 0.10          # $ per MTok, Sonnet 5.5, 5-minute cache
-tokens = 10_000
-def no_cache(n): return n * tokens * base / 1e6
-def cached(n):   return (tokens * write + (n - 1) * tokens * read) / 1e6
-for n in range(1, 5): print(n, f"no cache ${no_cache(n):.4f}", f"cached ${cached(n):.4f}", "cache wins" if cached(n) < no_cache(n) else "no gain")
-u = {"input_tokens": 50, "cache_read_input_tokens": 100_000, "cache_creation_input_tokens": 0}
-print("total input tokens:", sum(u.values()))
-```
+**Think it through** — a 10,000-token static prefix on Sonnet 5.5 is sent n times within 5 minutes. Writing it to the cache costs $2.50 per million tokens, reading it costs $0.10, and uncached input costs $2. After how many requests does caching start to win? Separately: a response shows 50 `input_tokens`, 100,000 cache reads and 0 cache writes. How many input tokens were processed?
 
 **Quiz**
 
@@ -77,9 +67,9 @@ It is under the 512-token minimum, so it was processed without caching (no error
 100,050, the sum of the three.<sup>1</sup>
 </details>
 
-<details><summary>Q4 — What does "Try it" show?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario conclude?</summary>
 
-n=1: no cache $0.0200, cached $0.0250, no gain. n=2 onward: cached wins (n=2: $0.0400 vs $0.0260). Total input tokens: 100050.
+Request 1: uncached $0.0200, cached $0.0250, so no gain. From request 2 caching wins (request 2: $0.0400 uncached vs $0.0260 cached). The response processed 100,050 input tokens.
 </details>
 
 **Sources** · checked 2026-12-12

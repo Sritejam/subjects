@@ -36,27 +36,7 @@ flowchart LR
 **See it, go deeper**
 - 📘 [Glossary](https://platform.claude.com/docs/en/about-claude/glossary) — the temperature entry · free · ~2 min
 
-**Try it** — predict, then run: which of these requests return a 400 under the rules above?
-
-```python
-LISTED = {"claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"}   # models that reject non-default sampling values
-
-def is_400(model, api_version, params):
-    if api_version >= "2026-10-21" and params:          # any of the three, any value
-        return True
-    if model in LISTED:
-        if "temperature" in params and "top_p" in params: return True
-        if params.get("top_p") == 1: return True
-    return False
-
-cases = [
-    ("claude-opus-5-5", "2026-10-21", {"temperature": 1.0}),
-    ("claude-opus-5-5", "2026-01-01", {}),
-    ("claude-haiku-5-5", "2026-01-01", {"top_p": 1}),
-    ("claude-sonnet-5-5", "2026-01-01", {"temperature": 1.0, "top_p": 0.99}),
-]
-for c in cases: print(c[0], c[1], c[2], "->", 400 if is_400(*c) else "ok")
-```
+**Think it through** — four requests arrive. Which ones return a 400 under the rules above? (a) Opus 5.5 on API version 2026-10-21 with `temperature` 1.0. (b) Opus 5.5 on an older API version with no sampling values. (c) Haiku 5.5 on an older version with `top_p` set to 1. (d) Sonnet 5.5 on an older version with `temperature` 1.0 and `top_p` 0.99 together.
 
 **Quiz**
 
@@ -75,9 +55,9 @@ Temperature 0 does not make outputs fully deterministic; identical inputs can di
 Change the prompt (instructions); prompting is the recommended way to guide behaviour.<sup>4</sup>
 </details>
 
-<details><summary>Q4 — What do the four "Try it" cases print?</summary>
+<details><summary>Q4 — Which of the four "Think it through" requests are rejected?</summary>
 
-400; ok; 400; 400 (first: API version 2026-10-21 rejects any value; second: no params; third: `top_p: 1`; fourth: temperature and top_p together).
+(a) 400, because API version 2026-10-21 rejects any sampling value. (b) OK, no values sent. (c) 400, because `top_p` of 1 is not allowed on these models. (d) 400, because `temperature` and `top_p` together are rejected.
 </details>
 
 **Sources** · checked 2026-12-12

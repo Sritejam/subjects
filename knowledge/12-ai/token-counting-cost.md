@@ -35,14 +35,7 @@ flowchart LR
 - 📘 [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting) — requests for tools, images, PDFs · free · ~10 min
 - 📘 [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) — per-model, batch, cache and fast-mode tables · free · ~10 min
 
-**Try it** — predict, then run: price one Sonnet 5.5 response with this `usage`, using $2 in, $2.50 cache write, $0.10 cache read, $10 out per MTok. Then price the same tokens through Batch (50% off).
-
-```python
-usage = {"input_tokens": 500, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 40_000, "output_tokens": 1_500}
-p = {"input_tokens": 2.0, "cache_creation_input_tokens": 2.5, "cache_read_input_tokens": 0.10, "output_tokens": 10.0}   # $ per MTok
-cost = sum(usage[k] * p[k] for k in usage) / 1e6
-print(f"standard ${cost:.4f}   batch ${cost/2:.4f}   total input tokens {sum(v for k, v in usage.items() if k != 'output_tokens')}")
-```
+**Think it through** — a Sonnet 5.5 response reports 500 `input_tokens`, 0 cache writes, 40,000 cache reads and 1,500 output tokens. With $2 input, $2.50 cache write, $0.10 cache read and $10 output per million tokens, what does it cost, and what would the same tokens cost through the Batch API (50% off)?
 
 **Quiz**
 
@@ -61,9 +54,9 @@ Recount it with the new model ID; the newer tokenizer gives about 30% more token
 Prompt caching and the Batch API (50% off).<sup>2</sup>
 </details>
 
-<details><summary>Q4 — What does "Try it" print?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario give?</summary>
 
-`standard $0.0200   batch $0.0100   total input tokens 40500` (0.001 + 0.004 + 0.015 = $0.02).
+Standard $0.0200 ($0.001 input + $0.004 cache read + $0.015 output); Batch $0.0100. Total input tokens: 40,500.
 </details>
 
 **Sources** · checked 2026-12-12

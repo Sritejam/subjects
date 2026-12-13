@@ -56,15 +56,7 @@ flowchart LR
 - 📘 [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows) — the diagrams of turns filling the window · free · ~10 min
 - 📘 [Effective context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — why long contexts degrade (linked from the docs, not read yet ⚠ unverified) · free · ~15 min
 
-**Try it** — predict, then run: a request has 120,000 `input_tokens`, 300,000 `cache_read_input_tokens`, 50,000 `cache_creation_input_tokens` and `max_tokens` 8,000 on a 1M window. How much window is left after the input, and does the request fit?
-
-```python
-window = 1_000_000
-usage = {"input_tokens": 120_000, "cache_read_input_tokens": 300_000, "cache_creation_input_tokens": 50_000}
-max_tokens = 8_000
-used = sum(usage.values())
-print("input used:", used, "left:", window - used, "fits:", used + max_tokens <= window)
-```
+**Think it through** — a request has 120,000 `input_tokens`, 300,000 `cache_read_input_tokens` and 50,000 `cache_creation_input_tokens`, with `max_tokens` at 8,000, on a 1M-token window. How much of the window is left after the input, and does the request fit?
 
 **Quiz**
 
@@ -83,9 +75,9 @@ Input alone over: 400 `invalid_request_error`. Input + `max_tokens` over: accept
 No. Cached prefixes still count; only the price changes.<sup>2</sup>
 </details>
 
-<details><summary>Q4 — In the "Try it" code, what is printed?</summary>
+<details><summary>Q4 — In the "Think it through" scenario, how much window is left and does it fit?</summary>
 
-`input used: 470000 left: 530000 fits: True`.
+Input uses 470,000 tokens (all three counts add up), so 530,000 are left. Adding the 8,000 `max_tokens` still fits.
 </details>
 
 **Sources** · checked 2026-12-12

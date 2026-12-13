@@ -14,6 +14,7 @@ A session adds a line here whenever it asks you to do something, leaves somethin
 - [ ] **Depth rating for Domain 5** once you finish it: per note, light / ok / deep, so light ones get gap notes. *(PLAN Phase 3)*
 - [ ] **Decide:** should each PDF also list the topics *not written yet* (greyed, "coming") in its Contents, so a volume shows the whole subject? Changes the book layout, so it needs your yes. *(2026-12-12)*
 - [ ] **Decide:** keep or delete `_samples/book/subjects-test-edition.pdf` (old layout sample). *(Phase 1)*
+- [ ] **Approve a STYLE.md edit:** §6 still says the green box is "Try it"; the notes now use "Think it through" (the builder shows it in that green box). OK to rename it in STYLE.md? *(2026-12-13)*
 - [ ] Optional: try Obsidian on the iPad as well. *(PLAN §7)*
 
 ## For the next session (in this order)

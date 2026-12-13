@@ -35,15 +35,7 @@ flowchart LR
 **See it, go deeper**
 - 📘 [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) — pricing table and the fallback code · free · ~10 min
 
-**Try it** — predict, then run: a request with 50,000 input and 10,000 output tokens on Opus 5.5. What does fast mode add, ignoring caching?
-
-```python
-std  = (4, 20)   # $ per MTok in/out, standard
-fast = (8, 40)   # $ per MTok in/out, fast mode
-tin, tout = 50_000, 10_000
-cost = lambda p: (tin * p[0] + tout * p[1]) / 1e6
-print(f"standard ${cost(std):.2f}  fast ${cost(fast):.2f}  extra ${cost(fast)-cost(std):.2f}  ratio {cost(fast)/cost(std):.1f}x")
-```
+**Think it through** — a request on Opus 5.5 has 50,000 input and 10,000 output tokens. Ignoring caching, what does it cost at standard speed and in fast mode, and what does fast mode add?
 
 **Quiz**
 
@@ -62,9 +54,9 @@ Let the SDK retry (twice, honouring `retry-after`), or catch the error and resen
 Different speeds don't share cached prefixes, so it is a cache miss.<sup>1</sup>
 </details>
 
-<details><summary>Q4 — What does "Try it" print?</summary>
+<details><summary>Q4 — What does the "Think it through" scenario show?</summary>
 
-`standard $0.40  fast $0.80  extra $0.40  ratio 2.0x`.
+Standard $0.40, fast $0.80: fast mode adds $0.40, exactly 2.0 times the price.
 </details>
 
 **Sources** · checked 2026-12-12
