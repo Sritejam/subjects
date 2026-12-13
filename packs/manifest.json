@@ -15,50 +15,164 @@
     "02-dsa": {
       "title": "DSA intuition",
       "slug": "dsa",
-      "edition": "2026-12-12.2",
-      "hash": "62ee8212dbae3592",
+      "edition": "2026-12-13",
+      "hash": "be3d9804bcccfa49",
       "file": "DSA intuition.pdf",
-      "driveId": "1X8S5Thnqo9jXeFV11kN2yyjAyOt7b0gP",
+      "driveId": null,
       "previous": [
         {
           "edition": "2026-12-12",
           "file": "DSA intuition – 2026-12-12.pdf",
           "driveId": "1VbOj2_amr_ofzP7fdSUupy0Lu2dSOYBx"
+        },
+        {
+          "edition": "2026-12-12.2",
+          "file": "DSA intuition.pdf",
+          "driveId": "1X8S5Thnqo9jXeFV11kN2yyjAyOt7b0gP"
         }
       ]
     },
     "03-data": {
       "title": "Data and databases",
       "slug": "data",
-      "edition": "2026-12-12.2",
-      "hash": "e20f854e4e68e352",
+      "edition": "2026-12-13",
+      "hash": "4db5a7d7136d9b40",
       "file": "Data and databases.pdf",
-      "driveId": "1VW2kSQApo_nzWhhJtrzNJh-kdG52PX0F",
+      "driveId": null,
       "previous": [
         {
           "edition": "2026-12-12",
           "file": "Data and databases – 2026-12-12.pdf",
           "driveId": "1KDuZHrjwN4f6xaqc_AUMi8GhSBt5Gegt"
+        },
+        {
+          "edition": "2026-12-12.2",
+          "file": "Data and databases.pdf",
+          "driveId": "1VW2kSQApo_nzWhhJtrzNJh-kdG52PX0F"
         }
       ]
     },
     "12-ai": {
       "title": "AI",
       "slug": "ai",
-      "edition": "2026-12-12.2",
-      "hash": "b5dfb30b7b875652",
+      "edition": "2026-12-13",
+      "hash": "d73a801186dd6ba5",
       "file": "AI.pdf",
-      "driveId": "1aJ5ZIywFEcnJuUcWXiSpDwhUAxgpsZcn",
+      "driveId": null,
       "previous": [
         {
           "edition": "2026-12-12",
           "file": "AI – 2026-12-12.pdf",
           "driveId": "1zi70CmRSzEHRjqtHAJQrHQWjSZZRPZXh"
+        },
+        {
+          "edition": "2026-12-12.2",
+          "file": "AI.pdf",
+          "driveId": "1aJ5ZIywFEcnJuUcWXiSpDwhUAxgpsZcn"
         }
       ]
+    },
+    "01-foundations": {
+      "title": "Foundations",
+      "slug": "foundations",
+      "edition": "2026-12-13",
+      "hash": "c6cb30560d167c8c",
+      "file": "Foundations.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "04-system-design": {
+      "title": "System design",
+      "slug": "system-design",
+      "edition": "2026-12-13",
+      "hash": "b20409f5ea1be0d1",
+      "file": "System design.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "05-languages": {
+      "title": "Languages",
+      "slug": "languages",
+      "edition": "2026-12-13",
+      "hash": "211ebe1599fef91a",
+      "file": "Languages.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "06-apis": {
+      "title": "APIs",
+      "slug": "apis",
+      "edition": "2026-12-13",
+      "hash": "e5ce7e903d61515e",
+      "file": "APIs.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "07-delivery": {
+      "title": "Delivery",
+      "slug": "delivery",
+      "edition": "2026-12-13",
+      "hash": "c52a113541ffcfc9",
+      "file": "Delivery.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "08-cloud-gcp": {
+      "title": "Cloud: GCP",
+      "slug": "cloud-gcp",
+      "edition": "2026-12-13",
+      "hash": "daaabc415c5fbc36",
+      "file": "Cloud: GCP.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "09-kubernetes-gke": {
+      "title": "Kubernetes and GKE",
+      "slug": "kubernetes-gke",
+      "edition": "2026-12-13",
+      "hash": "14933f822a2f3be6",
+      "file": "Kubernetes and GKE.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "10-security": {
+      "title": "Security",
+      "slug": "security",
+      "edition": "2026-12-13",
+      "hash": "ebef7d715c7a36bc",
+      "file": "Security.pdf",
+      "driveId": null,
+      "previous": []
+    },
+    "11-observability": {
+      "title": "Observability",
+      "slug": "observability",
+      "edition": "2026-12-13",
+      "hash": "d86a5cb9e4716a74",
+      "file": "Observability.pdf",
+      "driveId": null,
+      "previous": []
     }
   },
   "editions": [
+    {
+      "edition": "2026-12-13",
+      "tag": "edition-2026-12-13",
+      "volumes": [
+        "01-foundations",
+        "02-dsa",
+        "03-data",
+        "04-system-design",
+        "05-languages",
+        "06-apis",
+        "07-delivery",
+        "08-cloud-gcp",
+        "09-kubernetes-gke",
+        "10-security",
+        "11-observability",
+        "12-ai"
+      ]
+    },
     {
       "edition": "2026-12-12.2",
       "tag": "edition-2026-12-12.2",

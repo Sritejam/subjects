@@ -30,7 +30,7 @@ Workload: software; workforce: people.<sup>1,2</sup>
 
 <details><summary>Q2 — What does the "Think it through" scenario conclude?</summary>
 
-Workload Identity Federation (same idea as [OIDC](oidc-cloud.md)).
+Workload Identity Federation (same idea as [OIDC](../07-delivery/oidc-cloud.md)).
 </details>
 
 **Sources** · checked 2026-12-13

@@ -139,7 +139,7 @@ subjects/
 - Done when: "add topic X" in a new session follows 4a without extra instructions.
 
 ### Phase 3: edition 1: CCDV-F (3–5 sessions)
-**Main track (owner, 2026-12-13): write every topic of every subject.** Per subject: outline first (Phase 3b, in `tracker/NN-*.md` → "Outline"), then notes in outline order, each in STYLE with sources and exact-page links. Order: AI (D6 → D1–D4 → D7 → D8, following the course) → core path 01–04, 11 → 06 → 07–10 → 05. Everything else (review fixes, skills, layout) is fitted in between. **Outlines done for all 12 subjects (2026-12-13): 286 planned notes, 38 written**, each row with its official source pages (all opened) and exam objective. Next: write notes in the order above, starting with AI D6 (Prompt and context engineering) from [tracker/12-ai.md](tracker/12-ai.md) branch D.
+**Main track (owner, 2026-12-13): write every topic of every subject.** Per subject: outline first (Phase 3b, in `tracker/NN-*.md` → "Outline"), then notes in outline order, each in STYLE with sources and exact-page links. Order: AI (D6 → D1–D4 → D7 → D8, following the course) → core path 01–04, 11 → 06 → 07–10 → 05. Everything else (review fixes, skills, layout) is fitted in between. **Outlines done for all 12 subjects (2026-12-13): 286 planned notes, all 286 written (2026-12-13; some thin ⚠, see TODO.md)**, each row with its official source pages (all opened) and exam objective. Next: write notes in the order above, starting with AI D6 (Prompt and context engineering) from [tracker/12-ai.md](tracker/12-ai.md) branch D.
 
 Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12). Seed map: [maps/courses/ccdv-f-udemy.md](maps/courses/ccdv-f-udemy.md).
 - [x] Owner gives the current course → `maps/courses/ccdv-f-udemy.md` (topics from the course description; lecture list still to paste)
@@ -157,7 +157,7 @@ Current course: **CCDV-F exam prep (Udemy)**, owner on **Domain 5** (2026-12-12)
 - [ ] Back-fill **D1–D4** (already watched: revision value), then **D7, D8** as the course reaches them
 - [ ] Ask the owner for the depth rating of each finished domain; turn light/skipped topics into gap notes
 - [ ] Redo the 3 non-caching sample notes (Big O, DB types, replication) to the grounded standard
-- [ ] Release edition 1 to Drive (4c)
+- [x] Edition 2026-12-13 built (4c); tag `edition-2026-12-13` to be created by the owner
 
 ### Phase 3b: full topic outline per subject (before writing more notes in a subject)
 - [x] (2026-12-13, all 12 subjects) For each subject, check `tracker/NN-*.md` "Planned notes" (today: only the top-level items of the old checklists) against the official syllabus, exam guide or docs index for it; add missing topics and sub-topics, each with its source. Mark overlaps (one concept, one home). Start with the subject the owner is studying (AI / CCDV-F), then the core path (01–04, 11).

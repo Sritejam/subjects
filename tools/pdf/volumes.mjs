@@ -9,6 +9,11 @@ import { createHash } from "node:crypto";
 export const md = (f) => readFileSync(f, "utf8");
 export const linksIn = (f) =>
   [...md(f).matchAll(/\]\(([^)#\s]+\.md)\)/g)].map((m) => resolve(dirname(f), m[1])).filter(existsSync);
+export const linksInList = (f) => {
+  const t = md(f), i = t.indexOf("**Notes in this chapter**");
+  const part = i >= 0 ? t.slice(i) : t;
+  return [...part.matchAll(/\]\(([^)#\s]+\.md)\)/g)].map((m) => resolve(dirname(f), m[1])).filter(existsSync);
+};
 export const titleOf = (f) => (md(f).match(/^#\s+(.+)$/m)?.[1] ?? basename(f, ".md")).trim();
 
 export function collect(root) {
@@ -18,7 +23,8 @@ export function collect(root) {
         const dir = join(kdir, d);
         const readme = join(dir, "README.md");
         const all = readdirSync(dir).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => join(dir, f));
-        const ordered = existsSync(readme) ? linksIn(readme).filter((f) => all.includes(f)) : [];
+        // note order = the "Notes in this chapter" list (the Visual tour above it links to notes in tour order)
+        const ordered = existsSync(readme) ? linksInList(readme).filter((f) => all.includes(f)) : [];
         const notes = [...new Set([...ordered, ...all.sort()])];
         const r = existsSync(readme) ? readme : null;
         return { key: d, dir, readme: r, notes, title: r ? titleOf(r) : d };
