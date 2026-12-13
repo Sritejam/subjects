@@ -12,4 +12,4 @@ mindmap
 ```
 
 **Notes in this chapter**
-_No notes yet._
+1. [How Git stores history: snapshots, commits, objects](git-storage.md)
